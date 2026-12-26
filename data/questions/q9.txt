@@ -1,0 +1,694 @@
+@vmrep
+rc1 What does an executive want from a vulnerability report?
+= Risk, cost, trend and the decision to make
+- The full list of all CVE numbers by host
+- The raw output of the scanner as an XML file
+- The commands that were used to run the scan
+: One page, in plain words.
+
+rc2 Which line belongs in the message to a system owner?
+= Install the August update on these 14 servers by Friday
+- Our company's risk went down by 22 percent this quarter
+- The board should think about a bigger security budget
+- Other companies in our sector also have many findings
+: Which hosts, what to do, and by when.
+
+rc2 The same critical flaw returns each month on new virtual machines. What do you recommend?
+= Fix the template that they are built from
+- Patch each new machine a little faster
+- Leave the new machines out of the scan
+- Lower the severity of that finding by one
+: Recurrence points to the source.
+
+rc2 Findings rose from 800 to 1,900 after you began to scan the cloud. How do you explain this?
+= We now see more, and the systems did not get worse
+- The cloud servers were attacked during this month
+- The scanner has a mistake and should be replaced
+- The team has stopped working on the older findings
+: Put the reason next to the number.
+
+rc2 What does scan coverage of 61% mean for your report?
+= The other numbers miss a large part of the network
+- Sixty-one percent of the flaws were already fixed
+- The scan was stopped after 61 minutes of its run
+- The network is 61% safer than it was the year before
+: Unknown machines are the riskiest ones.
+
+rc2 Put a useful report in order.
++ Summary in one paragraph
++ Top risks
++ Trend since last time
++ What we ask you to do
++ Detail by system
+: Decision first, details last.
+
+rc2 What is a compliance report for?
+= Showing whether you meet a certain rule
+- Showing which analyst closed the most cases
+- Showing how an attacker entered the network
+- Showing the price of each security product
+: It needs dates, proof and exceptions.
+
+rc2 A company passed its PCI audit in May and was hacked in June. What does this show?
+= Meeting a standard does not guarantee security
+- The audit must have been done by a false auditor
+- PCI rules are valid for only one month each year
+- The attackers had read the auditor's own report
+: Compliance is a minimum on a certain day.
+
+rc2 Which chart shows best whether you are improving?
+= Open critical findings per month for a year
+- All findings of today, sorted by their name
+- A pie chart of the operating systems in use
+- A list of the ten newest servers in the network
+: A trend needs time on one side.
+
+rc2 Match each reader with the right content.
+[Executive] Risk fell 22%, and we need $40,000
+[System owner] Hosts, fixes and dates
+[Auditor] Proof that the policy was followed
+: One set of data, three messages.
+
+rc2 Why send a "top 10" list and not all 4,200 findings?
+= People act on a list that they can finish
+- The other findings are all false positives
+- The law allows only ten findings per report
+- The scanner cannot print more than ten lines
+: Keep the full list in an attachment.
+
+rc3 What is the most important message in this table?
+` Month       Jun   Jul   Aug
+` Critical     41    33    12
+` Mean age     22    31    58  days
+` Coverage    97%   96%   95%
+= Few critical flaws are left, but those have waited very long
+- All is well, because the number of critical flaws has fallen
+- Coverage fell so much that no other number can be trusted
+- The team found more critical flaws in August than in June
+: Ask what blocks the last 12.
+
+rc2 What does a risk scorecard do?
+= Gives each team a grade that can be compared
+- Shows the number of games that a team has won
+- Lists the passwords that are easy to guess
+- Tells customers which product they should buy
+: Friendly competition works.
+
+rc2 A finding was "fixed" in June and is back in August. What do you call it?
+= A recurring finding
+- A false negative
+- A zero-day flaw
+- An accepted risk
+: Look for an old image, a rollback or a second copy.
+
+rc2 Which TWO things should each finding in a detailed report have?
+= The affected hosts
+= The recommended fix
+- The name of the attacker
+- The analyst's home address
+- The color of the server
+: Plus the owner, the score and the date.
+
+rc3 A manager asks you to remove an unpatched critical server from the report, because it "looks bad". What do you do?
+= Keep it, and add the plan and the reason for the delay
+- Remove it, because the manager pays for the report
+- Move it to the last page, in very small letters
+- Keep it, and send the report to a newspaper as well
+: The report must be true. A plan makes it look better in an honest way.
+
+@inhibit
+rc1 A server cannot be restarted, because customers were promised 99.99% uptime. Which blocker is this?
+= Service level agreement
+- Legacy system
+- Proprietary system
+- No patch available
+: Use the agreed window, or patch one server at a time.
+
+rc1 The scanner software runs only on Windows 7. Which blocker is this?
+= Legacy system
+- Service level agreement
+- Organizational governance
+- Business process interruption
+: No more updates exist, so isolate it and plan its replacement.
+
+rc2 The warranty ends if anyone but the vendor changes the machine. What is this?
+= A proprietary system
+- A false positive
+- A zero-day flaw
+- A recurring finding
+: Press the vendor, and limit who can reach it.
+
+rc2 The accounting team refuses a restart in the last week of the tax year. What is the best answer?
+= Protect the server with other controls, and agree on a date
+- Restart it at night, and hope that nobody will notice it
+- Drop the finding, because the business always comes first
+- Report the accounting team to the police for its refusal
+: Respect the reason, and do not lose the date.
+
+rc2 What should always go with a compensating control?
+= A written exception with an owner and an end date
+- A press release that explains the weak point
+- A second scanner from a different company
+- A new user account for each of the auditors
+: Otherwise nobody looks at it again.
+
+rc2 What is a memorandum of understanding (MOU)?
+= A written understanding between groups, often not a strict contract
+- A legal order from a court to give all of the evidence to the police
+- A list of the mistakes that were made in the last security incident
+- A technical standard for the way in which patches are to be signed
+: Breaking it may not go to court, but it damages trust.
+
+rc2 A patch makes the hospital's image viewer three times slower. Which blocker is this?
+= Degrading functionality
+- Organizational governance
+- No patch available
+- Memorandum of understanding
+: Test, tune, or protect it in another way until the vendor helps.
+
+rc2 The change board meets once a month, and the flaw is used in attacks now. What do you use?
+= The emergency change process
+- The next meeting, in three weeks
+- A secret change without any record
+- The help desk's normal ticket line
+: Governance has a fast lane for this.
+
+rc2 Put the action plan for a finding in order.
++ Name the owner
++ Agree on the fix and the date
++ Check what depends on it
++ Do the work
++ Scan again to verify
++ Close it with proof
+: No owner, no fix.
+
+rc2 The app needs an old Java version, so Java cannot be updated. What is this?
+= A dependency
+- A false positive
+- A golden ticket
+- A legal hold
+: Update the app first, and then Java.
+
+rc2 The owner has not answered for two weeks, and the date has passed. What do you do?
+= Go one level up, with the facts and what you offered
+- Patch the system yourself, without telling the owner
+- Close the finding, because the owner does not care
+- Write to the whole company about the owner's silence
+: Escalation is not a complaint. It brings a decision.
+
+rc2 Match each blocker with a good offer.
+[Legacy system] Segment it and plan a replacement
+[SLA] Patch one server at a time
+[Governance] Use the emergency change process
+: Show a way forward, not only a problem.
+
+rc3 A vendor says a patch will come in 60 days. The device is exposed to the internet, and attacks have begun. What do you recommend?
+= Take it off the internet or put it behind the VPN until then
+- Wait for the 60 days, because the vendor has given a date
+- Buy the same device again, because a new one has no flaws
+- Rename the device, so that scanners do not recognize it
+: Remove the exposure while the flaw remains.
+
+rc2 Which sentence is most likely to get a "yes" from a business owner?
+= We can patch in your quiet hour on Sunday, in 20 minutes
+- You must patch now, because the policy says so on page 9
+- This CVE has a score of 9.8 with a vector of AV:N/AC:L
+- Other departments are much more helpful than you are
+: Speak to their worry: time and customers.
+
+rc2 A server's owner accepts the risk by phone. What is still missing?
+= A written record with a name and a date
+- A recording that is sent to the vendor
+- A second phone call from another analyst
+- A lower score for the flaw in the scanner
+: Memory fades, and people change jobs.
+
+rc2 Which TWO are good offers for a system that has no patch yet?
+= Limit who can reach it
+= Add a detection rule
+- Delete it from the inventory
+- Wait without telling anyone
+- Raise the uptime promise
+: Lower the chance, and notice an attempt.
+
+@metrics
+rc1 What does MTTD measure?
+= The time from the start of an attack until you notice it
+- The time from an alert until the case has been closed
+- The time that it takes to install a patch on a server
+- The time that an analyst spends in training each year
+: Mean time to detect.
+
+rc2 Attack begins 08:00. Alert 08:40. Analyst starts 09:00. Host isolated 09:30. What was the time to detect?
+= 40 minutes
+- 60 minutes
+- 90 minutes
+- 20 minutes
+: From the start (08:00) to the alert (08:40).
+
+rc2 What does this list suggest?
+` Time to respond, last five incidents:  2 h, 2 h, 3 h, 1 h, 92 h
+= Use the median, since one case pulls the mean up to 20 hours
+- Use the mean, since it always shows the usual case best
+- Leave out the short cases, since they are probably mistakes
+- Report 92 hours, since the largest value is the most honest
+: The median is 2 hours. Report the long case on its own.
+
+rc2 The SOC rewards the most tickets closed per hour. What will probably happen?
+= Analysts close alerts without a careful look
+- Analysts find more hidden attacks than before
+- The number of false positives drops to zero
+- Customers send fewer emails to the help desk
+: Pair speed with a quality check.
+
+rc2 98 of 100 alerts from a rule are false. What should you do first?
+= Tune the rule
+- Delete all of the logs
+- Hire 98 new analysts
+- Turn off the SIEM
+: If it cannot be tuned, replace it with something better.
+
+rc2 Which one is a KRI?
+= Unsupported servers rose from 12 to 31
+- 96% of critical patches were on time
+- The mean time to respond is 40 minutes
+- All analysts have finished their training
+: It warns that risk is growing. The others show performance.
+
+rc2 In a phishing test, 8% clicked and 45% reported it. Last year it was 7% and 12%. What is the best reading?
+= Clicks stayed about the same, but many more people warn you
+- Training has failed, because the click rate rose by a point
+- Nobody reads email any more, since 47% did nothing at all
+- The test was too hard, and it should not be repeated again
+: A fast report protects all the others.
+
+rc2 MTTR can mean two things on the exam. Which two?
+= Mean time to respond, and mean time to remediate
+- Mean time to report, and mean time to restart
+- Mean time to review, and mean time to refund
+- Mean time to route, and mean time to rename
+: Read the question to see which one is meant.
+
+rc2 What is the difference between an SLO and an SLA?
+= An SLO is your own goal, and an SLA is a promise to others
+- An SLO is for servers, and an SLA is for the people
+- An SLO is measured in money, and an SLA in points
+- An SLO is written by law, and an SLA by the attackers
+: Missing an SLA may cost money.
+
+rc2 Put these moments in order.
++ The attack begins
++ The alert fires
++ An analyst starts work
++ The host is isolated
++ The hole is patched
++ The case is closed
+: Each metric is the time between two of them.
+
+rc2 A SOC gets 1,000 alerts a day and can look at 600. What is the best first step?
+= Tune or automate the noisiest rules
+- Close 400 alerts a day at random
+- Look only at the alerts in the morning
+- Turn off the sensor with most alerts
+: More people help too, but noise should go first.
+
+rc2 You report "24 incidents this quarter". What is missing?
+= Something to compare it with
+- The home cities of the attackers
+- The names of all of the analysts
+- The size of the report's file
+: Last quarter, the goal, or a rate.
+
+rc2 Match each metric with what it tells you.
+[How fast you notice] MTTD
+[How noisy your rules are] False positive rate
+[How careful your staff are] Phishing click rate
+: Choose the metric that fits the question.
+
+rc3 Detection now takes 3 days and not 20, but response went from 2 hours to 9. What do you recommend?
+= Look at staffing and handoffs, since more alerts now arrive
+- Turn off the new detections, since they slow everyone down
+- Report only the first number, since it is the better news
+- Set the response goal to 9 hours, so that it is met again
+: Better sight brings more work to the next step.
+
+rc2 Which goal is written best?
+= Isolate infected laptops within 30 minutes in 95% of cases by June
+- Become much better at security than all of the other companies
+- Never have any incident of any kind again from this day forward
+- Try to respond to alerts quickly whenever there is time for it
+: Clear, measured, possible, and with a date.
+
+rc2 Which TWO numbers show whether patching works well?
+= The share of critical patches installed on time
+= The mean age of open findings
+- The number of screens in the SOC
+- The number of emails from vendors
+- The length of the patch policy
+: On time, and how long things wait.
+
+@comms
+rc1 A reporter calls an analyst about an incident. What should the analyst do?
+= Give no details, and send the call to public relations
+- Tell the whole story, so that no rumors can start
+- Say that nothing has happened, and then hang up
+- Give the attacker's name, but only off the record
+: One trained voice speaks for the company.
+
+rc2 Under the GDPR, how fast must a company tell the authority about a breach of personal data?
+= Within 72 hours of becoming aware of it
+- Within 30 days of the start of the attack
+- Within 12 months of the final report
+- Within 24 hours of paying the ransom
+: Unless the breach is unlikely to put people at risk.
+
+rc2 A US public company decides on Monday that an incident is material. By when must it file the 8-K?
+= Friday
+- Tuesday
+- The end of the month
+- The next yearly report
+: Four business days after the decision about materiality: Tuesday, Wednesday, Thursday, Friday.
+
+rc2 Who should be told first when an employee is suspected of stealing data?
+= Human resources and legal
+- The employee's best friend
+- All of the staff, by email
+- The local newspaper
+: Keep the circle small, and protect everyone's rights.
+
+rc2 Which sentence is right for a first update?
+= We isolated two servers at 14:10. The next update is at 16:00.
+- No data was taken, and there is no reason for anyone to worry.
+- It was probably done by hackers who work for another country.
+- We will tell you more at some time, if we find anything new.
+: Facts, action, and the next time. No guesses and no promises.
+
+rc2 Why involve legal early?
+= They judge notices, contracts and evidence
+- They can remove malware from a server
+- They are the only ones who may isolate PCs
+- They own the logs of all of the systems
+: Clocks may already be running.
+
+rc2 The intruder can read the company's email. How do you tell the managers?
+= By phone or in person
+- By email with a password
+- By email in another language
+- By a post on the intranet
+: Out of band. Do not warn the intruder.
+
+rc2 Card numbers may have been stolen. Whom must a shop contact at once under PCI DSS?
+= Its bank and the card brands
+- Its internet service provider
+- The maker of its cash register
+- All of the shops in the same street
+: The contract with the bank says how.
+
+rc2 Who declares an incident?
+= The person who is named in the plan
+- The first reporter who calls the company
+- The analyst with the most closed tickets
+- The vendor of the antivirus program
+: Declaring starts the plan, the people and the clock.
+
+rc2 What is the longest time that HIPAA allows for telling patients about a breach?
+= 60 days after discovery
+- 72 hours after discovery
+- 10 days after the report
+- One year after discovery
+: "Without unreasonable delay", and never more than 60 days.
+
+rc3 You have found no sign that data was copied, but you are still checking. What do you tell customers?
+= We have no evidence of this so far, and our work continues
+- No data was copied, so you do not need to do anything
+- All of your data was copied, so please expect the worst
+- We cannot say anything, and please do not ask us again
+: Honest, and it will still be true tomorrow.
+
+rc2 Match each group with the reason to tell it.
+[Regulators] The law requires it
+[Insurer] The policy requires quick notice
+[Customers] Their data or service is affected
+[Public relations] One voice to the press
+: The communication plan holds this list.
+
+rc2 A US hospital chain works with patients in France. A breach affects both. Which rules apply?
+= HIPAA and the GDPR
+- Only HIPAA, because its office is in the US
+- Only the GDPR, because it is the stricter one
+- Neither, because the two laws cancel out
+: Where the people are matters, and not only where the company is.
+
+rc2 Put the first hour of communication in order.
++ Declare the incident
++ Move to a safe channel
++ Call the incident manager and legal
++ Send a first short update to leaders
++ Set the time of the next update
+: Short, true and regular.
+
+rc2 What does CIRCIA ask of US critical infrastructure, once its rules are final?
+= Report a major incident in 72 hours, and a ransom payment in 24
+- Report each phishing email within four business days to the SEC
+- Replace every server that is older than five years at once
+- Pay a yearly fee to CISA for the use of its list of flaws
+: The final rule was still under review in late 2026.
+
+rc2 Who normally contacts law enforcement?
+= Legal or management, as the plan says
+- Any analyst, as soon as an alert is red
+- The customers whose data was affected
+- The attacker, during the ransom talks
+: One contact, with the evidence ready.
+
+@postinc
+rc1 When is the best time for a lessons learned meeting?
+= One or two weeks after the incident
+- During the incident itself
+- A year after the incident
+- Before the incident has been declared
+: While people still remember, and after they have slept.
+
+rc2 Which question fits a lessons learned meeting?
+= What in our process let this happen?
+- Who should be fired for this mistake?
+- Which team is the worst in the company?
+- How do we keep this secret from the audit?
+: Blame makes people hide things next time.
+
+rc2 What makes an action item useful?
+= It has an owner and a date
+- It is written in capital letters
+- It needs no money and no time
+- It blames the right department
+: Otherwise it is only a wish.
+
+rc2 What is wrong with this executive summary?
+` At 02:11Z T1110.003 against ADFS yielded a valid session,
+` followed by T1114 via Graph. CVSS n/a.
+= Leaders cannot tell what happened or what it means
+- It should name the employee whose password was weak
+- It gives the time in UTC and not in local time
+- It is too short, and needs at least three pages
+: Say it in plain words: a password was guessed, and 212 emails were read.
+
+rc2 Which is the root cause?
+= Accounts of people who left are not closed
+- The attacker read 212 emails
+- The mail server sent an alert at 09:40
+- Customers received strange messages
+: Fix the process, and the next old account is not a risk.
+
+rc2 What is the difference between a corrective and a preventive action?
+= Corrective fixes this problem, and preventive stops similar ones
+- Corrective is done by people, and preventive is done by robots
+- Corrective comes before an incident, and preventive after it
+- Corrective is about money, and preventive is about the law
+: Close one old account, and then automate closing them all.
+
+rc2 Put the lessons learned meeting in order.
++ Go through the timeline
++ Say what went well
++ Say what went badly
++ Find the root cause
++ Agree on actions, owners and dates
+: End with who does what by when.
+
+rc2 Which part of the incident report proves that the evidence was handled well?
+= The chain of custody
+- The executive summary
+- The list of recommendations
+- The phishing click rate
+: With hashes, it shows that nothing was changed.
+
+rc2 What should each incident leave behind in the SOC?
+= At least one new or better detection
+- At least one new analyst on each shift
+- At least one new product from a vendor
+- At least one new rule against using email
+: Next time you will see it sooner.
+
+rc2 How long do you keep the evidence?
+= As long as law, policy and insurance ask
+- Until the meeting has ended, and no longer
+- Until the disk is needed for something else
+- Exactly 24 hours after the last alert
+: Ask legal before anything is deleted.
+
+rc2 Match each part of a report with what it holds.
+[Executive summary] One page in plain words
+[Timeline] Events in UTC
+[Root cause] Why it was possible
+[Recommendations] Actions with owners
+: Each reader can go to the right part.
+
+rc3 The report says: "Cause: a user clicked on a link." Why is this too weak?
+= It stops at a person, and not at why one click was enough
+- It should give the name of the user and of the user's boss
+- It is not the cause, because links cannot harm a computer
+- It must first list all of the links that the user ever opened
+: Ask on: no MFA, no filter, admin rights on the laptop.
+
+rc2 A leader has two minutes. Which part must be perfect?
+= The executive summary
+- The list of all file hashes
+- The full packet capture
+- The appendix with the logs
+: What happened, the effect, the status, and the decision needed.
+
+rc2 Which TWO facts belong in the "impact" part of a report?
+= 212 emails were read
+= The shop was down for 3 hours
+- The attacker used port 443
+- The analyst started at 09:00
+- The server runs Linux
+: What it did to data, service, money and people.
+
+rc2 The same kind of incident happens for the third time. What does this say about the last two reviews?
+= The actions were not done, or missed the root cause
+- The attacker must be someone who works in the SOC
+- The reports were too short to be read by anyone
+- Incidents of the same kind always come in threes
+: Track actions until they are finished.
+
+rc2 What is an after action report?
+= What was planned, what happened, and what to change
+- What the attacker plans to do after the first action
+- What the press has written after the public statement
+- What the vendor charges after an emergency visit
+: Also used after exercises.
+
+@handover
+rc1 Which handover note is best?
+= HOST-22 isolated 03:10Z, web shell suspected, next: find the entry
+- HOST-22 had some kind of problem tonight, but I think that it is OK
+- It was a very busy night, so please read all of the tickets again
+- There is nothing to report, apart from the usual things that we see
+: State, time and next step.
+
+rc2 What should come first in a shift handover?
+= The worst open incident
+- The first alert of the shift
+- The coffee machine that broke
+- The longest closed ticket
+: If time runs out, the most important part was said.
+
+rc2 What is wrong with this ticket?
+` looked at host, seems fine
+= A stranger cannot tell which host, when, what or why
+- It is written in small letters, with no greeting
+- It should give the analyst's private phone number
+- It needs a picture of the host from the front side
+: Time, host, user, what you saw, what you did, what comes next.
+
+rc2 Why should the next shift read the handover back?
+= It shows that nothing was misunderstood
+- It gives the old shift time for a break
+- It is required for the SIEM to work
+- It makes the handover twice as long
+: The same reason that pilots do it.
+
+rc2 What makes a threat report "tailored"?
+= It is about your sector, your tools and your people
+- It has a cover page with the colors of your company
+- It was bought from the most expensive supplier
+- It contains each indicator that was found last year
+: "Clinics with our VPN model are being attacked. Patch it by Friday."
+
+rc2 An employee says, "I think I clicked on something bad." What do you say first?
+= Thank you for telling us so quickly
+- You should have known better than that
+- We must tell your manager about this
+- Please send that link to your coworkers
+: Punish people, and the next one stays quiet.
+
+rc2 How should a ticket treat your guesses?
+= Mark them as guesses, apart from the facts
+- Write them as facts, to sound more certain
+- Leave them out, as only facts are allowed
+- Put them in the title, so that all see them
+: The next analyst can then test them.
+
+rc2 Which internal report is most useful for a hospital's IT team?
+= A group attacks clinics through one VPN product that we use
+- Cyberattacks are increasing worldwide, says a new survey
+- Here are ten thousand addresses from the last two years
+- A famous film star's social media account was hacked today
+: Specific to you, and it leads to an action.
+
+rc2 Put a clean handover in order.
++ Open incidents, worst first
++ What was done, and what is next
++ What we are waiting for
++ Tools that are down
++ Questions, read back
+: Say it and write it.
+
+rc2 Why tell the next shift that one log source is down?
+= Silence from it does not mean that all is well
+- They can enjoy a shift with fewer alerts
+- They can delete the rules that need it
+- It explains why the coffee is cold
+: A blind spot must be known.
+
+rc2 Match each statement with its type.
+[Fact] The login came from 203.0.113.7 at 02:11Z
+[Guess] The attacker probably bought the password
+[Next step] Check other logins from that address
+: Three kinds of line, and never mixed.
+
+rc2 Which awareness training works best?
+= Short, regular, and with an easy way to report
+- One long day each year, with a hard test at the end
+- A public list of all who failed the last phishing test
+- An email with forty rules that must be learned by heart
+: People remember small things that come often.
+
+rc3 You close 60 alerts from a noisy rule in one night. What do you write?
+= Which rule, how you checked a sample, and why you closed them
+- Nothing at all, because they were false positives anyway
+- "Sixty alerts closed", without saying how you decided it
+- A new high-severity ticket for each of the sixty alerts
+: The next shift can trust it, and someone can tune the rule.
+
+rc2 How should an intelligence report state how sure it is?
+= High, medium or low confidence, with the reason
+- 100%, because a report must sound strong to leaders
+- With no word on it, so that readers do not worry
+- With a number of stars that the author has chosen
+: Say what it rests on.
+
+rc2 Which TWO items belong in a ticket for the next analyst?
+= The time in UTC
+= What comes next
+- The analyst's horoscope
+- A list of all past CVEs
+- The user's password
+: A stranger should be able to continue. Never write down a password.
+
+rc2 Your shift ends in ten minutes, and memory capture is still running. What do you do?
+= Hand it over by name, with its state and the next step
+- Stop the capture, so that nothing is left unfinished
+- Go home, since the capture will end by itself anyway
+- Restart the host, so that the next shift begins clean
+: One clear owner at each moment.

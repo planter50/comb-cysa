@@ -1,0 +1,356 @@
+@iam
+so2 One address tries one password on 340 accounts, and no account locks. What is this?
+= Password spraying
+- Brute force
+- Kerberoasting
+- Pass the hash
+: Few tries on each account stay under the lockout limit.
+
+so1 Which login uses two different factors?
+= A password and a security key
+- A password and a PIN
+- A PIN and a security question
+- Two different passwords
+: Two things that you know are still one factor.
+
+so2 Which MFA method best resists phishing?
+= A FIDO2 security key
+- A code sent by text message
+- A push prompt with one button
+- A code sent by email
+: The key checks the real site address, so a fake page gets nothing.
+
+so2 A user gets 40 push prompts at 3 a.m. and taps Approve to stop them. What would have helped most?
+= Number matching, or security keys
+- Longer passwords that change weekly
+- A louder ring tone for the prompts
+- Turning off MFA during the night
+: Number matching stops blind approval, and keys send no prompts at all.
+
+so2 Which protocol adds login on top of OAuth 2.0?
+= OpenID Connect
+- LDAP
+- RADIUS
+- SNMP
+: OAuth alone is about access. OpenID Connect says who the user is.
+
+so3 A service account that only runs backups suddenly logs in to a user's laptop. What is the best first step?
+= Disable it or limit it, and look at what it did
+- Assume that the backup job was moved
+- Give the account a friendlier name
+- Wait to see if it does this again tomorrow
+: Service accounts do the same thing each day, so a change is a strong sign.
+
+so2 What does just-in-time access do?
+= Gives admin rights for a short time when they are needed
+- Gives each new user admin rights on the first day
+- Lets users log in only during lunch hours
+- Speeds up the login page for remote staff
+: No standing rights means less to steal.
+
+so3 Kerberos logins fail on one server, and its clock is 9 minutes behind. What is the cause?
+= The time difference is over the 5-minute limit
+- The server has too many administrators in its list
+- Kerberos works only on Linux servers
+- The password hash is stored in UTC
+: Kerberos allows 5 minutes by default. Fix NTP.
+
+so2 Match each access model with its rule.
+[RBAC] Access follows the job role
+[ABAC] Access follows attributes such as device and time
+[MAC] The system sets labels such as Secret
+[DAC] The owner of the file decides
+: Zero trust systems often use attributes.
+
+@crypto
+so1 Which tool proves that a file has not changed?
+= A hash
+- Base64
+- A larger font
+- A shared folder
+: The same input always gives the same hash.
+
+so1 A log holds text ending in "==". A colleague calls it encrypted. What is it more likely to be?
+= Base64, which anyone can decode
+- AES-256, which needs a key
+- A SHA-256 hash, which is one way
+- A digital signature from a vendor
+: Encoding has no key. The equal signs are padding.
+
+so2 Which is the best way to store passwords?
+= Argon2id with a salt for each user
+- SHA-256 with no salt at all
+- AES with the key in the same database
+- MD5 followed by Base64
+: Password hashes must be slow and salted.
+
+so2 What does a salt prevent?
+= Using ready-made tables of hashes
+- Reading passwords as they are typed
+- Phishing by email or text message
+- Losing the database in a fire
+: Two users with the same password also get different hashes.
+
+so2 A vendor's update was signed. What does a valid signature tell you?
+= It came from the holder of the key and was not changed
+- It has no bugs and is safe to install
+- It was tested by an outside laboratory
+- It is encrypted, so that nobody else can read its code
+: A signature shows origin and integrity. It does not show quality.
+
+so2 A scan reports that a server still accepts TLS 1.0. What should you recommend?
+= Allow only TLS 1.2 and 1.3
+- Change to SSL 3.0 for old browsers
+- Turn off HTTPS until it is fixed
+- Move the server to another port
+: TLS 1.0 and 1.1 are out of date and have known weaknesses.
+
+so3 Attackers recorded your TLS traffic for a year and then stole the server's private key. Why can they still not read the old traffic?
+= Each session used its own temporary key
+- The traffic was compressed
+- The key works only on Tuesdays
+- The certificate had already expired
+: This is perfect forward secrecy, from ephemeral key exchange.
+
+so1 Which job is right for symmetric encryption?
+= Encrypting a full disk
+- Proving who sent a message
+- Agreeing on a key with a stranger
+- Checking whether a file changed
+: AES is fast, which suits large amounts of data.
+
+@data
+so1 A receipt shows only the last four digits of a card. What is this?
+= Masking
+- Hashing
+- Salting
+- Fuzzing
+: The rest is hidden from view.
+
+so2 Why is a stolen list of payment tokens nearly useless?
+= A token has no mathematical link to the card number
+- A token is only a card number that is written backward
+- Tokens are stored only on paper
+- Each token expires after ten seconds
+: Only the vault can match a token to a card.
+
+so2 A DLP rule for card numbers fires on every 16-digit order number. What is the best change?
+= Add a Luhn check and nearby keywords
+- Turn off the rule for the sales team
+- Raise the severity to critical
+- Block all outgoing email
+: Real card numbers pass Luhn. Most order numbers do not.
+
+so2 Put the steps in order after an API key was pushed to a public repository.
++ Revoke the key
++ Check logs for its use
++ Issue a new key in the secrets manager
++ Remove the key from the code history
++ Add a scan that blocks the next one
+: The key is live until you revoke it.
+
+so2 You must destroy data on a cloud disk that you cannot touch. Which method fits?
+= Crypto-shredding
+- Degaussing
+- Drilling holes in it
+- Formatting it twice
+: Encrypt from the start, and then delete the key.
+
+so1 Which data is PHI?
+= A lab result with a patient's name
+- A list of office printers
+- A company's public price list for May
+- A weather report for the city
+: Health data that is tied to a person. HIPAA covers it in the US.
+
+so3 The retention policy says to delete emails after 90 days. Legal has just issued a hold for one department. What do you do?
+= Keep that department's email until legal lifts the hold
+- Delete it on time, because the policy is written down
+- Delete it now, before anyone asks for it
+- Keep all email of the whole company forever
+: A legal hold overrides normal deletion, for the data that it names.
+
+so2 Where should an application keep its database password?
+= In a secrets manager
+- In the source code, as a comment
+- In a text file on the web server
+- In the ticket that asked for it
+: It can be changed, limited and logged there.
+
+@logs
+so2 Two logs show the same attack exactly 5 hours apart. What is the most likely reason?
+= One uses UTC, and the other uses local time
+- The attacker came twice on the same day
+- One of the logs was written by hand
+- The network delay was 5 hours
+: Whole hours point to time zones. A few minutes point to a bad clock.
+
+so1 Which protocol keeps clocks in step?
+= NTP
+- SMTP
+- LDAP
+- TFTP
+: It uses UDP port 123.
+
+so2 A server that sends 2 million events a day has sent none since midnight. What should happen?
+= An alert, because silence may mean trouble
+- Nothing, because no events means no attacks
+- The server should be removed from the list
+- The SIEM license should be made smaller
+: It may be down, misconfigured or silenced on purpose.
+
+so1 Which syslog level is the most serious?
+= 0
+- 3
+- 5
+- 7
+: 0 is Emergency, and 7 is Debug.
+
+so2 Which storage makes it hardest for an intruder to change old logs?
+= Write once, read many
+- A folder on the same server
+- A shared spreadsheet
+- A drive that all admins can edit
+: WORM storage cannot be changed until its time is up.
+
+so2 Which log tells you who had the address 10.4.2.17 last Tuesday?
+= The DHCP log
+- The web server log
+- The mail log
+- The printer log
+: DHCP hands out addresses and records the MAC and host name.
+
+so2 Logs reach the SIEM, but no rule ever matches them. The raw text looks right. What is the likely cause?
+= They are not being parsed into fields
+- They arrive over an encrypted link
+- They are stored on fast disks
+- They were written in UTC
+: Rules look at fields such as user and src. Without parsing there is only a long line of text.
+
+so2 Choose the TWO sources that best show that data left the network.
+= Firewall or flow logs with byte counts
+= Proxy logs with upload sizes
+- The list of installed fonts
+- The badge reader at the front door
+- The antivirus version report
+: You need to know where it went, and how much.
+
+@siem
+so2 A rule fires 4,000 times a day because of one trusted admin tool. What is the best fix?
+= Exclude that tool's exact parent and signature
+- Delete the rule and save the storage
+- Exclude the whole server network from all rules
+- Lower the severity of every rule
+: A narrow exception keeps the rest visible.
+
+so1 Which outcome is the most dangerous?
+= False negative
+- False positive
+- True positive
+- True negative
+: Something bad happened, and nobody was told.
+
+so2 Which rule best finds password spraying?
+= One source fails on more than 20 accounts in 10 minutes
+- One account fails more than 20 times in 10 minutes
+- One account logs in more than 20 times in a day
+- One source visits more than 20 web pages
+: Count the accounts, not the failures on one account.
+
+so3 Which event completes this correlation rule best: "30 failed logins from one address, then..."?
+= A successful login from the same address
+- A successful login from any other address
+- A printer that runs out of paper
+- A DNS lookup of the company's own site
+: Many failures and then a success from the same source means that the guess worked.
+
+so1 What is Sigma?
+= A shared format for detection rules
+- A brand of firewall for large networks
+- A type of password hash
+- A tool for copying disks
+: Convert a Sigma rule to the language of your own SIEM.
+
+so2 Which dashboard suits a security manager?
+= Trends in severity and response time
+- Raw packets from the web server
+- The full text of the last 5,000 events
+- One analyst's private notes
+: Analysts need open alerts. Managers need trends and problems to decide on.
+
+so3 You search for event=4624 user=svc_* and get 90,000 events. What is the best next step?
+= Exclude the usual hosts, and look at what is left
+- Read all 90,000 events from the top
+- Search again tomorrow, and hope for a smaller number
+- Report 90,000 incidents to management
+: Remove the normal, and the strange stands out.
+
+so2 Which log source helps most to confirm that a phishing link was opened?
+= Web proxy logs
+- DHCP logs
+- Badge logs
+- Backup logs
+: The proxy records who asked for which address, and when.
+
+@formats
+so1 Which format is this?
+` {"user": "cpatel", "action": "login", "ok": false}
+= JSON
+- XML
+- YAML
+- CSV
+: Braces, quoted names and colons.
+
+so2 What should worry you most in this cloud event?
+` "eventName": "ConsoleLogin",
+` "userIdentity": {"type": "Root"},
+` "sourceIPAddress": "198.51.100.23",
+` "additionalEventData": {"MFAUsed": "No"},
+` "responseElements": {"ConsoleLogin": "Success"}
+= The root account logged in with no MFA
+- The event is written in JSON
+- The address has four numbers, with dots
+- The login had a name in English
+: Root should hardly ever be used, and never without MFA.
+
+so1 Which file holds saved Windows events?
+= .evtx
+- .pcap
+- .yaml
+- .docx
+: Open it in Event Viewer or with Get-WinEvent.
+
+so2 A YAML playbook fails to load. The text looks right. What is a common cause?
+= Tabs, or wrong indents
+- Too many blank screens
+- A missing closing tag
+- The file has no password
+: Spaces carry meaning in YAML, and tabs are not allowed.
+
+so2 A timestamp reads 2026-11-03T04:12:55Z. What does the Z mean?
+= The time is in UTC
+- The event is the last one
+- The clock is wrong
+- The zone is unknown
+: Z stands for zero offset from UTC.
+
+so2 After a firewall update, its logs still arrive, but none of the rules match. What should you fix?
+= The parser, because the log format changed
+- The firewall's power supply
+- The analyst's own user account in the SIEM
+- The SIEM's screen colors
+: New field names or a new order break the parser.
+
+so1 Nmap and Nessus can both export results that other tools read. Which format do they commonly use?
+= XML
+- MP3
+- JPEG
+- RTF
+: Nmap uses -oX, and a .nessus file is XML.
+
+so2 Which value is Unix time?
+= 1793679175
+- 2026-11-03T04:12:55Z
+- 11/03/26 04:12 AM
+- Tue Nov 3 04:12:55 2026
+: Seconds since January 1, 1970, in UTC.

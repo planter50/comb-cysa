@@ -1,0 +1,376 @@
+@netioc
+so2 What do these connections suggest?
+` 02:00:01  10.1.4.31 > 203.0.113.50:443   512 bytes
+` 02:05:01  10.1.4.31 > 203.0.113.50:443   508 bytes
+` 02:10:02  10.1.4.31 > 203.0.113.50:443   515 bytes
+` 02:15:01  10.1.4.31 > 203.0.113.50:443   511 bytes
+= Beaconing to a controller
+- A user who is watching long videos
+- A full backup of the file server
+- A port scan of the outside address
+: Steady gaps and steady size, at night.
+
+so2 Which DNS activity best fits tunneling?
+= Thousands of long, random names under one domain
+- One lookup of the company's own website each hour
+- A lookup that is answered from the local cache at once
+- Two lookups for the same mail server within a minute
+: Data is hidden in the names, and the answers carry data back.
+
+so2 Hundreds of lookups for nonsense domains return "no such domain". What is going on?
+= Malware is trying the names on its generated list
+- The DNS server is about to run out of storage
+- A user keeps mistyping the same address by hand
+- The company's own domain has expired this week
+: A domain generation algorithm makes many names, and only a few exist.
+
+ir3 A PC beacons to 203.0.113.50. You want to learn who else is affected. What is the best next step?
+= Search flow and DNS logs for that address and its domain
+- Send an email to all staff to ask who feels infected
+- Reimage the PC first, and look for others next month
+- Block the PC's user from the building until Monday
+: Use the indicator to find the scope before you clean up.
+
+so2 A public web server starts connections to unknown addresses. Why is this strange?
+= Servers normally answer requests and rarely start them
+- Servers are never allowed to use any encryption at all
+- Web servers may connect only to other web servers nearby
+- A server cannot open a connection without a user present
+: It suggests a web shell or another way in.
+
+so2 Two devices claim the address of the gateway, and its MAC address keeps changing. What is this?
+= ARP spoofing
+- DNS tunneling
+- Port mirroring
+- Load balancing
+: Someone places themselves between the users and the gateway.
+
+so2 What is the best way to find a rogue access point in the office?
+= Compare wireless scans with the list of approved devices
+- Ask the internet provider for a list of all its customers
+- Look for the access point with the strongest encryption
+- Wait for users to complain about the speed of the Wi-Fi
+: A device that is not on the list is either new or not yours.
+
+so3 The backup server sends 480 GB out each night. An accounting PC sent 96 GB last night, and its normal is 2 GB. Which one do you investigate first?
+= The accounting PC, because it is far above its own normal
+- The backup server, because it sends the largest amount
+- Both of them, because each is above 90 GB in one night
+- Neither of them, because both amounts are under 1 TB
+: Compare each machine with itself.
+
+so1 One host tries port 3389 on 254 addresses. What is it looking for?
+= Remote Desktop
+- Web servers
+- Mail servers
+- Time servers
+: RDP uses TCP 3389.
+
+@hostioc
+so2 Files on a shared drive get the ending .lockd, one after the other. What do you do first?
+= Isolate the computer that is changing them
+- Restore the files from last night's backup
+- Call the software vendor of the shared drive
+- Rename the files back to their old names
+: Stop the encryption first. Restoring now would only encrypt the files again.
+
+so2 A server's CPU has been near 100% for days, and it talks to port 3333 on an outside address. What is likely?
+= Cryptomining
+- A memory leak in the web app
+- A slow DNS server
+- A normal software update
+: Miners run without pause and report to a pool.
+
+so2 Which command is a warning that ransomware is about to start?
+= vssadmin delete shadows /all
+- ipconfig /flushdns
+- dir C:\Users /s
+- ping 10.1.1.1 -t
+: It removes the restore copies that would help you to recover.
+
+so1 What does persistence mean?
+= The intruder keeps access after a restart
+- The malware runs faster on newer hardware
+- The user keeps clicking on phishing links
+- The log files are kept for a full year
+: Look at Run keys, services, scheduled tasks and new accounts.
+
+so2 File integrity monitoring reports a change to a system file at 03:12. No change was planned. What do you check first?
+= Which process and user changed it
+- Whether the file is in alphabetical order
+- How large the monitoring database is
+- Whether the screen saver was on
+: The change itself is a fact. The process tells you why.
+
+so2 A 7 GB archive named a.7z appears in C:\Windows\Temp at 02:20. What does this suggest?
+= Someone is collecting data to take it out
+- Windows made its normal nightly archive
+- A user saved a large family video there
+- The disk is repairing its own bad sectors
+: Attackers pack data in one file before they send it.
+
+ir2 EDR shows that a program stopped the antivirus service and then cleared the event log. How should you treat this host?
+= As compromised: isolate it and collect evidence
+- As outdated: restart it and install the updates
+- As healthy: no more alerts are coming from it
+- As misconfigured: turn the service on and close
+: Both actions hide something. Quiet now means blind.
+
+so2 Which process name should make you look twice?
+= scvhost.exe
+- svchost.exe
+- services.exe
+- spoolsv.exe
+: Two letters are swapped to look like the real svchost.exe.
+
+@lol
+so2 What is the most suspicious part of this event?
+` parent:  WINWORD.EXE
+` child:   powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand SQBtAHAA...
+` user:    mlee
+= Word started a hidden, encoded PowerShell
+- The user name is only four letters long
+- PowerShell was started with -NoProfile
+- The name WINWORD.EXE is in capital letters
+: A document has no reason to start hidden, encoded script. -NoProfile alone is common.
+
+so1 Why do attackers like living-off-the-land tools?
+= They are already there, signed and trusted
+- They are faster than any other program
+- They work only on computers with no logs
+- They can be used only by administrators
+: Nothing new is installed, so antivirus may see nothing wrong.
+
+so2 certutil.exe is run with -urlcache and a web address. What is it doing?
+= Downloading a file
+- Renewing a certificate
+- Checking the disk for errors
+- Listing the trusted roots
+: It was made for certificates, but it can fetch files.
+
+so2 Which log shows PowerShell code after it was decoded?
+= Event 4104, script block logging
+- Event 4624, successful logon
+- Event 7045, new service
+- Event 1102, log cleared
+: Turn it on before you need it.
+
+so3 You want to stop Office from starting command lines, and keep PowerShell for admins. What fits best?
+= A rule that blocks child processes of Office apps
+- Deleting powershell.exe from each computer
+- Removing Office from the finance department
+- Making all users local administrators for a week
+: Attack surface reduction rules target the bad pair and leave the tool alone.
+
+so2 w3wp.exe on a web server starts cmd.exe /c whoami. What does this point to?
+= A web shell
+- A driver update
+- A printer job
+- A backup test
+: The web server process is running commands for someone.
+
+so2 Which one is normal on a Windows PC?
+= services.exe starts svchost.exe -k netsvcs
+- outlook.exe starts mshta.exe with a web address
+- excel.exe starts cmd.exe /c with a long script
+- explorer.exe starts lsass.exe from C:\Temp
+: services.exe is the right parent for svchost.exe.
+
+so2 A scheduled task named "OneDrive Update" runs C:\ProgramData\od.exe every 10 minutes as SYSTEM. What is wrong?
+= The path and the rights do not fit the name
+- Task names may not contain the word Update
+- OneDrive updates are allowed only at night
+- Scheduled tasks cannot run every 10 minutes
+: The friendly name is a disguise. Check the program.
+
+@appioc
+so2 Which attack does this line show?
+` "GET /download?file=../../../../etc/passwd HTTP/1.1" 200 2914
+= Directory traversal
+- Cross-site scripting
+- SQL injection
+- Password spraying
+: The ../ climbs out of the folder. Status 200 with 2,914 bytes suggests that it worked.
+
+so2 Which attack does this line show?
+` "GET /item?id=7%27%20OR%20%271%27=%271 HTTP/1.1" 200 48211
+= SQL injection
+- Command injection
+- CSRF
+- Directory traversal
+: %27 is a quote mark. '1'='1' is always true.
+
+so3 The same address sent these four requests. Which one needs you most?
+` A  GET /wp-login.php                          404    196
+` B  GET /search?q=%3Cscript%3E                 403    221
+` C  GET /uploads/logo.php?cmd=whoami           200     31
+` D  GET /admin                                 401    188
+= C
+- A
+- B
+- D
+: A script in an upload folder ran a command and answered. The rest were missing, blocked or refused.
+
+so2 Hundreds of 404 errors come from one address in a minute. What is happening?
+= Someone is guessing the names of hidden pages
+- Someone is logged in and is reading many pages
+- The web server is being updated by its vendor
+- The site's certificate has expired this week
+: A tool tries a long list of common names.
+
+so2 The app calls http://169.254.169.254/ because of a user's input. What is the danger?
+= The cloud server's own credentials could leak
+- The user's own browser history could be deleted
+- The website could be shown in the wrong language
+- The server's clock could drift by several minutes
+: This is SSRF against the cloud metadata service.
+
+so2 The site went down at 14:00. What should you check before you call it an attack?
+= Whether a release or change happened just before
+- Whether other companies also have websites
+- Whether the attackers left a phone number
+- Whether the site's colors were changed
+: Many outages are caused by our own changes.
+
+ir3 A file named x.aspx appeared in the upload folder of a web server, and it runs commands. What do you do first?
+= Isolate the server and keep a copy of the file
+- Delete the file and restart the web service
+- Rename the file and watch who asks for it
+- Post the file on a public site to ask for help
+: Deleting it destroys evidence, and the way in is still open.
+
+so1 What does HTTP status 401 mean?
+= No valid login was given
+- The page does not exist
+- The server has crashed
+- The request worked
+: Many in a row point to password guessing.
+
+@cloudioc
+so2 A user logs in from Boston at 9:00 and from Lagos at 9:35. What do you check first?
+= Whether a VPN explains the second address
+- Whether the user has a valid passport
+- Whether Lagos is in another time zone
+- Whether the office in Boston is open
+: VPN exits cause most false alarms of this kind.
+
+ir2 You reset the password of a stolen account, but the attacker still reads mail. Why?
+= Open sessions and app permissions were not revoked
+- The new password was too long for the mail system
+- Passwords change only at the start of each month
+- The attacker is guessing the new password each time
+: Tokens stay valid after a password change. Revoke sessions and apps.
+
+so2 What is the worst sign in this cloud log?
+` 09:14:20  build-bot  ListBuckets
+` 09:15:41  build-bot  StopLogging
+` 09:16:03  build-bot  CreateAccessKey user=admin
+= A build account stopped the logs and made an admin key
+- A build account listed the storage buckets at 9:14
+- Three events happened in less than two minutes
+- The name of the account contains a hyphen
+: It hides, and it makes a way back in. The key for build-bot is stolen.
+
+so2 Forty large servers start in a region that your company never uses. What is likely?
+= Someone is mining cryptocurrency on your account
+- The provider is moving your data to a safer place
+- Your website has suddenly become very popular
+- The region's prices were lowered over the weekend
+: Look for the key that started them, and disable it.
+
+so2 A user approved an app named "Mail Helper" that can read all mail. What is this attack?
+= Consent phishing
+- Session fixation
+- Password spraying
+- DNS poisoning
+: The app has its own access. Revoke it, because a password reset does not help.
+
+so2 What happened first in a typical MFA fatigue attack?
+= The attacker already had the password
+- The user lost the phone on a train
+- The MFA server ran out of memory
+- The company turned off all logins
+: The prompts start only after a correct password.
+
+so2 A security group now allows 0.0.0.0/0 to port 22. What does this mean?
+= The whole internet can try to log in by SSH
+- Nobody at all can reach the server by SSH
+- Only the local machine can use port 22
+- SSH was moved to a random port number
+: 0.0.0.0/0 is every address. Limit it to the VPN or a jump box.
+
+so3 A session token is used from a second country, and there is no new login event. What is the best explanation?
+= The token was stolen, for example by malware
+- The user changed the language in her profile
+- The login page was slow and showed an old time
+- The identity provider doubled the event by mistake
+: With a stolen token there is no login to see. End all sessions, and check the device.
+
+@email
+so2 What is the strongest warning in this message?
+` From: "Dana Ruiz, CFO" <dana.ruiz@example.com>
+` Reply-To: d.ruiz.office@mailbox.example
+` Subject: Payment today
+` Please pay the attached invoice with the new bank details. I cannot take calls.
+= Replies go to another address, and calls are discouraged
+- The subject line has only two words in it
+- The CFO's full name and title are written out
+- The message was sent on a working day, in office hours
+: A different Reply-To and a reason not to call are both classic BEC.
+
+so2 A supplier's real mailbox sends new bank details, and SPF, DKIM and DMARC all pass. What prevents the loss?
+= Calling the supplier on a number already on file
+- Replying to the email to ask if it is real
+- Checking the message again with another filter
+- Waiting one day before you send the payment
+: The mailbox was taken over. A reply would go to the thief.
+
+so1 What does SPF check?
+= Whether the sending server may send for the domain
+- Whether the attachment contains a known virus
+- Whether the reader has opened the message
+- Whether the subject line contains bad words
+: SPF is a list of allowed servers, stored in DNS.
+
+so2 What happens to this message?
+` spf=fail   dkim=fail   dmarc=fail (p=none)
+= It is delivered, because the policy only asks for reports
+- It is refused, because all three checks have failed
+- It goes to spam, because p=none means no trust
+- It is returned to the sender for a new signature
+: Move from none to quarantine and then to reject.
+
+so2 In which order do you read the Received headers to find where a message began?
+= From the bottom up
+- From the top down
+- In alphabetical order
+- By the size of each line
+: Each server adds its line on top.
+
+ir2 A user typed her password into a fake page 5 minutes ago. What is the first step?
+= Reset the password and end all open sessions
+- Block the sender's address on the mail gateway
+- Send the whole company a warning about the email
+- Ask her to delete the message from her inbox
+: The attacker may be logging in now. The other steps come next.
+
+so2 Which address is a look-alike for example.com?
+= exarnple.com
+- www.example.com
+- mail.example.com
+- login.example.com
+: r and n together look like m. The others are inside the real domain.
+
+so2 A web page tells users to press Windows + R, paste a text and press Enter to prove that they are human. What is it?
+= A trick to make them run a command
+- A normal test for people with poor sight
+- A new kind of password manager
+- A way to make the page load faster
+: This is known as ClickFix. No real check asks for this.
+
+so1 What is whaling?
+= Phishing aimed at a senior executive
+- Phishing sent to a million people
+- Phishing by a recorded phone call
+- Phishing through a QR code on a poster
+: The bigger the target, the bigger the payment.

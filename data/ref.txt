@@ -1,0 +1,611 @@
+# exam | How the CySA+ exam works
+> Facts from CompTIA, checked in December 2026. Confirm the details at comptia.org before you book.
+## At a glance
+| | |
+| **Exam code** | **CS0-004**, also called version 4. It started on June 23, 2026 |
+| **Questions** | At most 85 |
+| **Time** | 165 minutes |
+| **Passing** | **750** on a scale from 100 to 900. That is not 75% |
+| **Question types** | Multiple choice, and **performance-based questions** (PBQs): small hands-on tasks |
+| **Experience** | About 4 years in a security or SOC job is recommended. It is not required |
+| **Fee** | About $425 in the US |
+| **Good for** | 3 years. Renew with 60 continuing education units |
+!! The older exam, **CS0-003**, ended on December 22, 2026 in English. Check that each book or video you use says **CS0-004**.
+## What is on it
+| Domain | Share | Units on this site |
+| **1. Security Operations** | 34% | 1 to 5 |
+| **2. Vulnerability Management** | 26% | 6 and 7 |
+| **3. Incident Response and Management** | 24% | 8 |
+| **4. Reporting and Communication** | 16% | 9 |
+CySA+ is a **defender's** exam. It asks what a log means, what you do first, and what you write down.
+## Performance-based questions
+You may see a screen with logs, a network map or scan results, and have to pick, sort or fill in. They often come **first**.
+- Read the task before the logs.
+- If one takes more than five minutes, **mark it** and go on. Come back at the end.
+- Partial answers may earn points, so never leave one empty.
+The [lab](#/drills) on this site trains the same skills.
+## If you do not pass
+You can take it again at once after the first try. After the second, and each one after that, you wait **14 days**. You pay each time.
+## A plan that works
+[order] Use this site in this order
+Take the first check-up to find your gaps
+Read each lesson and take its 10-question quiz
+Do daily mixed practice and flashcards
+Work through the investigations and the lab
+Take a short exam every week or two
+Take two full exams in the last two weeks
+Rest the day before
+: Plan 8 to 12 weeks. Short daily sessions beat long weekends.
+## Answering tips
+- Look for the word that decides: **first**, **best**, **most likely**, **next**.
+- **First** often means: confirm it, or contain it. It seldom means wipe or restore.
+- If two answers are right, take the one that **keeps evidence** or **lowers the risk soonest**.
+- In a log, look for **who, from where, what, and did it work**.
+- There is no penalty for a wrong answer. Never leave one blank.
+
+# ports | Ports to know
+> TCP unless noted. Learn the number, and also why an attacker likes it.
+## Files, mail and names
+| Port | Service | Why it matters |
+| **20, 21** | FTP | Passwords in plain text |
+| **22** | SSH, SFTP | Target of password guessing |
+| **23** | Telnet | Plain text. Turn it off |
+| **25** | SMTP | Malware that sends spam. 587 is for sending with a login |
+| **53** (TCP and UDP) | DNS | Tunneling and beacons |
+| **69** (UDP) | TFTP | No login at all |
+| **110, 143** | POP3, IMAP | Encrypted versions use 995 and 993 |
+| **445** | SMB | Lateral movement and ransomware |
+## Web and remote access
+| Port | Service | Why it matters |
+| **80, 443** | HTTP, HTTPS | Most controllers hide here |
+| **3389** | RDP | A favorite way in for ransomware |
+| **5900** | VNC | Often a weak password |
+| **5985, 5986** | WinRM | PowerShell from a distance |
+| **8080, 8443** | Other web ports | Forgotten admin pages |
+## Directory, time and management
+| Port | Service | Why it matters |
+| **88** | Kerberos | Ticket attacks |
+| **123** (UDP) | NTP | Wrong time ruins timelines |
+| **135, 139** | RPC, NetBIOS | Finding and moving in Windows networks |
+| **161, 162** (UDP) | SNMP | The word "public" as a password |
+| **389, 636** | LDAP, LDAPS | Lists of users |
+| **514** | Syslog (UDP) | Easy to fake. Use TLS on 6514 |
+## Databases and industry
+| Port | Service | Why it matters |
+| **1433** | Microsoft SQL Server | Should never face the internet |
+| **1521** | Oracle | The same |
+| **3306** | MySQL | The same |
+| **5432** | PostgreSQL | The same |
+| **502** | Modbus | Controls machines with no login |
+| **4444** | None by default | The default of the Metasploit tool. Look twice |
+
+# events | Windows and Linux log guide
+> The lines that tell a story. The number is only the start: ask who, from where and what came next.
+## Windows logons
+| Event | Meaning | Think of |
+| **4624** | Logon succeeded | Look at the **type** and the source |
+| **4625** | Logon failed | Many names, one try each: spraying |
+| **4634, 4647** | Logoff | End of the session |
+| **4648** | Logon with other credentials | "Run as", or lateral movement |
+| **4672** | Special rights given | An administrator logged on |
+| **4740** | Account locked | Guessing |
+| **4768, 4769** | Kerberos ticket asked for | Many 4769 with RC4: Kerberoasting |
+| **4776** | NTLM check | Old protocol, relay attacks |
+## Logon types
+| Type | Means |
+| **2** | At the keyboard |
+| **3** | Over the network, such as a file share |
+| **4** | Scheduled task |
+| **5** | Service |
+| **7** | Unlock |
+| **10** | Remote Desktop |
+## Windows changes
+| Event | Meaning |
+| **1102** | Security log was cleared |
+| **4688** | Process started. Turn on the command line |
+| **4697, 7045** | Service installed |
+| **4698** | Scheduled task created |
+| **4720** | User created |
+| **4726** | User deleted |
+| **4728, 4732, 4756** | Added to a group |
+| **4104** | PowerShell script block |
+| **4662** | Directory object used. With replication rights from a PC: DCSync |
+## Sysmon
+| Event | Meaning |
+| **1** | Process created, with hash and parent |
+| **3** | Network connection |
+| **8** | Thread made in another process |
+| **10** | Another process opened, such as lsass |
+| **11** | File created |
+| **13** | Registry value set |
+| **22** | DNS query |
+## Linux files
+| File | Holds |
+| `/var/log/auth.log` | Logins and sudo on Debian and Ubuntu |
+| `/var/log/secure` | The same on Red Hat |
+| `/var/log/syslog` or `messages` | General system events |
+| `/var/log/audit/audit.log` | Detailed audit records |
+| `/var/log/apache2/access.log` | Web requests |
+| `~/.bash_history` | Commands of a user. Easy to delete |
+## Web status codes
+| Code | Means | Think of |
+| **200** | It worked | An attack with 200 needs you |
+| **301, 302** | Go elsewhere | Normal after a login |
+| **401** | No valid login | Guessing |
+| **403** | Not allowed | Blocked, or tested |
+| **404** | Not there | Many at once: a scanner |
+| **500** | The server failed | Odd input may have broken something |
+
+# commands | Commands you should recognize
+> You will not type them in most questions, but you must know what they do.
+## Windows
+| Command | Does |
+| `netstat -abno` | Connections, with program and process ID |
+| `tasklist /svc` | Processes and their services |
+| `net user`, `net localgroup administrators` | Lists users and admins |
+| `schtasks /query /fo LIST /v` | Scheduled tasks in detail |
+| `wevtutil cl Security` | Clears a log. A bad sign |
+| `vssadmin delete shadows /all` | Deletes restore copies. A very bad sign |
+| `certutil -hashfile a.exe SHA256` | Hash of a file |
+| `certutil -urlcache -f` | Downloads a file. Suspicious |
+| `Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625}` | Failed logons in PowerShell |
+| `Get-FileHash a.exe` | SHA-256 in PowerShell |
+## Linux
+| Command | Does |
+| `ss -tulpn` | Open ports and their programs |
+| `ps aux --forest` | Processes as a tree |
+| `last`, `lastb` | Good and failed logins |
+| `find / -perm -4000 2>/dev/null` | Files with SUID |
+| `crontab -l`, `ls /etc/cron*` | Planned jobs |
+| `sha256sum file` | Hash |
+| `strings file` | Readable text inside a file |
+| `file name` | Real type of a file |
+| `grep -E 'a.b' log` | Lines that match a pattern |
+| `awk '{print $1}' log` | First column |
+| `sort x.txt` then `uniq -c` | Counts repeats |
+## Network
+| Command | Does |
+| `tcpdump -i eth0 -nn -w out.pcap port 53` | Saves DNS packets |
+| `nmap -sS -sV -p- host` | All ports, with versions |
+| `nmap -sn 10.1.4.0/24` | Which hosts are up |
+| `dig TXT _dmarc.example.com` | DMARC policy |
+| `whois example.com` | Owner and dates |
+| `nslookup name` | Address of a name |
+| `curl -I https://example.com` | Headers of a page |
+## Wireshark filters
+| Filter | Shows |
+| `ip.addr == 10.1.4.20` | One host |
+| `tcp.port == 445` | SMB |
+| `dns.qry.name contains "example"` | DNS questions |
+| `http.request.method == "POST"` | Data sent to websites |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 0` | New connection attempts |
+| `tls.handshake.extensions_server_name` | Names in TLS |
+
+# tools | Tool guide
+> Names you will meet on the exam, and the one thing to remember about each.
+## Watch and respond
+[drug] SIEM
+Class: Splunk, Microsoft Sentinel, Elastic, QRadar
+Use: Collects logs, searches them and raises alerts
+Watch: Only as good as its logs and its rules
+[drug] EDR and XDR
+Class: CrowdStrike, Microsoft Defender, SentinelOne
+Use: Sees processes on each computer, and can isolate it. XDR adds mail, cloud and network
+Watch: Hosts with no agent are blind spots
+[drug] SOAR
+Class: Automation
+Use: Connects tools and runs playbooks
+Watch: Mistakes run fast. Add limits and approval
+[drug] Zeek
+Class: Network records
+Use: Detailed logs of each connection
+Watch: It records more than it alarms
+[drug] Snort and Suricata
+Class: IDS or IPS
+Use: Alert on patterns in traffic
+Watch: They block only when they are in the path
+## Look closely
+[drug] Wireshark and tcpdump
+Class: Packet capture
+Use: Read single packets and whole conversations
+Watch: Cannot read inside TLS without keys
+[drug] VirusTotal
+Class: Reputation
+Use: Checks hashes, files, links and domains against many engines
+Watch: What you upload is shared. Search by hash first
+[drug] Joe Sandbox and Cuckoo
+Class: Sandbox
+Use: Run a file safely, and record what it does
+Watch: Some malware notices and stays quiet
+[drug] CyberChef
+Class: Decoder
+Use: Base64, hex, URL and many more, in steps
+Watch: Decoding is not decrypting
+[drug] YARA
+Class: File patterns
+Use: Finds files that look like a family of malware
+Watch: Loose rules match good files
+[drug] Volatility
+Class: Memory forensics
+Use: Processes and connections from a memory image
+Watch: You must capture memory before the power goes off
+[drug] MISP
+Class: Threat intelligence platform
+Use: Stores and shares indicators
+Watch: Old indicators need an end date
+## Scan
+[drug] Nessus and OpenVAS
+Class: Vulnerability scanner
+Use: Finds known flaws on hosts
+Watch: Without a login, they guess from version numbers
+[drug] Nuclei
+Class: Template scanner
+Use: Fast checks for new flaws
+Watch: Quality depends on the template
+[drug] Nmap and Masscan
+Class: Port scanner
+Use: Nmap is detailed, Masscan is very fast
+Watch: Only with permission
+[drug] Burp Suite and ZAP
+Class: Web proxy and scanner
+Use: Stop, change and repeat web requests
+Watch: Scanners miss business logic
+[drug] Nikto
+Class: Web server scanner
+Use: Finds old files and weak settings
+Watch: Very loud in the logs
+[drug] Prowler, ScoutSuite and Checkov
+Class: Cloud
+Use: The first two check live accounts. Checkov reads infrastructure code
+Watch: A finding needs an owner
+[drug] Trivy
+Class: Container scanner
+Use: Finds flaws in images and code
+Watch: Fix the base image, not the running copy
+## Test yourself
+[drug] Metasploit
+Class: Exploit framework
+Use: Proves that a flaw can be used
+Watch: Written permission first
+[drug] Atomic Red Team and Caldera
+Class: Attack simulation
+Use: Safe tests of ATT&CK techniques. Caldera runs whole chains
+Watch: Tell the SOC lead, and clean up afterward
+[drug] Maltego and Recon-ng
+Class: Open source research
+Use: Links between people, domains and addresses
+Watch: Respect privacy and law
+
+# scores | Scores and formulas
+> Everything you may have to calculate or read. Try the calculators in the [lab](#/drills).
+## CVSS 3.1 severity
+| Score | Severity |
+| **0.0** | None |
+| **0.1 to 3.9** | Low |
+| **4.0 to 6.9** | Medium |
+| **7.0 to 8.9** | High |
+| **9.0 to 10.0** | Critical |
+## Reading a vector
+| Part | Values, worst first | Asks |
+| **AV** attack vector | Network, Adjacent, Local, Physical | From where? |
+| **AC** attack complexity | Low, High | How hard? |
+| **PR** privileges required | None, Low, High | Login needed? |
+| **UI** user interaction | None, Required | Must a user act? |
+| **S** scope | Changed, Unchanged | Does it reach beyond? |
+| **C, I, A** | High, Low, None | What is harmed? |
+CVSS **4.0** splits UI into None, Passive and Active, adds **AT** (attack requirements), and replaces scope with a second set of impacts for **subsequent systems**.
+[widget:cvss]
+## Severity, likelihood, risk
+| Score | From | Answers |
+| **CVSS** | FIRST | How bad would it be? |
+| **EPSS** | FIRST | How likely is an attack in the next 30 days? |
+| **KEV** | CISA | Is it used in real attacks? Yes or no |
+## Risk in money
+| Formula | Example |
+| **SLE** = asset value x exposure factor | $200,000 x 40% = $80,000 |
+| **ALE** = SLE x yearly rate (ARO) | $80,000 x 0.05 = $4,000 |
+| **Value of a control** = ALE before - ALE after - yearly cost | $20,000 - $5,000 - $6,000 = $9,000 |
+## Detection quality
+| Name | Formula |
+| **False positive share** | False alerts / all alerts |
+| **True positive rate** | Attacks caught / all real attacks |
+| **MTTD** | Mean of (noticed - started) |
+| **MTTR** | Mean of (acted or fixed - noticed). Read which one is meant |
+## Subnet sizes
+| Prefix | Mask | Addresses | Usable |
+| **/24** | 255.255.255.0 | 256 | 254 |
+| **/25** | 255.255.255.128 | 128 | 126 |
+| **/26** | 255.255.255.192 | 64 | 62 |
+| **/27** | 255.255.255.224 | 32 | 30 |
+| **/28** | 255.255.255.240 | 16 | 14 |
+| **/29** | 255.255.255.248 | 8 | 6 |
+| **/30** | 255.255.255.252 | 4 | 2 |
+
+# attack | ATT&CK on one page
+> The 15 tactics of the enterprise matrix, with a sign for each. Version 19 (April 2026) split "Defense Evasion" in two.
+## From the outside in
+| Tactic | The attacker wants to | A sign you may see |
+| **Reconnaissance** | Learn about you | Scans, searches for staff |
+| **Resource Development** | Get ready | New look-alike domains |
+| **Initial Access** | Get in | Phishing, a flaw in a public app |
+| **Execution** | Run code | Office starts PowerShell |
+| **Persistence** | Stay | Run key, scheduled task |
+| **Privilege Escalation** | Get more rights | A user becomes admin |
+## Inside the network
+| Tactic | The attacker wants to | A sign you may see |
+| **Stealth** | Hide | svchost.exe in a wrong folder |
+| **Defense Impairment** | Break your tools | Antivirus stopped, log cleared |
+| **Credential Access** | Steal logins | Something opens lsass.exe |
+| **Discovery** | Look around | `whoami`, `net group`, `nltest` |
+| **Lateral Movement** | Reach other hosts | RDP or SMB between PCs |
+## Toward the goal
+| Tactic | The attacker wants to | A sign you may see |
+| **Collection** | Gather data | A large archive in a temp folder |
+| **Command and Control** | Give orders | Beacons |
+| **Exfiltration** | Take data out | Large uploads at night |
+| **Impact** | Do damage | Files encrypted or wiped |
+## Kill Chain and ATT&CK side by side
+| Kill Chain | Roughly in ATT&CK |
+| Reconnaissance | Reconnaissance |
+| Weaponization | Resource Development |
+| Delivery | Initial Access |
+| Exploitation | Execution |
+| Installation | Persistence |
+| Command and control | Command and Control |
+| Actions on objectives | Collection, Exfiltration, Impact |
+
+# laws | Rules, standards and clocks
+> What applies to whom, and how fast. This is study help and not legal advice.
+## Reporting clocks
+| Rule | Who | Clock |
+| **GDPR** | Personal data of people in the EU | 72 hours after becoming aware |
+| **SEC Form 8-K, Item 1.05** | US public companies | 4 business days after deciding that it is material |
+| **HIPAA** | US health data | Without delay, at most 60 days |
+| **PCI DSS** | Payment cards | Bank and card brands at once |
+| **CIRCIA** | US critical infrastructure | 72 hours, and 24 hours after a ransom payment. The final rule was still under review in late 2026 |
+| **State laws** | People in each US state | Differ. Ask legal |
+## Frameworks
+| Name | Is |
+| **NIST CSF 2.0** | Six functions: Govern, Identify, Protect, Detect, Respond, Recover |
+| **NIST SP 800-61 Rev. 3** | Incident response as part of CSF 2.0 (April 2025) |
+| **ISO 27001 and 27002** | A system you can be certified for, and the guide to its controls |
+| **CIS Controls and Benchmarks** | What to do first, and exact settings |
+| **OWASP Top 10:2025** | The main risks in web apps |
+| **OWASP Top 10 for LLM apps** | The main risks in AI apps. Prompt injection is first |
+| **NIST AI RMF** | Govern, Map, Measure, Manage |
+| **PCI DSS 4.0.1** | Rules for card data |
+## How fast to fix
+CISA's directive **BOD 26-04** (June 2026) replaced BOD 22-01 and 19-02. US federal agencies now get a deadline from four facts: is it **exposed**, is it in **KEV**, can the attack be **automated**, and is the impact **total**? The groups are 3 days, 14 days, 60 days, or the next upgrade.
+[widget:bod]
+## OWASP Top 10:2025
+1. Broken access control (now with SSRF)
+2. Security misconfiguration
+3. Software supply chain failures
+4. Cryptographic failures
+5. Injection
+6. Insecure design
+7. Authentication failures
+8. Software or data integrity failures
+9. Security logging and alerting failures
+10. Mishandling of exceptional conditions
+
+# playbooks | Six pocket playbooks
+> The first hour, step by step. Adapt them to your own plan.
+## Attacks on people
+[checklist] A user entered a password on a fake page
+* Reset the password and end all sessions
+* Check for new MFA methods, mail rules and app permissions
+Search mail and sign-in logs for the sender, link and address
+Block the domain and remove the email from all mailboxes
+Warn finance if money could be the goal
+Thank the user, and write down the times in UTC
+[checklist] Payment fraud by email
+* Call the bank at once and ask to recall the payment
+* Call the supplier on a number already on file
+Secure the mailbox that was used
+Keep the emails with full headers
+Tell legal and the insurer
+Make a rule: new bank details always need a phone call
+## Malware
+[checklist] Malware on one computer
+* Isolate it through EDR, and leave it on
+Capture memory
+Find the process, its parent, its file and its hash
+Search all hosts for the hash, address and domain
+Look for persistence: Run keys, tasks, services, accounts
+Rebuild it, change the passwords that were used on it, and watch
+[checklist] Ransomware
+* Isolate the source and disconnect the shares
+* Check that the backups are offline and safe
+* Declare the incident and move to a safe channel
+Find the first host and the stolen account
+Learn how long they were inside
+Close the way in, before you restore
+Restore from a backup older than the break-in
+## Servers and cloud
+[checklist] Web shell on a server
+* Isolate it, and save memory, disk and logs
+Find how the file came in
+Look at which other systems the server reached
+Rebuild, patch, and change every password and key on it
+Write a rule: a web server process starts a shell
+[checklist] Stolen cloud key or token
+* Disable the key or end the sessions
+Read the audit log since the first strange use
+Look in all regions for new servers, users and keys
+Check whether logging was turned off
+Move keys to a secrets manager, and use short-lived access
+
+# mnemonics | Memory aids
+> Short hooks for long lists.
+## Lists in order
+[cards]
+Incident response: **"PDACER, then learn"** :: Prepare, Detect, Analyze, Contain, Eradicate, Recover, and Post-incident.
+Kill Chain: **"Real World Data Exploits Install Common Attacks"** :: Recon, Weaponize, Deliver, Exploit, Install, Command and control, Actions.
+Volatility: **"Cache, RAM, Swap, Disk, Remote, Tape"** :: From gone in a blink to there for years.
+CSF 2.0: **"Good Internet Practice Detects Real Risks"** :: Govern, Identify, Protect, Detect, Respond, Recover.
+Pyramid of Pain: **"Hashes In Domains Are Trivial Things"** :: Hashes, IP addresses, Domains, Artifacts, Tools, TTPs.
+## Threats and mail
+[cards]
+**STRIDE** :: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
+SPF, DKIM, DMARC: **"Sender, Seal, Sentence"** :: Who may send, was it changed, and what happens if it fails.
+Risk: **"MATA"** :: Mitigate, Accept, Transfer, Avoid.
+## Logs and scans
+[cards]
+4624 and 4625 :: **4 is for "for sure in"**, and 5 is for "failed".
+SYN answers :: **SYN-ACK: come in. RST: closed. Silence: a guard at the door.**
+KEV, EPSS, CVSS :: **Is it** used, **will it** be used, **how bad** is it?
+SAST and DAST :: **S**tatic reads the **s**ource. **D**ynamic pokes the **d**oor.
+RPO and RTO :: **P**oint is how far back. **T**ime is how long down.
+
+# start | New to security? Start here
+> CySA+ is a middle-level exam. You can still start from zero, if you give it time.
+## What an analyst does
+A **security operations center (SOC)** watches a company's computers day and night. An analyst reads **alerts**, decides which ones are real, and acts or calls someone who can. It is part detective work, part first aid and part good writing.
+## One alert, five steps
+[order] What you do with each alert
+Read it: what, who, where, when
+Look around: what happened before and after?
+Decide: is it real?
+Act: contain, escalate or close
+Write it down
+: You will do this thousands of times. The site has you do it hundreds of times.
+## Words you will see
+[cards]
+Log :: A diary that a computer keeps. One line for each event.
+Host :: Any computer on a network.
+IP address :: The number of a computer on a network, such as 10.1.4.20.
+Port :: A numbered door on a computer. Web pages use door 443.
+Hash :: A fingerprint of a file. Change one letter, and the fingerprint changes.
+Vulnerability :: A weak point.
+Exploit :: A way to use a weak point.
+Indicator (IoC) :: A clue that someone was here: an address, a hash, a name.
+## Three habits
+- **Slow down and read the line.** Most answers are in the log.
+- **Ask what is normal.** Strange only means something next to normal.
+- **Write as you go.** Time in UTC, what you saw, what you did.
+## Practice at home, for free
+Install **Wireshark** and look at your own traffic. Open the **Event Viewer** on Windows, and find event 4624. Try the free rooms and labs in the [sources](#/ref/resources). Only test systems that you own or have permission to test.
+## Where to begin
+If ports and addresses are new to you, start with **Networks and addresses** and take Unit 1 slowly. If you already work in IT, take the first check-up, and it will show you where to start.
+
+# glossary | Glossary
+> Short meanings for the words and letters on this site.
+## Terms
+[glossary]
+802.1X :: Login to the network itself before a device may use it.
+ACL :: Access control list. Who may use what.
+ALE :: Annualized loss expectancy. Expected loss per year.
+APT :: Advanced persistent threat. A skilled and patient group.
+ARO :: Annualized rate of occurrence. How often per year.
+ASV :: Approved Scanning Vendor for PCI scans.
+ATT&CK :: MITRE's catalog of attacker behavior.
+Baseline :: What normal looks like.
+BEC :: Business email compromise. Payment fraud by email.
+Beacon :: Regular short contact with a controller.
+C2 :: Command and control. How an attacker sends orders.
+CASB :: Cloud access security broker. Watches the use of cloud apps.
+CDN :: Content delivery network. Copies of a website near its visitors.
+CHD :: Cardholder data.
+CIRCIA :: US law on reporting cyber incidents in critical infrastructure.
+CSPM :: Cloud security posture management. Finds weak cloud settings.
+CSRF :: Cross-site request forgery. Your browser is tricked into sending a request.
+CVE :: A number for one known flaw.
+CVSS :: Score for how severe a flaw is.
+CWE :: A number for a kind of weakness.
+DAST :: Dynamic testing of a running app.
+DGA :: Domain generation algorithm.
+DKIM :: A signature that shows an email was not changed.
+DLP :: Data loss prevention.
+DMARC :: Tells receivers what to do when SPF and DKIM fail.
+Dwell time :: How long an intruder was inside before being noticed.
+EDR :: Endpoint detection and response.
+EPSS :: Chance that a flaw is attacked in the next 30 days.
+FIDO2 :: Login standard behind passkeys and security keys.
+FIM :: File integrity monitoring.
+Golden ticket :: A forged Kerberos ticket that opens the whole domain.
+Honeypot :: A fake system that attracts attackers.
+IaC :: Infrastructure as code.
+IAM :: Identity and access management.
+ICS :: Industrial control system.
+IDOR :: Insecure direct object reference. Change an ID, see someone else's data.
+IDS, IPS :: Detects attacks, and also blocks them.
+IoA, IoC :: Sign of an attack in progress, and a trace left behind.
+ISAC :: Group that shares threat information within an industry.
+JWT :: JSON Web Token. A signed token for web logins.
+Kerberoasting :: Asking for service tickets in order to crack their passwords.
+KEV :: CISA's list of known exploited vulnerabilities.
+KPI, KRI :: How well you do, and whether risk is growing.
+Lateral movement :: Going from one machine to the next.
+LOLBin :: A trusted system tool that is misused.
+MFA :: Multifactor authentication.
+MOU :: Memorandum of understanding.
+MTTD, MTTR :: Mean time to detect, and to respond or remediate.
+NAC :: Network access control. Checks a device before it may join.
+NVD :: US National Vulnerability Database.
+OAuth :: Lets one app use another on your behalf.
+OSINT :: Open source intelligence. From public sources.
+PAM :: Privileged access management.
+PBQ :: Performance-based question.
+PCAP :: File with captured packets.
+PHI, PII :: Protected health information, and personally identifiable information.
+Pivot :: To use one clue, or one host, to reach the next.
+PLC :: Programmable logic controller. Runs a machine.
+RBAC :: Role-based access control.
+RPO, RTO :: Data you can lose, and time you can be down.
+SAML :: XML-based single sign-on.
+SASE :: Network and security from the cloud.
+SAST :: Static testing of source code.
+SBOM :: Software bill of materials.
+SCA :: Software composition analysis. Checks libraries.
+SCADA :: System that controls industrial sites from a distance.
+SIEM :: Collects and searches logs, and raises alerts.
+Sinkhole :: Server that catches traffic to bad names.
+SLA, SLO :: A promise to others, and your own goal.
+SLE :: Single loss expectancy.
+SOAR :: Security orchestration, automation and response.
+SPF :: List of servers that may send mail for a domain.
+SSO :: Single sign-on.
+SSRF :: Server-side request forgery. The server is tricked into sending a request.
+STIX, TAXII :: The language for threat data, and its delivery.
+TLP :: Traffic Light Protocol. With whom you may share.
+TTP :: Tactics, techniques and procedures.
+UEBA :: User and entity behavior analytics.
+WAF :: Web application firewall.
+Web shell :: A script on a web server that runs commands for an attacker.
+XDR :: EDR with mail, cloud and network added.
+XSS :: Cross-site scripting. The attacker's script runs in your browser.
+YARA :: Rules that find files by pattern.
+Zero-day :: A flaw that is attacked before a fix exists.
+Zero trust :: Never trust, always verify.
+
+# resources | Sources and free resources
+> Where the facts come from, and where to go deeper. Links open the source site.
+## From CompTIA
+[links]
+CySA+ V4 page :: https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4 :: Exam details and booking
+Exam objectives CS0-004 (PDF) :: https://lecbyo.files.cmp.optimizely.com/download/68b1eae88e5011f08868a275d699e612 :: The full outline. Tick off each line
+## Attacks and defense
+[links]
+MITRE ATT&CK :: https://attack.mitre.org :: Tactics, techniques and groups
+Atomic Red Team :: https://github.com/redcanaryco/atomic-red-team :: Small tests for each technique
+Sigma rules :: https://github.com/SigmaHQ/sigma :: Thousands of detections to read
+CyberChef :: https://gchq.github.io/CyberChef/ :: Decode anything in the browser
+## Vulnerabilities
+[links]
+CISA KEV catalog :: https://www.cisa.gov/known-exploited-vulnerabilities-catalog :: Flaws used in real attacks
+EPSS :: https://www.first.org/epss/ :: How it works, and the data
+CVSS :: https://www.first.org/cvss/ :: Guides and calculators for 3.1 and 4.0
+National Vulnerability Database :: https://nvd.nist.gov :: Details on each CVE
+OWASP Top 10:2025 :: https://owasp.org/Top10/2025/ :: Web app risks with examples
+## Response
+[links]
+NIST SP 800-61 Rev. 3 :: https://csrc.nist.gov/pubs/sp/800/61/r3/final :: Incident response with CSF 2.0
+NIST Cybersecurity Framework :: https://www.nist.gov/cyberframework :: The six functions
+## Free practice
+[links]
+Wireshark sample captures :: https://wiki.wireshark.org/SampleCaptures :: Real packets to open
+PortSwigger Web Security Academy :: https://portswigger.net/web-security :: Free web labs from the makers of Burp Suite
+TryHackMe :: https://tryhackme.com :: Guided rooms, many of them free
+## About this site
+All questions, logs and cases are written for this site. None come from the real exam. Addresses such as 203.0.113.x and names that end in .example are reserved for teaching and belong to nobody. This site is not connected to CompTIA. If you find a mistake, use "Report a mistake" at the bottom of any page.

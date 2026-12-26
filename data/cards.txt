@@ -1,0 +1,227 @@
+net | How many usable addresses does a /24 have? | 254
+net | How many usable addresses does a /28 have? | 14
+net | The three private IPv4 ranges | 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+net | TCP handshake, in order | SYN, SYN-ACK, ACK
+net | Ports of SSH, DNS, HTTPS, SMB, RDP | 22, 53, 443, 445, 3389
+oswin | What does lsass.exe hold? | Logins: password hashes and tickets in memory
+oswin | Normal folder of svchost.exe | C:\Windows\System32
+oswin | Normal parent of svchost.exe | services.exe
+oswin | Which registry key starts programs at login? | Run (in HKCU or HKLM, under Software\Microsoft\Windows\CurrentVersion)
+oslin | Which file holds Linux password hashes? | /etc/shadow
+oslin | chmod 640: who can do what? | Owner reads and writes, group reads, others nothing
+oslin | Where do SSH logins appear on Debian and Ubuntu? | /var/log/auth.log
+oslin | What does SUID do? | The program runs with the rights of the file's owner
+arch | Container or virtual machine: which shares the host's kernel? | Container
+arch | Who patches the operating system in IaaS? | The customer
+arch | Who patches the operating system in SaaS? | The provider
+arch | What does a load balancer do for security logs? | It can hide the real client address, unless it passes it on in a header
+zta | Zero trust in one sentence | Never trust, always verify
+zta | What does SASE combine? | Network access and security, delivered from the cloud
+zta | Segmentation or microsegmentation: which works per workload? | Microsegmentation
+zta | East-west traffic | Traffic between machines inside the network
+ot | What does a PLC do? | Controls a machine or process
+ot | Which goal comes first in OT? | Safety and availability
+ot | Modbus port, and its weakness | TCP 502. It has no login and no encryption
+ot | Safest way to find devices in an OT network | Passive listening
+iam | Three kinds of MFA factor | Something you know, have, or are
+iam | Which MFA resists phishing? | Passkeys and FIDO2 security keys
+iam | SAML or OpenID Connect: which uses XML? | SAML
+iam | What does PAM do? | Guards, limits and records administrator accounts
+iam | Least privilege | Only the access that the job needs, only while it is needed
+crypto | Symmetric or asymmetric: which is fast for large data? | Symmetric, such as AES
+crypto | Signing: which key signs and which one checks? | The private key signs, the public key checks
+crypto | Length of SHA-256 in hex characters | 64
+crypto | Length of MD5 in hex characters | 32
+crypto | What does a salt do? | Makes equal passwords give different hashes
+data | PII, PHI, CHD | Personal, health and cardholder data
+data | What does DLP do? | Finds and stops sensitive data that is leaving
+data | Masking or tokenization: which can be reversed through a vault? | Tokenization
+data | Three states of data | At rest, in transit, in use
+logs | Event 4624 | Successful logon
+logs | Event 4625 | Failed logon
+logs | Event 1102 | Security log cleared
+logs | Event 4688 | A new process started
+logs | Most severe syslog level | 0, Emergency
+logs | Why do clocks need NTP? | So that events from different systems line up
+siem | True positive | An alert, and a real attack
+siem | False negative | A real attack, and no alert
+siem | First fix for a noisy rule | Tune it: exclude the known good case exactly
+siem | SIEM, EDR, SOAR in one word each | Search, endpoint, automate
+formats | Which format uses { } and "key": value? | JSON
+formats | Which format uses spaces for structure? | YAML
+formats | What does CEF look like? | One line that begins with CEF:0 and has fields split by pipes
+formats | What does a SIEM parser do? | Cuts each log line into named fields
+netioc | Sign of beaconing | Small, regular connections to the same place
+netioc | Sign of DNS tunneling | Many long, random names under one domain
+netioc | DGA | Domain generation algorithm: malware makes many names to try
+netioc | Traffic between office PCs on port 445 | Possible lateral movement
+hostioc | Two signs that ransomware is at work | Many files renamed quickly, and shadow copies deleted
+hostioc | High CPU for days, and a pool on port 3333 | Cryptomining
+hostioc | Four common places for persistence | Run keys, services, scheduled tasks, new accounts
+hostioc | Large archive in a temp folder | Data staged to be taken out
+lol | LOLBin | A trusted system tool that an attacker misuses
+lol | What does -EncodedCommand take? | Base64 of UTF-16LE text
+lol | What does IEX do in PowerShell? | Runs text as code
+lol | Event for PowerShell script blocks | 4104
+lol | Why is Word starting cmd.exe a bad sign? | Documents have no reason to run commands
+appioc | ../ in a web request | Directory traversal
+appioc | %27 in a web request | A quote mark, often SQL injection
+appioc | Status 401, 403, 404, 500 | No login, forbidden, not found, server error
+appioc | w3wp.exe starts cmd.exe | Web shell
+cloudioc | Impossible travel | Two logins too far apart for the time between them
+cloudioc | 169.254.169.254 | Cloud metadata address, a target of SSRF
+cloudioc | After a stolen token, what beyond a password reset? | End sessions and remove app permissions
+cloudioc | Consent phishing | A user is tricked into approving a harmful app
+email | SPF, DKIM, DMARC | Who may send, was it changed, and what to do if checks fail
+email | DMARC p=none | Only report. Nothing is blocked
+email | BEC | Business email compromise: a real or fake boss or supplier asks for money
+email | How to read Received headers | From the bottom up
+email | Whaling, vishing, smishing | Phishing of executives, by voice, by text message
+packets | Capture filter or display filter: which can you change later? | Display filter
+packets | tcpdump option to save to a file | -w file.pcap
+packets | SYN answered by RST | Port closed
+packets | SYN with no answer | Port filtered, or the host is off
+nids | Zeek or Snort: which mainly logs everything? | Zeek
+nids | sid range for your own Snort rules | 1000000 and up
+nids | IDS or IPS: which is in the path of traffic? | IPS
+nids | orig_bytes in Zeek's conn.log | Bytes that the starting side sent
+files | First two characters of a Windows program | MZ
+files | Safest first step with an unknown file | Hash it, and look up the hash
+files | What does YARA do? | Finds files that match patterns
+files | Static or dynamic analysis: which runs the file? | Dynamic
+regex | \d, \w, \s | Digit, word character, white space
+regex | Why write \. for a dot? | A plain dot matches any character
+regex | Base64 hint at the end | One or two = signs
+regex | grep -i, -v, -r | Ignore case, lines that do not match, search folders
+scripts | $_ and Verb-Noun names | PowerShell
+scripts | $(...) and fi | Bash
+scripts | def, import and indentation | Python
+scripts | sort, uniq -c, sort -rn | Counts repeats, and shows the most common first
+reput | WHOIS tells you | Owner, registrar and dates of a domain
+reput | EDR host isolation | Cuts off the network, but keeps the link to EDR
+reput | UEBA | Compares each user or device with its own normal
+reput | No bad reports for an address | Not proof that it is safe
+actors | Pyramid of Pain, bottom to top | Hashes, addresses, domains, artifacts, tools, TTPs
+actors | Four main outside actors | Nation-state, organized crime, hacktivist, script kiddie
+actors | APT | Advanced persistent threat: skilled, patient, well funded
+actors | Two kinds of insider threat | On purpose, and by accident
+intel | STIX and TAXII | The language, and the way to deliver it
+intel | TLP from strictest to open | RED, AMBER+STRICT, AMBER, GREEN, CLEAR
+intel | Three tests for good intelligence | Timely, relevant, accurate
+intel | ISAC | Sharing group for one industry
+hunt | What starts a hunt? | A hypothesis
+hunt | Stacking | Count each value, and look at the rare ones
+hunt | A hunt's best product | A new detection
+hunt | Pivoting | Using one clue to find the next
+stride | STRIDE | Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege
+stride | Honeytoken | Fake data or a fake account that nobody should ever touch
+stride | Trust boundary | Where data passes from a less trusted part to a more trusted one
+stride | DNS sinkhole | Sends lookups for bad names to your own server
+soar | Playbook or runbook: which covers a whole kind of incident? | Playbook
+soar | Webhook | One system tells another when something happens
+soar | What to automate first | Frequent, simple and safe tasks
+soar | Guard for automated blocking | A limit, or a person who approves
+ai | Prompt injection | Text that makes an AI tool ignore its instructions
+ai | Hallucination | An AI answer that sounds right and is made up
+ai | Never paste into a public chatbot | Customer data, secrets, internal logs
+ai | NIST AI RMF functions | Govern, Map, Measure, Manage
+plan | First step of vulnerability management | Know your assets
+plan | PCI DSS scan frequency | At least every three months, and after big changes
+plan | ASV | Approved Scanning Vendor, for external PCI scans
+plan | CIS Benchmarks | Detailed safe settings for products
+scans | Credentialed scan | Logs in, sees more, and has fewer false positives
+scans | Agent-based scanning is best for | Laptops and short-lived cloud servers
+scans | Passive scan | Only listens, so it is safe for fragile devices
+scans | Findings drop from 48 to 3 overnight | Check whether the scanner's login failed
+nmap | -sS, -sV, -sn, -p- | SYN scan, versions, find hosts only, all ports
+nmap | open, closed, filtered | Answers, refuses, or no reply because of a firewall
+nmap | -Pn | Skip the ping, and scan anyway
+nmap | Masscan | Very fast port scanner with little detail
+vulnscan | CVE, CWE, CPE | One flaw, one kind of weakness, one product name
+vulnscan | KEV | CISA's list of flaws that are used in real attacks
+vulnscan | Three vulnerability scanners | Nessus, OpenVAS, Nuclei
+vulnscan | Backporting causes | False positives, because the version number stays old
+webscan | Burp Suite and ZAP | Proxies that show and change web requests
+webscan | HttpOnly, Secure, SameSite | No script access, HTTPS only, not sent from other sites
+webscan | What do scanners miss? | Business logic flaws
+webscan | Content-Security-Policy | Limits which scripts a page may run
+cloudscan | Prowler, ScoutSuite | Check cloud accounts
+cloudscan | Checkov, Trivy | Check infrastructure code, and scan container images
+cloudscan | Atomic Red Team, Caldera | Small single tests, and whole attack chains
+cloudscan | Purple team | Attackers and defenders work together on detection
+cvss | CVSS 3.1 severity bands | Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 10
+cvss | AV values | Network, Adjacent, Local, Physical
+cvss | PR:N and UI:N | No login needed, and no user action needed
+cvss | S:C | Scope changed: it harms things beyond the weak part
+cvss | New group names in CVSS 4.0 | Base, Threat, Environmental, Supplemental
+prior | EPSS | Chance of exploitation in the next 30 days
+prior | First in line for repair | In KEV and reachable from the internet
+prior | Zero-day | A flaw that is attacked before a fix exists
+prior | Severity or risk: which includes your own situation? | Risk
+webvuln | Fix for SQL injection | Parameterized queries
+webvuln | Fix for XSS | Output encoding, with CSP as a second layer
+webvuln | CSRF or SSRF: who sends the request? | CSRF: the victim's browser. SSRF: the server
+webvuln | IDOR | Changing an ID to see someone else's data
+webvuln | Number 1 in OWASP Top 10:2025 | Broken access control
+patch | Compensating control | Another protection for when the real fix is not possible
+patch | Before you patch | Test, get approval, back up, plan the rollback
+patch | After you patch | Restart if needed, and scan again
+patch | Virtual patch | A WAF or IPS rule that blocks the attack
+risk | Four ways to treat a risk | Avoid, mitigate, transfer, accept
+risk | SLE and ALE | Asset value x exposure factor, and SLE x yearly rate
+risk | Residual risk | What is left after the controls
+risk | Preventive, detective, corrective | Stops, notices, repairs
+appsec | SAST, DAST, SCA | Reads code, tests the running app, checks libraries
+appsec | SBOM | List of all the parts in a piece of software
+appsec | Leaked API key: first step | Revoke it
+appsec | Fuzzing | Sending odd input to see what breaks
+frames | Kill Chain steps | Recon, weaponize, deliver, exploit, install, command and control, actions
+frames | Diamond Model corners | Adversary, capability, infrastructure, victim
+frames | ATT&CK tactic or technique: which is the "why"? | Tactic
+frames | ATT&CK's new names for Defense Evasion (2026) | Stealth, and Defense Impairment
+frames | T1566, T1059, T1486 | Phishing, command and scripting interpreter, data encrypted for impact
+irproc | Incident response phases | Prepare, detect, analyze, contain, eradicate, recover, learn
+irproc | NIST CSF 2.0 functions | Govern, Identify, Protect, Detect, Respond, Recover
+irproc | Event or incident? | Anything that happens, or something that harms or threatens
+irproc | What NIST SP 800-61r3 did (2025) | Tied incident response to CSF 2.0
+prep | Tabletop exercise | Talking through a scenario
+prep | RTO and RPO | Time to be back, and data you can lose
+prep | 3-2-1 backups | Three copies, two kinds of storage, one off site
+prep | Out-of-band | A channel that the intruder cannot read
+triage | Dwell time | How long the intruder was inside before you noticed
+triage | Severity comes from | Impact and urgency
+triage | Patient zero | The first machine or account that was hit
+triage | Time zone for timelines | UTC
+evidence | Order of volatility | CPU cache, memory, swap, disk, remote logs, backups
+evidence | Chain of custody | Who had the evidence, when, where and why
+evidence | Legal hold | An order to keep data that would normally be deleted
+evidence | Why hash the original and the copy? | To prove that they are identical
+evidence | Write blocker | Lets you read a disk without changing it
+contain | Contain, eradicate, recover | Stop the spread, remove the cause, return to normal
+contain | krbtgt after a domain controller is taken | Reset it twice, with time between
+contain | Which backup to restore? | One from before the break-in, checked first
+contain | Five whys | Ask why until you reach a cause that you can fix
+vmrep | What does an executive want to read? | Risk, trend, cost, decision
+vmrep | What does a system owner want to read? | Hosts, fix, date
+vmrep | A finding that keeps coming back | Fix the template or image
+vmrep | Compliant or secure? | Not the same thing
+inhibit | Seven common blockers | MOU, SLA, governance, business interruption, degraded function, legacy, proprietary
+inhibit | Answer to a blocker | Compensating control, plus a written exception with an end date
+inhibit | MOU or SLA: which promises a measured level of service? | SLA
+inhibit | No answer by the date | Escalate one level, with facts
+metrics | MTTD | Mean time to detect: from start to notice
+metrics | MTTR has two meanings | Mean time to respond, and to remediate
+metrics | KPI or KRI: which warns of growing risk? | KRI
+metrics | One extreme value: mean or median? | Median
+comms | GDPR clock | 72 hours after becoming aware
+comms | SEC 8-K clock | 4 business days after deciding that it is material
+comms | HIPAA clock | Without delay, at most 60 days
+comms | Who talks to the press? | Public relations only
+postinc | When to hold lessons learned | Within one or two weeks
+postinc | A useful action item has | An owner and a date
+postinc | Corrective or preventive: which stops similar problems? | Preventive
+postinc | Executive summary | One page: what, effect, status, decision
+handover | First item in a handover | The worst open incident
+handover | Good ticket | A stranger can continue without calling you
+handover | Facts and guesses in a ticket | On separate lines, and marked
+handover | A user reports a bad click. First words? | Thank you

@@ -1,0 +1,738 @@
+@frames
+ir1 Which framework has seven steps from Reconnaissance to Actions on Objectives?
+= Cyber Kill Chain
+- Diamond Model
+- MITRE ATT&CK
+- NIST CSF 2.0
+: Lockheed Martin wrote it. Break one link, and the attack fails.
+
+ir1 What are the four corners of the Diamond Model?
+= Adversary, capability, infrastructure, victim
+- Attacker, password, firewall, database
+- Identify, protect, detect, respond
+- Delivery, exploit, install, control
+: Know one corner, and use it to find the others.
+
+ir2 In ATT&CK, what is the difference between a tactic and a technique?
+= A tactic is the goal, and a technique is how it is reached
+- A tactic is used by defenders, and a technique by attackers
+- A tactic is a program, and a technique is a kind of script
+- A tactic is for Windows, and a technique is for the cloud
+: "Persistence" is a tactic. "Scheduled Task" is a technique.
+
+ir2 Which Kill Chain step can you not see, because it happens on the attacker's computer?
+= Weaponization
+- Delivery
+- Installation
+- Command and control
+: The attacker builds the malicious file there.
+
+ir2 You block an outside address that infected PCs report to. Which link did you break?
+= Command and control
+- Reconnaissance
+- Weaponization
+- Delivery
+: The malware is still there, but it cannot get orders.
+
+ir2 Two break-ins used different malware but the same server and the same kind of victim. Which model helps you link them?
+= Diamond Model
+- CVSS
+- STRIDE
+- PASTA
+: Shared infrastructure and shared victims point to one adversary.
+
+ir2 Which ATT&CK tactic fits this event?
+` 03:14  HOST-31  procdump.exe -ma lsass.exe out.dmp
+= Credential Access
+- Initial Access
+- Exfiltration
+- Reconnaissance
+: LSASS memory holds passwords and hashes.
+
+ir2 An attacker uses a stolen password to open Remote Desktop on a second server. Which tactic is this?
+= Lateral Movement
+- Persistence
+- Collection
+- Resource Development
+: Moving from one machine to the next.
+
+ir2 ATT&CK split the old tactic "Defense Evasion" in 2026. What are the two new names?
+= Stealth and Defense Impairment
+- Hiding and Privilege Escalation
+- Silence and Command Blocking
+- Masking and Log Destruction
+: Many books and the exam outline may still use the old name.
+
+ir2 A manager with no technical background asks how the attack unfolded. Which model is easiest to show?
+= Cyber Kill Chain, as a line of seven steps
+- ATT&CK, as a table with hundreds of cells
+- Diamond Model, with links between all events
+- CVSS, as a vector with eight pairs of letters
+: A simple story from first step to last.
+
+ir2 Put these events in Kill Chain order.
++ The attacker reads staff names on the website
++ An email with a bad attachment arrives
++ A user opens it, and the code runs
++ A service is added to start with Windows
++ The PC calls an outside server
++ Files are sent out
+: Reconnaissance, delivery, exploitation, installation, command and control, actions.
+
+ir2 Match each event with its ATT&CK tactic.
+[Initial Access] A phishing email with a link
+[Persistence] A new Run key
+[Exfiltration] 40 GB sent to cloud storage
+[Impact] Files are encrypted
+: Tactics are the columns of the matrix.
+
+ir3 You have mapped all your detections to ATT&CK. The column "Exfiltration" is empty. What does this tell you?
+= You would probably miss data leaving the network
+- No attacker has tried to take data from you yet
+- Your firewall already blocks each transfer of data
+- ATT&CK has no techniques listed for that tactic
+: An empty column is a gap in sight, not proof of safety.
+
+ir2 Which corner of the Diamond is a stolen web server that hosts malware?
+= Infrastructure
+- Capability
+- Adversary
+- Victim
+: What the attacker uses to reach you. The malware itself is a capability.
+
+ir2 What is ATT&CK's T1566?
+= Phishing
+- Data encrypted for impact
+- Remote services
+- Scheduled task
+: You do not need to learn IDs by heart, but this one appears everywhere.
+
+ir3 The email was opened and the code ran, but EDR stopped it before it could add a service. How far did the attack get?
+= Exploitation
+- Delivery
+- Installation
+- Command and control
+: The code ran, so exploitation happened. It could not install itself.
+
+ir2 Which question does ATT&CK answer best?
+= Which known techniques can we detect today?
+- How much will a data breach cost us this year?
+- Which of our servers should be replaced first?
+- How long will the vendor support this product?
+: It is a catalog of behavior, so it is good for finding gaps.
+
+@irproc
+ir1 What comes right after detection and analysis?
+= Containment
+- Lessons learned
+- Preparation
+- Recovery
+: Stop it from spreading before you clean.
+
+ir1 In which phase do you write the plan and train people?
+= Preparation
+- Containment
+- Eradication
+- Recovery
+: Before anything happens.
+
+ir2 Put the incident response phases in order.
++ Preparation
++ Detection and analysis
++ Containment
++ Eradication
++ Recovery
++ Post-incident activity
+: You may go back to an earlier phase when you learn more.
+
+ir2 You removed the malware and closed the hole. The servers go back into service and are watched closely. Which phase is this?
+= Recovery
+- Eradication
+- Containment
+- Preparation
+: Back to normal, with extra care.
+
+ir2 A user reports a pop-up. You look, and it was an advertisement. What was it?
+= An event, but not an incident
+- An incident of low severity
+- A breach that must be reported
+- A vulnerability with no patch
+: All incidents are events, but few events are incidents.
+
+ir2 During eradication you find the same malware on two more PCs. What do you do?
+= Go back and contain those two as well
+- Finish the first PC, and close the case
+- Leave them for the next incident report
+- Restart the whole plan with new people
+: The phases can loop.
+
+ir2 What did NIST SP 800-61 Revision 3 change in 2025?
+= It ties incident response to the functions of CSF 2.0
+- It removed the need for an incident response plan
+- It made the Cyber Kill Chain a legal requirement
+- It limited each incident response to seven days
+: Response is part of managing risk all year, and not a separate loop.
+
+ir1 What are the six functions of the NIST Cybersecurity Framework 2.0?
+= Govern, Identify, Protect, Detect, Respond, Recover
+- Plan, Scan, Patch, Test, Report, Repeat
+- Prevent, Deter, Detect, Correct, Direct, Recover
+- Prepare, Detect, Contain, Remove, Restore, Review
+: Govern was added in version 2.0.
+
+ir2 Which action belongs to eradication?
+= Deleting the attacker's account and scheduled task
+- Unplugging the infected computer from the network
+- Restoring the files from last week's clean backup
+- Writing the report for the leaders of the company
+: Eradication removes the cause and what the intruder left behind.
+
+ir2 Which action is short-term containment?
+= Isolating the host with EDR
+- Rebuilding it from a clean image
+- Holding the lessons learned meeting
+- Buying a new firewall next year
+: Fast, simple, and it can be undone.
+
+ir3 The website is slow. The cause turns out to be a database update by your own team. What should you do with the incident?
+= Close it as a non-security event, and note the cause
+- Keep it open until an attacker has been identified
+- Delete the ticket, so that the statistics look better
+- Start containment, since each slow site is an attack
+: A record saves time when it happens again.
+
+ir2 Match each action with its phase.
+[Preparation] Test the backups
+[Detection and analysis] Check whether the alert is real
+[Containment] Disable the stolen account
+[Recovery] Return the server to users
+: Ask what the action is for.
+
+ir2 Which event should start your incident response plan?
+= A server sends customer data to an unknown address
+- A user forgets the password after a long holiday
+- A printer on the second floor runs out of toner
+- A planned scan by your own team finds open ports
+: Possible harm to data is the trigger.
+
+ir2 Your team skips the last phase, because everyone is tired. What is lost?
+= The chance to fix the cause and improve
+- The right to restore from backups
+- The evidence that was already collected
+- The ability to detect new incidents
+: Without it, the same incident comes back.
+
+ir3 An infected PC is still sending data out. Your colleague wants to write the full timeline first. What do you say?
+= Contain it now, and build the timeline after that
+- The timeline comes first, because it is evidence
+- Do neither, until a manager has read the alert
+- Let the data go, so that we can see how much it is
+: Every minute costs data. Isolation keeps the evidence.
+
+ir2 What is the best reason to keep notes from the first minute?
+= Times and actions are quickly forgotten and later needed
+- The notes will replace the logs of all of the systems
+- Notes make it possible to skip the analysis phase later
+- An incident with no notes is not an incident by law
+: Reports, courts and insurers will ask what you did and when.
+
+ir2 Choose the TWO actions that belong to post-incident activity.
+= A lessons learned meeting
+= Updating the playbook
+- Isolating a laptop
+- Capturing memory
+- Restoring a server
+: Look back, then improve.
+
+@prep
+ir1 What is a tabletop exercise?
+= People talk through a scenario together
+- Testers attack the network with no warning
+- All servers are turned off for a day
+- New staff build a computer on a table
+: Cheap and safe, and it finds gaps quickly.
+
+ir1 What does an incident response playbook contain?
+= Steps for one kind of incident
+- The yearly budget of the SOC
+- The rules of the company's sports club
+- A list of all known attackers
+: For example, one playbook for ransomware and one for phishing.
+
+ir2 The intruder reads your email. How should the response team talk?
+= By phone or a separate system that was set up before
+- By email, with the word "secret" in the subject line
+- In the normal company chat, but in a private channel
+- By email from their normal accounts, late at night
+: Out-of-band communication. Chat may use the same stolen logins.
+
+ir2 What does an RPO of 4 hours mean?
+= You can lose at most 4 hours of data
+- You must be working again within 4 hours
+- You keep the backups for only 4 hours
+- You need 4 hours to find an attack
+: The recovery point sets how often you back up. RTO is the time to be up again.
+
+ir2 Backups run at midnight. A server fails at 18:00. The RPO is 6 hours. What is the problem?
+= Up to 18 hours of data are lost, so backups are too rare
+- The restore will take longer than 6 hours to be completed
+- The backup was made at a time when nobody was working
+- There is no problem, because a backup exists for that day
+: Back up at least every 6 hours to meet that goal.
+
+ir1 What is the 3-2-1 rule?
+= Three copies, two kinds of storage, one off site
+- Three servers, two firewalls, one administrator
+- Three backups a day, two a week, one each month
+- Three passwords, two accounts, one user name
+: Add one copy that cannot be changed.
+
+ir2 Which backup survives an attacker who has administrator rights?
+= One that is offline or immutable
+- One on a shared drive that is always connected
+- One on a second folder of the same server
+- One that is encrypted with the same login
+: Ransomware groups look for backups first.
+
+ir2 Who decides whether the online store is shut down during an attack?
+= The person named in the plan, usually from management
+- The first analyst who has seen the alert that day
+- The company that hosts the store's web pages
+- The customers, by voting on the company's website
+: Agree on it before it happens.
+
+ir2 Your plan was written four years ago. Half of the phone numbers are wrong. What is the best fix?
+= Review the plan on a schedule, and test it with an exercise
+- Remove the phone numbers, so that they cannot be wrong
+- Lock the plan in a safe, so that nobody can change it
+- Print more copies of the plan, and give them to all staff
+: Exercises show what is out of date.
+
+ir2 What does a write blocker do?
+= Lets you read a disk without changing it
+- Stops users from saving files on a server
+- Blocks reports from being sent too early
+- Prevents malware from writing to memory
+: Part of a forensic kit.
+
+ir2 Which document describes how the business keeps working while its systems are down?
+= Business continuity plan
+- Disaster recovery plan
+- Acceptable use policy
+- Chain of custody form
+: The disaster recovery plan is about bringing the systems back.
+
+ir2 What is the difference between a policy and a plan for incident response?
+= The policy gives authority, and the plan says how to respond
+- The policy lists tools, and the plan lists their prices
+- The policy is for the police, and the plan is for the staff
+- The policy is optional, and the plan is required by law
+: Then playbooks give the steps for each kind of incident.
+
+ir3 The backups finished without errors for a year. During an incident, nothing could be restored. What was missing?
+= Regular restore tests
+- A second backup operator
+- A faster backup network
+- A longer backup window
+: "Finished" does not mean "usable".
+
+ir2 Put the building of a playbook in order.
++ Name the trigger
++ List the first checks
++ Set who decides what
++ Give the steps to contain and recover
++ Test it and improve it
+: Write it for a tired person at 2 a.m.
+
+ir2 Match each role with its job.
+[Incident manager] Leads the response
+[Legal] Decides about notices and evidence
+[Communications] Answers the press
+: Clear roles prevent chaos.
+
+ir2 Which exercise is the most realistic, and also the riskiest?
+= An unannounced red team attack
+- A tabletop exercise
+- A walk-through of the plan
+- A review of the phone list
+: Real systems, real tools, and only a few people know.
+
+ir2 Which TWO items belong in a ready kit?
+= Clean storage drives
+= A printed contact list
+- The only copy of the backups
+- A list of all staff passwords
+- The attacker's phone number
+: The network, and the files on it, may be gone when you need them.
+
+@triage
+ir2 Four alerts arrive together. Which one do you take first?
+` A  Port scan from the internet, blocked by the firewall
+` B  Domain admin login from a new country, successful, 1 minute ago
+` C  Certificate on a test site expires in 6 days
+` D  Malware in an email, removed before delivery
+= B
+- A
+- C
+- D
+: It is live, it worked, and the account has the highest rights.
+
+ir1 What is dwell time?
+= How long an intruder was inside before being noticed
+- How long an analyst looks at one alert on average
+- How long a server needs to restart after a patch
+- How long the logs are kept before they are deleted
+: The shorter, the better.
+
+ir2 Why do you convert all log times to UTC?
+= Events from different places then line up correctly
+- UTC times are shorter and use less storage space
+- Courts do not accept any other time zone at all
+- Attackers cannot read logs that are kept in UTC
+: One wrong hour can turn cause and effect around.
+
+ir2 The firewall log uses UTC, and the server log uses New York winter time (UTC-5). The server shows 21:40. When is that in UTC?
+= 02:40 on the next day
+- 16:40 on the same day
+- 21:40 on the same day
+- 05:21 on the next day
+: Add 5 hours: 21:40 + 5:00 = 26:40.
+
+ir2 You find malware on one laptop. What is the best way to learn the scope?
+= Search all systems for its hash, address and account
+- Ask the laptop's user which other PCs might have it
+- Reimage the laptop, and wait for more alerts to come
+- Look at the laptops that stand next to it in the room
+: Every indicator is a question for the whole network.
+
+ir2 What did patient zero most likely receive?
+` 08:41  PC-07   user opens invoice.docm
+` 08:42  PC-07   powershell.exe downloads a file
+` 09:15  SRV-02  login from PC-07 with admin account
+` 09:50  SRV-05  login from SRV-02
+= A phishing email with a document
+- A stolen USB stick from SRV-02
+- A remote login from server SRV-05
+- A software update from the vendor
+: It began on PC-07 with a document that has macros. Read backward to the first event.
+
+ir2 Which question decides severity most?
+= What is affected, and is it still going on?
+- Which tool has sent the alert to the SOC?
+- How long is the text of the alert message?
+- Was the alert sent before or after lunch?
+: Impact and urgency.
+
+ir2 When should a new analyst escalate?
+= When data may be leaving, or she is not sure
+- Only when all other analysts have gone home
+- Only when the cause is proven beyond a doubt
+- When the alert is easy to close in a minute
+: A call too early costs a little. A call too late can cost a lot.
+
+ir2 Customer records were copied, but all systems work normally. Which impact is high?
+= Information impact
+- Functional impact
+- Physical impact
+- Network impact
+: Nothing stopped, but the data is out.
+
+ir2 Put the triage of one alert in order.
++ Confirm that it is real
++ Find the host, user and time
++ Look for the same signs elsewhere
++ Set the severity
++ Escalate or handle it
+: And write notes as you go.
+
+ir2 Match each case with its severity.
+[Critical] Ransomware is spreading on file servers
+[Medium] Malware was blocked on one laptop
+[Low] A port scan was stopped at the firewall
+: Active and wide is worse than stopped and small.
+
+ir2 Firewall, EDR and login records are put in one line of time for a single host. What is this called?
+= Log correlation
+- Log rotation
+- Log forgery
+- Log masking
+: Together they tell what no single source can.
+
+ir3 The EDR alert is from 14:05. A login from an unknown address took place at 11:20, and a new account was made at 11:24. When did the incident begin, as far as you know?
+= At 11:20 or earlier
+- At 14:05 exactly
+- At 11:24 exactly
+- After 14:05
+: The alert is only when you noticed. Keep looking backward.
+
+ir2 A user forwards a strange email that 60 other people also received. What do you check next?
+= Who clicked, and what happened on those PCs
+- Who has the longest name on the list of readers
+- Whether the email has any spelling mistakes in it
+- Whether the 60 people work in the same building
+: Clicks and logins show who needs help first.
+
+ir2 Which TWO facts raise the severity of an incident?
+= It is spreading
+= It touches patient records
+- It was found on a Monday
+- The alert has a long name
+- The PC has a new screen
+: Growth and important data.
+
+ir3 A vendor account logged in at 03:00. The vendor confirms planned work at that time. What do you do?
+= Match the actions in the log with the plan, and record it
+- Close the alert, because vendors never make any mistakes
+- Disable the account for good, because it was used at night
+- Ignore the call, because the phone could have been stolen
+: Confirm, compare and write it down.
+
+ir2 The time on one server is 11 minutes slow. What do you write in the timeline?
+= The corrected time, with a note about the difference
+- The time as shown, with no remark about the clock
+- No time at all, since the clock cannot be trusted
+- The time when you have found the wrong clock
+: Then make sure that all systems use NTP.
+
+@evidence
+ir1 What does the order of volatility tell you?
+= To collect first what disappears first
+- To collect the largest files at the start
+- To collect the newest computer before the old
+- To collect the paper before anything else
+: Memory goes when the power goes.
+
+ir2 Put these in the order in which you collect them.
++ CPU cache
++ Memory
++ Disk
++ Remote logs
++ Backup tapes
+: From fragile to lasting.
+
+ir2 The SHA-256 of the disk copy is not the same as that of the original. What does it mean?
+= They are not identical, so the copy cannot be relied on
+- They are the same, because hashes change with each run
+- The disk was encrypted by the tool to keep it safe
+- The copy is newer than the original, so use the copy
+: Make a new copy with a write blocker, and hash both again.
+
+ir2 What makes a gap in the chain of custody so serious?
+= Nobody can prove that the evidence was not changed
+- The evidence can no longer be opened by any program
+- The police must pay a fine to the owner of the disk
+- The hash of the disk is deleted after a day has passed
+: Who, when, where and why, without a break.
+
+ir2 Fileless malware is running on a server. What do you do first?
+= Isolate it, keep it on, and capture its memory
+- Turn it off, so that the malware stops at once
+- Restart it, so that the memory is clean again
+- Copy the disk, because all malware is stored there
+: Power off, and the evidence is gone.
+
+ir1 What does a legal hold do?
+= Stops the normal deletion of certain data
+- Stops the police from entering the building
+- Stops all staff from using the internet
+- Stops the vendor from changing its price
+: Emails and logs that would be deleted must be kept.
+
+ir2 Why do you work on a copy and not on the original disk?
+= Any action could change the original
+- The copy is always faster to search
+- The original belongs to the attacker
+- The original cannot be read twice
+: Keep the original sealed.
+
+ir2 A cloud server must be stopped. What do you do before that?
+= Take a snapshot of its disk, and capture memory if you can
+- Delete its logs, so that nobody else can read them
+- Rename it, so that the attacker cannot find it again
+- Move it to a region that is closer to your own office
+: You cannot remove the disk, but a snapshot is a good copy.
+
+ir2 A colleague signs in to the infected PC and opens several folders to "have a look". Why is this bad?
+= It changes file times and memory
+- It slows down the network for others
+- It makes the malware easier to remove
+- It uses up one of the PC's licenses
+: Look at a copy, or use EDR from a distance.
+
+ir2 What must a chain of custody form record?
+= Who had the item, when, where and why
+- What the item cost and who paid for it
+- How the attacker entered the building
+- Which CVE was used and its base score
+: Each handover needs a signature.
+
+ir2 Which TWO things are lost when a computer is turned off?
+= Open network connections
+= Passwords and keys in memory
+- The browser history
+- The event logs on disk
+- The files in the recycle bin
+: Memory needs power.
+
+ir2 Match each term with its meaning.
+[Preservation] Protect evidence from change
+[Integrity] Prove by hash that it is the same
+[Legal hold] An order to keep data
+: Similar words with different jobs.
+
+ir3 The CEO wants the attacked server back online in one hour. You need the evidence. What is the best plan?
+= Image the disk and memory, and restore service on a new server
+- Refuse to restore the service until the court case is finished
+- Wipe the server at once, since business always comes first
+- Let the server run as it is, and collect the evidence next week
+: Keep the evidence, and give the business a clean machine.
+
+ir2 Which tool or file is used to study a memory capture?
+= Volatility, with a memory image
+- Nikto, with a web address
+- Checkov, with a Terraform file
+- Hashcat, with a list of words
+: It lists processes, connections and hidden code from the moment of capture.
+
+ir2 Logs in the cloud are kept for 30 days. The break-in was 27 days ago. What is urgent?
+= Export the logs to a separate account now
+- Ask the attacker for a copy of the logs
+- Wait for the legal team's yearly meeting
+- Raise the size of the server by one step
+: In three days the first signs will be gone.
+
+ir2 Why keep evidence in an account that the attacker cannot reach?
+= Otherwise it could be changed or deleted
+- Otherwise it would cost twice as much
+- Otherwise it could not be compressed
+- Otherwise it would be made public
+: Intruders with admin rights clean up.
+
+ir2 What makes a disk image different from a normal copy of the files?
+= It also has deleted files and empty space
+- It contains only the pictures on the disk
+- It is always smaller than the original
+- It cannot be opened without the attacker
+: Bit by bit, everything on the disk.
+
+@contain
+ir1 Which is the fastest way to contain an infected laptop?
+= Isolate it through EDR
+- Order a new laptop
+- Write to the user's manager
+- Scan the whole network
+: One click, and evidence in memory stays.
+
+ir2 A server was hacked through an old plugin. It was restored from backup and hacked again the next day. Why?
+= The way in was never closed
+- The backup was too small in size
+- The attacker works at the company
+- The server's name was not changed
+: Restore, patch, and change the passwords.
+
+ir2 The intruder was inside for three weeks. Which backup do you restore?
+= One from before the break-in, after a check
+- The one from last night, since it is newest
+- One from yesterday, if it has the right size
+- Any of them, as backups cannot be infected
+: Then add the newer data with care.
+
+ir2 A domain controller was compromised. Why reset the krbtgt password twice?
+= The old password is still accepted after one reset
+- The first reset only checks whether it is strong
+- One reset is for users, and one is for computers
+- The second reset turns on the logging of tickets
+: The domain remembers the last two. Two resets end forged golden tickets.
+
+ir2 Put the cleanup after a web shell in order.
++ Isolate the server
++ Save the evidence
++ Find how they got in
++ Rebuild from a clean image and patch
++ Change all passwords and keys
++ Return to service and watch
+: Skipping step three brings them back.
+
+ir2 Why rebuild a server and not only delete the malware?
+= After admin access, you cannot know what else was changed
+- Deleting a file takes more time than building a server
+- Deleted malware returns by itself after thirty days
+- A rebuilt server needs no more updates in the future
+: Trust starts with a clean image.
+
+ir2 A stolen account belongs to a nurse on duty. What is the best containment?
+= End its sessions, reset it, and give her a new login fast
+- Leave it alone until the end of her shift tomorrow
+- Turn off the login server for the whole hospital
+- Ask her to be careful, and watch the account for a week
+: Contain the attacker, not the patient care.
+
+ir2 Which question matters most when you choose how to contain?
+= What damage will happen if we wait, or if we act?
+- Which tool has the nicest report for the managers?
+- Who was the last person to restart that server?
+- How many years has the company used this product?
+: Weigh the harm of the attack against the harm of the action.
+
+ir2 An infected machine controls a heating plant in January. What do you do?
+= Limit its network links, and work with the plant's operators
+- Turn it off at once, as with any infected office computer
+- Reimage it during the day, and tell the operators later on
+- Ignore it, since machines in a plant cannot do any harm
+: Safety first in industrial systems.
+
+ir2 What is long-term containment?
+= Temporary fixes that keep the business running while you clean
+- Keeping the infected machine in a locked room for a year
+- Watching the attacker for months before taking any action
+- Leaving the servers off until the budget is approved
+: For example, extra firewall rules and a patched twin server.
+
+ir2 What are the "five whys" for?
+= Finding the root cause
+- Setting five severity levels
+- Testing five backups in a row
+- Asking a suspect five questions
+: Keep asking until you reach something that you can fix.
+
+ir2 Which is a root cause, and not a symptom?
+= Test servers were never on the patch list
+- The website showed an error page
+- Customers called the help desk all day
+- The CPU of the server was at 100%
+: Fix the list, and the next test server is safe.
+
+ir2 What must happen before an isolated server goes back into service?
+= A scan or check that shows it is clean and patched
+- A new name and a new address for the server
+- A public statement about the server's return
+- A second isolation that lasts for a full week
+: Verify first, and watch it closely afterward.
+
+ir3 You find one of three back doors, and the attacker is active. Your team wants to remove that one now. What is the risk?
+= The attacker is warned, and uses the other two
+- The other two will stop working by themselves
+- The back door may be needed for the backups
+- The server will lose its license to run
+: When you can, learn the whole scope and close everything together. If data is leaving, stop that at once.
+
+ir2 Match each action with its phase.
+[Containment] Block the address | Disable the account
+[Eradication] Remove the web shell | Close the hole
+[Recovery] Restore the data | Return to users
+: Stop, remove, bring back.
+
+ir2 Which TWO steps are right after an API key was stolen?
+= Revoke the key
+= Check what it was used for
+- Print the key for the file
+- Make the key longer by hand
+- Ask users to restart their PCs
+: Stop it, and then learn the damage.
+
+ir2 Ransomware is on 3 of 40 servers. Which step protects the other 37 best right now?
+= Cut the links between the servers and the infected three
+- Start a full backup of all of the forty servers at once
+- Pay the ransom before the timer on the screen runs out
+- Tell all users to change the password of their own email
+: Stop the spread first. A backup now could copy the damage.

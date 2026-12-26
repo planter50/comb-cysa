@@ -1,0 +1,241 @@
+# netioc | Signs on the network
+> Malware can hide on a machine. It still has to talk.
+## Beaconing
+Malware **phones home** to its controller (command and control, or **C2**) at steady gaps, with small and similar sizes. Attackers add **jitter**, a random wobble, to blend in.
+[widget:beacon]
+A person browsing makes bursts. A machine that checks in every 60 seconds, day and night, is not a person. It may be malware, or just an update service, so check the destination.
+## Signs to know
+[cards]
+Long, random-looking names under one domain :: **DNS tunneling.** Data is hidden inside DNS lookups. Look for long names, many TXT records and high volume.
+Lookups for dozens of nonsense domains that do not exist :: **DGA**: malware is guessing where its controller is today. Look for many NXDOMAIN answers.
+One internal host talks to many on 445 or 3389 :: **Lateral movement** or a worm.
+Port 443 with traffic that is not TLS :: Something uses a trusted port to hide.
+A web server that starts connections to the internet :: Servers answer. When one starts to call out, suspect a **web shell**.
+Large upload at 3 a.m. to a file-sharing site :: **Exfiltration.**
+Two machines claim the same IP, and the gateway's MAC changed :: **ARP spoofing**: someone is in the middle.
+[widget:topout]
+## Scans and floods
+| Pattern | Likely |
+| One source, one target, many ports | Port scan |
+| One source, many targets, one port | Sweep for one service |
+| Many sources, one target, huge volume | **DDoS** |
+| Small requests with a false source, large answers to the victim | **Amplification** |
+## Rogue devices
+A device that nobody owns: an extra access point, a small computer behind a printer. Compare **DHCP leases and MAC addresses** with your inventory. An **evil twin** copies your Wi-Fi name. **NAC** (802.1X) keeps unknown devices off.
+## Odd ports
+A service on a strange port is worth a look: SSH on 8022, or a remote shell on **4444**. So is a normal port in a strange place, such as RDP open to the internet.
+[sort] Which pattern is it?
+Beaconing: 512 bytes to one address every 60 seconds
+Exfiltration: 40 GB out to a new site overnight
+Sweep: One host tries port 3389 on 254 addresses
+DNS tunneling: 9,000 TXT lookups for long names under one domain
+~ Update services beacon too. Check the name and the program before you call it malware.
+?q A thermostat makes a 300-byte connection to an unknown address every 5 minutes, day and night. What is the best next step?
+= Look up the address and compare with other thermostats of that model
+* Block the whole country
+* Ignore it, since the data is small
+* Reimage the thermostat at once
+: Steady and small fits C2, and also fits a vendor's cloud. The comparison tells you which.
+
+# hostioc | Signs on a computer
+> Four questions: what is running, what started it, how does it stay, what did it change?
+## What stands out
+| Sign | Could mean |
+| CPU at 100% on an idle server | **Cryptomining** |
+| Memory that grows until a crash | A leak, or an attack on the program |
+| Disk filling fast | Data being **staged** to steal, or ransomware |
+| New admin account | Persistence |
+| Security tool stopped | Someone is clearing the way |
+| Files renamed with a new ending | **Ransomware** |
+## Rogue processes
+Ask: is the **name** spelled right? Is the **folder** right? Is the **parent** right? Is it **signed**? `scvhost.exe` is not `svchost.exe`.
+[widget:procdrill]
+## How attackers stay
+**Persistence** means surviving a restart.
+[widget:persist]
+## Changes on disk
+**File integrity monitoring (FIM)** stores hashes of important files and alerts when one changes. **Timestomping** changes a file's dates to hide it. Files in odd places, double endings such as `invoice.pdf.exe`, and archives in a temp folder all deserve a look.
+!! `vssadmin delete shadows` removes Windows restore copies. Ransomware runs it **just before** it encrypts. Isolate the machine now.
+## Data on its way out
+Look for: a large **.zip or .7z** made in a temp folder, tools such as `rclone`, USB storage, email rules that forward outside, printing at odd hours.
+[order] What a ransomware attack often looks like
+A user opens a bad attachment
+A tool dumps passwords
+The intruder moves to servers
+Data is copied out
+Backups and restore copies are deleted
+Files are encrypted
+: The encryption is the last step. Every step before it is a chance to stop it.
+[sort] Persistence, or something else?
+Persistence: New scheduled task at logon | Added Run key | New service set to start automatically
+Collection: A 6 GB archive in C:\Temp
+Impact: Files renamed to .locked
+~ Ask the user, "What did you do just before?" It is the quickest log there is.
+?q A database server's CPU has been at 98% for a week, and a process named "kworkerds" connects to port 3333 on an outside address. What is likely?
+= Cryptomining
+* A slow query
+* Backup software
+* A failing disk
+: High CPU for days, a name that imitates a Linux kernel worker, and a mining port.
+
+# lol | Living off the land
+> Why bring malware, when Windows already has the tools?
+## The idea
+**Living-off-the-land binaries (LOLBins)** are normal, signed programs used for harm. Antivirus trusts them, so you must judge **what they are doing**.
+| Program | Made for | Abused to |
+| `powershell.exe` | Administration | Run code from memory |
+| `certutil.exe` | Certificates | Download and decode files |
+| `mshta.exe` | HTML apps | Run script from a web page |
+| `rundll32.exe` | Run a DLL | Start a malicious DLL |
+| `regsvr32.exe` | Register a DLL | Run remote script |
+| `wmic.exe` | Manage Windows | Run commands on other hosts |
+| `bitsadmin.exe` | Background downloads | Fetch files quietly |
+| `schtasks.exe` | Scheduled tasks | Stay on the machine |
+On Linux, look at `curl`, `wget`, `nc`, `python`, `crontab` and `base64`.
+## Read a command line
+[widget:cmdline]
+! Three questions settle most of these: **Who started it?** **Does it reach the internet?** **Is it hiding something**, such as Base64 or a hidden window?
+## Parent and child
+**Word, Excel or Outlook starting PowerShell or cmd** is the most tested pair. A document has no need for a command line. A web server process (`w3wp.exe`, `httpd`, `nginx`) that starts `cmd.exe` or `sh` points to a **web shell**.
+[sort] Normal or suspicious?
+Normal: explorer.exe starts chrome.exe | services.exe starts svchost.exe -k netsvcs
+Suspicious: winword.exe starts powershell.exe | w3wp.exe starts cmd.exe | outlook.exe starts mshta.exe
+: Look at the parent first. The same child can be fine or terrible.
+## Defenses
+- **PowerShell script block logging** (event 4104) records the code after it is decoded.
+- **Constrained language mode** and signed scripts only.
+- **Application control** (WDAC, AppLocker) for programs that most users never need.
+- **Attack surface reduction** rules: stop Office from starting child processes.
+!! Do not block `powershell.exe` everywhere. Admin tools and login scripts depend on it.
+~ Your own admins use these tools every day. Learn who they are, and the strange uses stand out.
+?q EDR shows certutil.exe with -urlcache and a web address, started by excel.exe. What do you do?
+= Isolate the host and investigate it as an active compromise
+* Close it, because certutil is signed by Microsoft
+* Renew the certificate
+* Wait for the antivirus verdict
+: Excel starting a downloader has no innocent story. The signature proves only who made the tool.
+
+# appioc | Signs in web and app logs
+> A web log is a diary of everything people tried.
+## One line, piece by piece
+```Apache access log
+198.51.100.40 - - [12/Nov/2026:03:22:41 +0000] "GET /item?id=7%27%20OR%201=1-- HTTP/1.1" 200 48211 "-" "sqlmap/1.8"
+```
+Address, time, **method and path**, **status**, **size**, referrer, **user agent**. The `%27` is a quote mark, so this is **SQL injection**. The answer was **200** and far larger than usual, so it may have worked.
+[widget:httpcodes]
+## Attacks you can see
+| In the log | Attack |
+| `' OR 1=1` or `UNION SELECT` | **SQL injection** |
+| `<script>` or `%3Cscript%3E` | **Cross-site scripting (XSS)** |
+| `../../etc/passwd` or `%2e%2e%2f` | **Directory traversal** |
+| `; whoami` or `&& id` at the end of a value | **Command injection** |
+| `?url=http://169.254.169.254/` | **SSRF** against cloud metadata |
+| Hundreds of POST /login with 401 | **Password attack** |
+| Hundreds of 404 in a minute | Looking for hidden pages |
+[widget:weblog]
+!! The status code decides how worried you are. A row of **404 or 403** means it failed. A **200** with an unusual size means look closer.
+## The application misbehaves
+[cards]
+A service stops and restarts again and again :: Bad input may be crashing it, or it ran out of memory.
+New admin account inside the app :: Check who made it, and from where.
+A web process writes a .php or .aspx file to an upload folder :: A **web shell**. Isolate it, and save the file as evidence.
+Users see a flood of errors at 2 p.m. :: Check for a release at 1:55 before you call it an attack.
+Sudden rise in account lockouts :: A password attack, or one phone with an old password.
+## Service disruption
+Not every outage is an attack. Ask what changed, compare the traffic with a normal day, and look at the sources.
+~ Do not stop at the attack line. Read what the same address did in the ten minutes after it.
+?q Which web log line is most urgent?
+= GET /download?file=../../../../etc/passwd with status 200 and 2,914 bytes
+* GET /wp-login.php with status 404
+* GET /?q=<script>alert(1)</script> with status 403
+* GET /robots.txt with status 200 and 88 bytes
+: The traversal returned a file. The others were missing, blocked or normal.
+
+# cloudioc | Signs in cloud and identity logs
+> The attacker does not break in. They sign in.
+## Accounts gone wrong
+[widget:travel]
+[cards]
+Impossible travel :: Two logins too far apart for the time between them. First check for a **VPN**, then act.
+New MFA device added minutes after a strange login :: The attacker makes sure to get back in.
+A sleeping account wakes up :: An old employee or service account suddenly in use.
+Many approvals asked, then one accepted :: **MFA fatigue.** Reset the password and end every session.
+New OAuth app with permission to read all mail :: **Consent phishing.** A password change does **not** remove it. Revoke the app.
+A login token used from a second country with no login event :: A **stolen session token**. End all sessions.
+!! Changing a password does not end sessions that are already open. **Revoke tokens and sessions too.**
+## Cloud control logs
+**AWS CloudTrail, Azure Activity Log, Google Cloud Audit Logs** record who changed what.
+| Event | Why it matters |
+| Logging turned off | The first thing many intruders do |
+| New access key for an admin | A way back in |
+| Storage bucket made public | Data exposed |
+| Many large servers in a region you do not use | **Cryptomining on your bill** |
+| Security group opened to 0.0.0.0/0 on 22 or 3389 | Open to the world |
+```Cloud control log
+09:14:02  user/build-bot   GetCallerIdentity      198.51.100.9
+09:14:20  user/build-bot   ListBuckets            198.51.100.9
+09:15:41  user/build-bot   StopLogging            198.51.100.9
+09:16:03  user/build-bot   CreateAccessKey (admin) 198.51.100.9
+```
+A build robot does not ask "who am I", list everything, stop the logs and make an admin key. Its key was stolen. **Disable the key, turn logging back on, and look for what else was made.**
+[sort] Contain it with the right action
+Revoke the app's consent: OAuth app reads all mail
+Disable the access key: Build account runs new commands from an unknown address
+End sessions and reset: Token used from two countries
+Block public access: Storage bucket opened to everyone
+~ After each stolen account, check four things: sessions, MFA methods, mail rules and app permissions.
+?q A user in Chicago logs in at 09:00. The same account logs in from Singapore at 09:40. What do you check first?
+= Whether a company VPN or proxy ends in Singapore
+* Whether the user enjoys travel
+* Whether the SIEM needs a patch
+* Whether Singapore changed its clocks
+: VPN exits are the most common false alarm. If there is none, revoke sessions and reset the password.
+
+# email | Email and social engineering
+> The human is the target, and hurry is the weapon.
+## Take one apart
+[widget:phish]
+Look for: a sender domain that is **almost** right, a **Reply-To** that differs, pressure, a request that skips the normal process, a link whose real address does not match its text.
+## Kinds
+[cards]
+Phishing :: Sent to many.
+Spear phishing :: Written for one person or team.
+Whaling :: Aimed at an executive.
+BEC :: **Business email compromise.** A real or copied mailbox asks for a payment or a change of bank details. Often **no link and no malware**, so filters miss it.
+Vishing, smishing, quishing :: By voice, by text message, by QR code.
+Pretexting :: A made-up story, such as "I am from IT".
+Typosquatting :: A look-alike domain: `examp1e.com`, `exarnple.com`.
+ClickFix :: A page tells the user to paste a command into Run or Terminal to "prove you are human".
+Deepfake call :: A copied voice or face asks for money. Call back on a known number.
+[widget:lookalike]
+**URL shorteners** hide the real destination. Expand them with a preview tool, never by clicking on your own machine.
+## Three checks on the sender
+| Check | Asks |
+| **SPF** | Is this server allowed to send for the domain? |
+| **DKIM** | Is the signature valid, and is the message unchanged? |
+| **DMARC** | Does SPF or DKIM pass **and match the From address**? If not: none, quarantine or reject |
+[widget:mailauth]
+! Read **Received** headers from the **bottom up**. The bottom one is closest to where the message began.
+```Headers
+From: "Payroll" <payroll@example.com>
+Reply-To: payroll-team@example-mail.test
+Received: from mx.example.com by mail.example.com; Tue, 3 Nov 2026 13:02:11 +0000
+Received: from unknown (HELO x9) (203.0.113.200) by mx.example.com; Tue, 3 Nov 2026 13:02:09 +0000
+Authentication-Results: spf=fail; dkim=none; dmarc=fail (p=none)
+```
+DMARC failed, but the policy is **none**, so the message arrived anyway. Move the domain to **quarantine**, then **reject**.
+## When someone clicks
+[order] A user typed a password into a fake page
+Reset the password and end all sessions
+Check for new MFA devices, forwarding rules and apps
+Search for others who received the message
+Remove it from every mailbox
+Block the domain and address
+: The account comes first, because it is being used while you read.
+~ Reply to each person who reports an email, even if it was harmless. They will report the next one.
+?q A supplier's real mailbox emails new bank details to accounts payable. SPF, DKIM and DMARC pass. What stops the loss?
+= Calling the supplier on a number already on file
+* A stronger spam filter
+* Checking the DKIM key again
+* Blocking the supplier's domain for good
+: The mailbox itself was taken over, so every technical check passes. Only the process helps.

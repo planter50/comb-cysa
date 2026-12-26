@@ -1,0 +1,263 @@
+# plan | Know what you own, then plan the scan
+> You cannot protect a server that nobody remembers.
+## The cycle
+[order] Vulnerability management
+Find every asset
+Scan
+Analyze and confirm
+Prioritize
+Fix or reduce
+Scan again to verify
+Report
+: Then start over. It is a cycle, and the second scan proves the fix.
+## Asset inventory
+List hardware, software, cloud and data, each with an **owner** and a **criticality**. Use discovery scans, EDR, cloud APIs, DHCP and purchase records. **Shadow IT** is what people set up without telling anyone.
+[cards]
+Why does each asset need an owner? :: Because a finding without an owner is never fixed.
+What makes an asset critical? :: What would stop, and who would be hurt, if it failed or leaked.
+What is a CMDB? :: A **configuration management database**: what you have and how the parts depend on each other.
+## Plan the scan
+[widget:scanplan]
+| Think about | Because |
+| **Schedule** | Scans use bandwidth and can slow servers |
+| **Fragile systems** | Old, medical and OT devices can crash |
+| **Segments** | A firewall between scanner and target hides findings. Put a scanner in each zone |
+| **Sensitivity** | Deep scans of critical systems need approval |
+| **Rules** | PCI DSS and others set how often |
+| **Plugins** | An old scanner misses new flaws. Update first |
+! **PCI DSS 4.0.1**: internal and external scans **every three months** and after big changes. Outside scans need an **Approved Scanning Vendor (ASV)**. Inside scans must log in (**authenticated**). Penetration tests are **yearly**.
+## Baselines
+A **security baseline** is the agreed safe setup. Scan for drift from it. **CIS Benchmarks** give settings for each product. **ISO 27001** is a management standard that you can be certified in, and **ISO 27002** explains its controls.
+[sort] Who asks for it?
+PCI DSS: Any shop that takes cards
+CIS Benchmarks: Detailed settings for Windows Server or Ubuntu
+ISO 27001: A certified security management system
+~ The best inventory is the one that updates itself. Ask who adds a new server to it, and when.
+?q Scans of a hospital's imaging network keep freezing two old machines. What is best?
+= Use passive monitoring there, and plan fixes with the vendor
+* Scan more slowly at midday
+* Leave the network out of the program for good
+* Turn off the machines during each scan without telling staff
+: Passive tools watch traffic without touching the device. The risk stays on the list and gets managed.
+
+# scans | Kinds of scans
+> The same server can look safe or terrible. It depends on where you stand, and whether you have a key.
+## Pairs to know
+[widget:scanpick]
+| | Choose this when | Limits |
+| **Credentialed** | You want the truth about patches and settings | Needs an account, which must be protected |
+| **Non-credentialed** | You want an outsider's view | More guesses, more false positives |
+| **Agent** | Laptops that travel, cloud servers | Must be installed and kept up to date |
+| **Agentless** | Devices that cannot run an agent | Must be reachable at scan time |
+| **Active** | Full detail | Sends traffic, can disturb |
+| **Passive** | Fragile networks | Sees only what talks |
+| **Internal** | What could an intruder reach? | |
+| **External** | What does the internet see? | |
+[sort] Which kind?
+Credentialed: List missing patches exactly
+Agent: Check laptops that are rarely in the office
+Passive: Watch a factory network without touching it
+External: See the company as a stranger on the internet does
+: A credentialed scan finds **more** and is wrong **less**, because it reads the real version from the inside.
+## Discovery
+**Map scans** find what is alive. **Fingerprinting** works out the operating system and service from how they answer. Do this first, so that the deep scan has a full list.
+## Results you can trust
+[cards]
+True positive :: Reported, and really there.
+False positive :: Reported, but not there. Common when a vendor **backports** a fix and keeps the old version number.
+True negative :: Not reported, and not there.
+False negative :: There, but **missed**. The worst one. Often a failed login or an old plugin list.
+!! A sudden drop in findings is not always good news. Check first whether the scanner's **login failed**.
+## Scanning is not a penetration test
+A **scan** finds possible weak points and does not use them. A **penetration test** tries to use them, with written permission, a **scope** and **rules of engagement**.
+~ Look at the login success rate of each scan first. If it is low, fix that before you read any finding.
+?q Last month a server had 48 findings. This month it has 3, and nobody patched it. What is most likely?
+= The scan could not log in this time
+* The flaws fixed themselves
+* The server is now safe
+* The scanner found false negatives only last month
+: Without credentials, a scanner sees much less. Check the scan log for a failed login.
+
+# nmap | Nmap and discovery tools
+> Knock on every door, and note who answers.
+!! Scan only systems that you own or have **written permission** to test.
+## Read a result
+[widget:nmapout]
+**open**: something answers. **closed**: reachable, but nothing listens. **filtered**: a firewall blocks the answer, so Nmap cannot tell.
+## Options you will see
+[widget:nmapflags]
+| Option | Does |
+| `-sn` | Finds live hosts, no port scan |
+| `-sS` | SYN scan. Never finishes the handshake |
+| `-sT` | Full connection |
+| `-sU` | UDP |
+| `-sV` | Service versions |
+| `-O` | Operating system |
+| `-A` | Versions, OS, scripts and route together |
+| `-p-` | All 65,535 ports |
+| `-Pn` | Skip the ping, and treat the host as up |
+| `-T0` to `-T5` | Slowest to fastest |
+| `-oX file` | Save as XML |
+**NSE scripts** add checks, such as `--script vuln`.
+## Other tools
+[cards]
+Masscan :: Extremely **fast** port scan of large ranges. Less detail.
+Angry IP Scanner :: Simple window tool that finds live hosts.
+Maltego :: Draws **links** between people, domains and addresses.
+Recon-ng :: Collects open information from many sources, with modules.
+Metasploit Framework :: Tests whether a flaw can **really be used**. For approved tests and for checking a fix.
+[sort] Pick the tool
+Masscan: Which of 65,000 addresses have port 443 open, in minutes?
+Nmap: Which exact service version runs on this server?
+Maltego: How are these domains and people connected?
+Metasploit: Can this flaw really be used, in an approved test?
+## What the result tells a defender
+```nmap -sV 10.1.9.14
+PORT     STATE    SERVICE       VERSION
+21/tcp   open     ftp           vsftpd 2.3.4
+22/tcp   open     ssh           OpenSSH 9.7
+3306/tcp open     mysql         MySQL 8.0.36
+3389/tcp filtered ms-wbt-server
+```
+**FTP** sends passwords in the clear, and **vsftpd 2.3.4** was once shipped with a back door. The **database** should not answer to everyone. Port 3389 is behind a firewall, which is good.
+~ Tell the SOC before you scan, with your address and the time. Otherwise you will be their next alert.
+?q An Nmap scan of a server reports "filtered" on every port, but users reach its website. What is the most likely reason?
+= A firewall drops the scanner's packets
+* The server is off
+* Every port is closed
+* Nmap needs a license
+: Closed ports send back a reset. Silence means that something drops the packets.
+
+# vulnscan | Reading a scanner's report
+> A thousand findings, and maybe ten that matter.
+## The big three
+| Tool | Known for |
+| **Nessus** | Commercial, very large plugin library |
+| **OpenVAS** (Greenbone) | Open source |
+| **Nuclei** | Fast, with **templates in YAML** that the community writes |
+## Read one finding
+[widget:nessus]
+Look for: **CVE**, **severity score**, **evidence** (what it saw), **fix**, and whether an **exploit** is known.
+```Finding
+Plugin   (example)   OpenSSH < 9.6 Multiple Vulnerabilities
+Host     10.1.4.31   Port 22/tcp   Severity Medium
+Output   Version source : SSH-2.0-OpenSSH_8.7
+         Installed version : 8.7   Fixed version : 9.6
+Note     The scanner relied only on the application's self-reported version number.
+```
+! "**Self-reported version number**" is a hint. The vendor may have added the fix without changing the version (**backporting**). Check the package on the server, or run a credentialed scan.
+## Words in a report
+[cards]
+CVE :: The **name** of one known flaw, such as CVE-2021-44228.
+CWE :: The **kind** of weakness, such as CWE-89, SQL injection.
+CPE :: The standard name of a product and version.
+CVSS :: How **severe**, from 0 to 10.
+NVD :: The US database with details on CVEs. Since April 2026 it adds details **first** for flaws that are being exploited, so newer entries may have no score yet.
+KEV :: CISA's list of flaws that attackers **already use**.
+## Prove or dismiss
+[order] A critical finding looks doubtful
+Read the evidence in the report
+Check the version or setting on the server
+Compare with the vendor's notes
+Decide: true or false positive
+Record why, and set an exception if false
+: Write down the proof. Otherwise you will repeat this every month.
+[sort] True or false positive?
+Likely false positive: Flaw in Apache on a server that runs nginx | Old version number, but the vendor's fix is installed
+Likely true positive: Credentialed scan reads the vulnerable file version | Default password worked
+~ Paste the evidence from the scanner into the ticket. It ends most arguments.
+?q A report shows the same critical flaw on 400 laptops and on one public web server. Which do you fix first?
+= The web server, because the internet can reach it
+* The laptops, because there are more of them
+* Neither, until the next scan
+* Whichever has the lower address
+: Exposure decides. Then roll the laptops out as one change.
+
+# webscan | Web application scanners
+> The website is the front door that never closes.
+## The tools
+| Tool | What it is |
+| **Burp Suite** | A **proxy** between browser and site. Stop, read and change requests |
+| **ZAP** | A similar tool, free and open source |
+| **Nikto** | Quick check for old software, default files and bad settings |
+**An intercepting proxy** shows what the page hides, such as a price sent by the browser.
+[widget:burp]
+## Read the output
+```Nikto
++ Server: Apache/2.4.29 (Ubuntu)
++ The anti-clickjacking X-Frame-Options header is not present.
++ Cookie PHPSESSID created without the httponly flag
++ OSVDB-3092: /backup/: This might be interesting...
++ /phpinfo.php: Output from the phpinfo() function was found.
+```
+In order of worry: a **/backup/** folder on a public site, a page that shows the whole configuration, an old server, then the missing headers.
+## Headers and cookies
+[cards]
+Content-Security-Policy :: Says which scripts may run. A strong layer against **XSS**.
+Strict-Transport-Security (HSTS) :: Always use HTTPS.
+X-Frame-Options or frame-ancestors :: Stops **clickjacking**.
+HttpOnly :: Scripts cannot read the cookie.
+Secure :: The cookie travels only over HTTPS.
+SameSite :: Limits sending the cookie from other sites. Helps against **CSRF**.
+[sort] Cookie flag or header?
+Cookie flag: HttpOnly | Secure | SameSite
+Header: Content-Security-Policy | Strict-Transport-Security
+## Limits
+Scanners are good at injection, headers and old software. They are bad at **logic flaws**, such as using one coupon 50 times, or opening another person's invoice by changing its number. People must test those.
+~ Never point a scanner at a form that sends email. You will learn why only once.
+?q A tester changes "price=499" to "price=1" in a proxy, and the shop accepts it. What is the flaw?
+= The server trusts a value that the browser sent
+* The site has no certificate
+* The cookie has no HttpOnly flag
+* The firewall is off
+: Never trust the client. The server must look up the price itself.
+
+# cloudscan | Cloud checks and attack simulation
+> In the cloud, most weak points are settings, not bugs.
+## Tools
+| Tool | Checks |
+| **Prowler** | AWS, Azure, Google Cloud against CIS and other rules |
+| **ScoutSuite** | Several clouds, one report |
+| **Trivy** | Containers, code and packages for known flaws |
+| **Checkov** | **Infrastructure as code**, before it is built |
+[widget:iac]
+**Shift left** means to find the problem early. A mistake in a file costs a minute. The same mistake in a live system costs a night.
+[sort] When does it look?
+Before it is built: Checkov on Terraform files | Trivy on a container image in the build
+While it runs: Prowler on a live AWS account | ScoutSuite across three clouds
+## Common findings
+- Storage bucket open to everyone
+- A user with `*:*`, which means every action on everything
+- No MFA on the root account
+- Keys older than a year
+- Logging off in some regions
+- Security group open to `0.0.0.0/0`
+```Prowler
+FAIL  CRITICAL  s3_bucket_public_access            backups-prod
+FAIL  CRITICAL  iam_root_mfa_enabled               root
+FAIL  HIGH      ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22   sg-0a1
+PASS  MEDIUM    cloudtrail_multi_region_enabled    us-east-1
+```
+A public bucket named **backups-prod** comes first. Then turn on MFA for root, and close port 22.
+## Breach and attack simulation
+**BAS** runs safe versions of real techniques to see whether your defenses notice.
+[cards]
+Atomic Red Team :: Small tests, each tied to **one ATT&CK technique**.
+Caldera :: MITRE's platform that **chains** techniques, like a real intruder.
+Red team :: People who attack, with permission.
+Blue team :: People who defend.
+Purple team :: Both **together**, so that each test improves a detection.
+[order] A purple team exercise
+Choose a technique that your likely attackers use
+Predict which alert should fire
+Run the safe test
+See what fired
+Fix the gap
+Run it again
+~ A tool that finds 900 cloud problems is only useful if each account has an owner.
+?q Leaders ask, "Would we notice if someone dumped passwords?" Which is the best way to answer?
+= Run the matching Atomic Red Team test and see whether an alert fires
+* Read the EDR brochure
+* Run a port scan
+* Check the certificate dates
+: A test gives proof. If nothing fires, you have found the next thing to fix.

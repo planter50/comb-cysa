@@ -1,0 +1,554 @@
+@cvss
+vm1 In CVSS 3.1, what does AV:N mean?
+= The attack can come over the network
+- The attack needs no user to click anything
+- The attack has no effect on availability
+- The attack has never been seen in public
+: AV is the attack vector. N is the worst value.
+
+vm1 Which severity goes with a CVSS 3.1 base score of 7.5?
+= High
+- Medium
+- Critical
+- Low
+: High is 7.0 to 8.9.
+
+vm2 Which vector describes the most dangerous flaw?
+= AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:H
+- AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+- AV:A/AC:H/PR:L/UI:R/S:U/C:N/I:N/A:H
+: From the network, easy, no login, no click, full impact. The score is 9.8.
+
+vm2 What does this vector tell you?
+` CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H   7.8 High
+= An attacker who already has an account can take over the system
+- Anyone on the internet can take over the system with no account
+- An attacker must stand in front of the system with a USB stick
+- A user must click on a link before anything bad at all happens
+: AV:L and PR:L mean local access with low rights: a typical privilege escalation.
+
+vm2 Which letters stand for "a user must do something"?
+= UI:R
+- PR:N
+- AC:L
+- S:C
+: User interaction required, such as opening a file.
+
+vm2 What does S:C add to the score?
+= The flaw can harm things outside the weak component
+- The flaw was confirmed by a second security company
+- The flaw exists only in copies that run in the cloud
+- The flaw can be used only if the settings are changed
+: Scope changed, for example out of a virtual machine into its host.
+
+vm2 The base score of a flaw is 9.8. Your server holds only the lunch menu. Which metrics let you say that?
+= Environmental
+- Temporal
+- Base
+- Exploit code maturity
+: They describe your own network and what the asset is worth.
+
+vm2 A flaw has C:N/I:N/A:H. What will an attacker achieve?
+= The service stops working
+- Secret data is copied
+- Records are changed
+- A password is guessed
+: Only availability is affected: denial of service.
+
+vm2 What replaced "Temporal" in CVSS 4.0?
+= Threat metrics
+- Color metrics
+- Vendor metrics
+- Privacy metrics
+: They are mainly about whether exploits exist.
+
+vm1 What does CVSS measure?
+= How severe a flaw is
+- How likely an attack is tomorrow
+- How much a repair will cost
+- How many companies are affected
+: Severity is not risk. EPSS is about likelihood.
+
+vm3 Two flaws both score 9.8. One needs a setting that you do not use. How do you treat them?
+= The flaw that applies to your setup comes first
+- Both must be fixed on the same day, as the scores are equal
+- The flaw with the lower CVE number always comes first
+- Neither, because equal scores cancel each other out
+: The score describes the flaw. The context describes your risk.
+
+vm2 Which change lowers a base score the most?
+= Attack vector from Network to Physical
+- Scope from Unchanged to Changed
+- User interaction from Required to None
+- Privileges required from High to None
+: The attacker must touch the device. The other three changes raise the score.
+
+vm2 Match each CVSS metric with what it measures.
+[How easy it is to attack] Attack vector | Attack complexity | Privileges required
+[What the attacker gains] Confidentiality | Integrity | Availability
+: Exploitability and impact together make the base score.
+
+@prior
+vm2 Which flaw do you fix first?
+` A  CVSS 9.8  EPSS 0.4%   not in KEV   internal test server
+` B  CVSS 7.5  EPSS 94%    in KEV       VPN gateway on the internet
+` C  CVSS 8.8  EPSS 1.2%   not in KEV   office laptops
+` D  CVSS 5.3  EPSS 0.1%   not in KEV   public web server
+= B
+- A
+- C
+- D
+: It is used in real attacks, it is likely to be used on you, and it faces the internet.
+
+vm1 What does an EPSS value of 0.92 mean?
+= A 92% chance of being attacked somewhere in the next 30 days
+- A severity of 9.2 on the usual scale that runs from 0 to 10
+- That 92% of all companies have this flaw in their networks
+- That the vendor has finished 92% of the work on the patch
+: EPSS estimates likelihood, not severity.
+
+vm2 What does an EPSS percentile of 97 mean?
+= It scores higher than 97% of all rated flaws
+- It has a 97% chance of being used tomorrow
+- It affects 97 different products and versions
+- It has been known to the public for 97 days
+: Probability and percentile are two different numbers.
+
+vm2 CISA adds a flaw in your VPN device to the KEV catalog. What should change?
+= It moves to the front of the line for repair
+- It can wait, because CISA will repair it
+- Its CVSS score must be set to 10 by hand
+- It is removed from your next scan report
+: Real attackers use it now.
+
+vm3 A new flaw has no patch. The product faces the internet and exploit code is public. What do you do today?
+= Limit access to it, add detection rules, and follow the vendor
+- Wait for the patch, since nothing useful can be done before it
+- Write a patch for the vendor's product yourself and install it
+- Lower the severity until the vendor's patch has been published
+: This is a zero-day. Reduce exposure while you wait.
+
+vm2 What is asset value in prioritization?
+= How much the business depends on the system
+- The price that was paid for the hardware
+- The number of programs that are installed
+- The age of the system in months or years
+: A cheap server can run the most important service.
+
+vm2 A flaw is on a server that already sits behind a strict filter for that exact attack. What changes?
+= The risk is lower for now, but the flaw still needs a fix
+- Nothing at all, because filters do not matter to any risk
+- The flaw is gone, so the finding can be closed for good
+- The score rises, because a filter attracts more attackers
+: A compensating control buys time.
+
+vm2 Under CISA's directive BOD 26-04, how fast must federal agencies fix the most dangerous group of flaws?
+= Within 3 days
+- Within 3 months
+- Within 1 year
+- Within 90 days
+: The deadline depends on exposure, KEV, automation and impact. Private companies often follow it by choice.
+
+vm1 What is a zero-day?
+= A flaw that is attacked before a fix exists
+- A flaw that takes no time at all to repair
+- A server that was never turned off or restarted
+- A scan that found nothing on its first day
+: Defenders have had zero days to patch.
+
+vm2 Two web servers have the same flaw. One is a public shop, and one is a copy for tests with no network link. Which factor decides?
+= Exposure
+- The CVE number
+- The product name
+- The scan date
+: The same flaw, but a very different chance of attack.
+
+vm2 Your list has 9,000 findings. What makes the best first cut?
+= In KEV or high EPSS, and reachable from the internet
+- All findings that were published during this year
+- All findings with a name that the news has mentioned
+- The findings that are the easiest to close by Friday
+: Start where attackers already are.
+
+vm2 Put these flaws in order of repair, first to last.
++ In KEV, on a public server
++ EPSS 60%, on a public server
++ CVSS 9.1 and EPSS 1%, on internal servers
++ CVSS 4.3, on a lab machine with no network
+: Real use first, then likelihood, then severity.
+
+vm3 The CVSS is 6.5, but the flaw leaks session tokens from your login gateway, and attackers use it. What do you tell the owner?
+= Fix it now, because it is used and opens the whole network
+- Fix it in the next quarter, since medium flaws may wait
+- Accept it, because the score is under the limit of 7.0
+- Scan it again, because a medium score must be a mistake
+: A single number does not know what sits behind the gateway.
+
+@webvuln
+vm2 What kind of flaw is this?
+` query = "SELECT * FROM users WHERE name = '" + name + "'"
+= SQL injection
+- Cross-site scripting
+- Buffer overflow
+- Broken encryption
+: Input is glued into the query. Use parameters.
+
+vm2 What is the best repair for SQL injection?
+= Parameterized queries
+- A longer password for the database
+- Hiding the database error messages
+- A filter that removes the word SELECT
+: The database then treats input only as data.
+
+vm2 A comment with a script runs in the browser of each visitor. Which kind of XSS is this?
+= Stored
+- Reflected
+- DOM-based
+- Blind
+: The script is saved on the server, and everyone who opens the page gets it.
+
+vm2 Which repair stops XSS best?
+= Encoding output for the place where it appears
+- Storing the comments in a second database
+- Limiting each user to one comment per day
+- Moving the website to a faster web server
+: A Content-Security-Policy adds a second layer.
+
+vm2 What is wrong here?
+` GET /api/orders/88120   user: anna   200 OK  (order of user: ben)
+= The server does not check who owns the order
+- The order number has too many digits in it
+- The request should have been sent by POST
+- The answer came back without encryption
+: Broken access control, first in the OWASP Top 10:2025.
+
+vm2 A URL field in your app lets users load a picture. An attacker enters http://10.0.0.5/admin. What is this attack?
+= SSRF
+- CSRF
+- XSS
+- XXE
+: The server makes the request, and it can reach the inside network.
+
+vm2 A logged-in user visits a bad page, and her bank account's address is changed. What was the attack?
+= CSRF
+- SSRF
+- SQL injection
+- Directory traversal
+: The browser sent her cookies along. Use tokens and SameSite.
+
+vm2 A program copies 300 characters into a space for 64. What may happen?
+= It overwrites memory and may run the attacker's code
+- It saves the other 236 characters in a second file
+- It asks the user to enter a shorter text next time
+- It slows down until the text has been fully copied
+: A buffer overflow.
+
+vm2 An app builds this command from user input. What should the developer do?
+` os.system("ping -c 1 " + host)     host = "8.8.8.8; cat /etc/passwd"
+= Call ping without a shell, and allow only valid addresses
+- Rename the variable, so that attackers cannot find it
+- Run the same command twice, and compare both of the answers
+- Add a space after the address, so that the command fails
+: Command injection. The ; starts a second command.
+
+vm2 What is insecure deserialization?
+= Turning untrusted data back into objects without checks
+- Sending a serial number to a customer without a contract
+- Storing a password in a table in the wrong column order
+- Writing logs in a format that no other program can read
+: The object can carry code that runs as it is rebuilt.
+
+vm2 The OWASP Top 10:2025 has a wider category on third-party parts in place of "outdated components". What is it called?
+= Software supply chain failures
+- Hardware delivery problems
+- Vendor payment mistakes
+- Customer support failures
+: It also covers build systems and how updates are delivered.
+
+vm3 A page includes a file whose name comes from the address: ?page=http://198.51.100.9/x.txt. The code in x.txt runs. What is this?
+= Remote file inclusion
+- Local file inclusion
+- Stored cross-site scripting
+- Session fixation
+: Allow only a fixed list of pages. Local inclusion uses files that are already on the server.
+
+vm2 Match each flaw with its best repair.
+[SQL injection] Parameterized queries
+[XSS] Output encoding
+[CSRF] A secret token in each form
+[Directory traversal] A fixed list of allowed files
+: Each repair takes away what the attack needs.
+
+@patch
+vm1 What comes before you install a patch on a production server?
+= Test it on a similar system
+- Turn off all of the logs
+- Tell the public about the flaw
+- Delete the last backup
+: And know how to go back.
+
+vm2 A patch must wait three weeks. What reduces the risk most today?
+= A rule on the firewall or WAF that blocks the attack
+- A note in the ticket that the patch will come later
+- A meeting to talk about the reasons for the delay
+- A second scan to prove that the flaw is still there
+: A compensating control, also called virtual patching.
+
+vm2 Put the patch process in order.
++ Read the vendor's notice
++ Test on a similar system
++ Get the change approved
++ Install in the maintenance window
++ Scan again to verify
+: Keep a rollback plan ready.
+
+vm2 The patch is installed, but the scan still reports the flaw. What do you check first?
+= Whether the system was restarted
+- Whether the scanner has a license
+- Whether the flaw has a new name
+- Whether the patch was too large
+: Many patches take effect only after a restart.
+
+vm2 A machine controller cannot be patched, ever. What is the best control?
+= Put it in its own segment and allow only what it needs
+- Install a new screen, so that staff see problems faster
+- Remove it from the inventory, because it cannot change
+- Connect it to the internet, so that the vendor can help
+: Segmentation is the usual answer for old and industrial systems.
+
+vm2 Why does a rollback plan matter?
+= The patch could break something that the business needs
+- The auditors want to see at least two plans for each flaw
+- The vendor may ask for its patch to be sent back to them
+- The scanner needs the old version to compare the results
+: You must be able to return to a working state.
+
+vm2 Choose the TWO compensating controls for a flaw in an old web app.
+= A WAF rule for that attack
+= Access only through the VPN
+- A new logo on the login page
+- A faster internet connection
+- A longer name for the server
+: One blocks the attack, and the other limits who can try.
+
+vm2 Emergency change or normal change? A flaw in your mail gateway is being attacked today.
+= Emergency: patch now with quick approval, and document after
+- Normal: wait for the next meeting of the change board
+- Neither: install it in secret, so that nobody is worried
+- Neither: turn the gateway off until the end of the year
+: An emergency process still has approval. It is only faster.
+
+vm1 What is configuration hardening?
+= Turning off what is not needed and tightening settings
+- Buying servers with a stronger case and better locks
+- Copying the settings of one server to a paper folder
+- Adding more memory, so that the server cannot crash
+: Fewer services mean a smaller attack surface.
+
+vm2 A vendor ends support for a product next month. Why is this a security problem?
+= New flaws will get no patches
+- The product will stop at midnight
+- The product's logs will be deleted
+- The vendor will publish your data
+: Plan a replacement early, and isolate it until then.
+
+vm3 The patch for a KEV flaw broke printing on the test machine. The server is public. What is best?
+= Protect it with other controls now, and fix the printing problem fast
+- Skip the patch for good, because printing matters to all the staff
+- Install it on all machines at once, and turn off the help desk phone
+- Wait for next year's version of the product, which may print again
+: Reduce the risk today, and keep the patch on a short clock.
+
+vm2 Why roll a patch out in rings?
+= A problem shows up on a few machines first
+- Each ring gets a different set of patches
+- The network allows only ten patches a day
+- The last ring does not need the patch at all
+: A pilot group, then more, then everyone.
+
+vm2 Match each action with its type.
+[Remediation] Install the patch | Remove the weak program
+[Mitigation] Block the port | Add a WAF rule
+: Remediation removes the flaw. Mitigation makes it harder to use.
+
+@risk
+vm1 What are the four ways to treat a risk?
+= Avoid, mitigate, transfer, accept
+- Find, scan, patch, verify
+- Detect, deny, disrupt, destroy
+- Plan, buy, install, retire
+: Each is a decision by the business.
+
+vm1 A company buys cyber insurance. Which treatment is this?
+= Transfer
+- Avoid
+- Accept
+- Mitigate
+: Part of the cost moves to someone else. The duty to protect data stays with you.
+
+vm2 Who may accept a high risk?
+= The owner of the business process, in writing
+- The analyst who found it, by closing the ticket
+- The vendor who made the product, by email
+- The scanner, when the finding is 90 days old
+: The person who carries the loss should sign.
+
+vm2 A server is worth $200,000. A fire would destroy 40% of its value, and it is expected once in 20 years. What is the ALE?
+= $4,000
+- $80,000
+- $10,000
+- $1,600
+: SLE = 200,000 x 0.4 = 80,000. ARO = 1/20. 80,000 x 0.05 = 4,000.
+
+vm2 The ALE of a risk is $4,000. A control costs $9,000 a year. What does this suggest?
+= The control costs more than it saves
+- The control must be bought at once
+- The risk is zero after the first year
+- The ALE should be raised to $9,000
+: Unless law, safety or reputation say something else.
+
+vm1 What is residual risk?
+= What is left after the controls are in place
+- What was there before any control was chosen
+- What another company has agreed to pay for
+- What the auditors forgot to put in the report
+: It must be accepted by someone.
+
+vm2 A company stops offering a service that it cannot protect. Which treatment is this?
+= Avoid
+- Transfer
+- Accept
+- Mitigate
+: With no service, there is no risk from it.
+
+vm2 A supplier can log in to your network. Which control helps most?
+= A separate account with MFA, limited to one system
+- A friendly yearly phone call with the supplier's boss
+- A shared administrator password that never changes
+- A promise in an email that nothing bad will happen
+: Limit what a break-in at the supplier could reach.
+
+vm2 A written risk exception should always have what?
+= An end date
+- A nickname
+- A color code
+- A customer's signature
+: Otherwise a temporary exception lasts forever.
+
+vm2 Which control type is a security camera at the door?
+= Detective
+- Corrective
+- Directive
+- Compensating
+: It records what happens. A visible one also deters.
+
+vm2 Match each control with its type.
+[Preventive] Door lock | MFA
+[Detective] Log review | Motion alarm
+[Corrective] Restore from backup | Patch
+: Before, during and after.
+
+vm3 A single loss would cost $50,000. A $6,000 control cuts the yearly chance from 0.4 to 0.1. What does it save per year, after its cost?
+= $9,000
+- $15,000
+- $20,000
+- $44,000
+: Before: 20,000. After: 5,000. That is 15,000 less, minus 6,000 for the control.
+
+vm2 Which document tells a supplier how fast it must report a security incident to you?
+= The contract or service agreement
+- The supplier's sales brochure
+- Your own acceptable use policy
+- The user manual of the product
+: Put time limits in writing before you need them.
+
+@appsec
+vm1 What is an SBOM?
+= A list of all the parts in a piece of software
+- A backup of the most important source code files
+- A test that sends random data to a program
+- A contract between a developer and a customer
+: Software bill of materials. When a library is in the news, you can check fast.
+
+vm2 Which test reads source code without running it?
+= SAST
+- DAST
+- Fuzzing
+- A load test
+: Static testing. It finds problems early, but it knows nothing about the running system.
+
+vm2 Which test attacks the running application from outside?
+= DAST
+- SAST
+- SCA
+- A code review
+: Dynamic testing, with tools such as ZAP.
+
+vm2 Which tool type tells you that a library in your app has a known flaw?
+= SCA
+- DAST
+- IAST
+- WAF
+: Software composition analysis compares your parts with lists of flaws.
+
+vm2 What does fuzzing do?
+= Sends a lot of odd input to see what breaks
+- Makes the source code hard for others to read
+- Hides secrets inside the app's own pictures
+- Compares two versions of the same program
+: Good at finding crashes that nobody thought of.
+
+vm2 A developer finds an API key in a public repository. What is the first step?
+= Revoke the key and make a new one
+- Delete the file in the next version
+- Make the repository private and wait
+- Rename the key, so it is hard to find
+: The history still has it, and bots copy keys within minutes.
+
+vm2 Where should an app keep its database password?
+= In a secrets manager
+- In the source code
+- In a comment on the wiki
+- In the page's hidden field
+: The app asks for it when it starts, and you can change it easily.
+
+vm2 At which stage is a security requirement cheapest?
+= Planning
+- Testing
+- Release
+- Maintenance
+: The later the change, the higher the cost.
+
+vm2 A build installs "reqeusts" in place of "requests". What is this attack?
+= Typosquatting
+- Tailgating
+- Pharming
+- Shoulder surfing
+: Someone published a bad package under a misspelled name.
+
+vm2 What does a code signature prove?
+= Who signed it, and that it was not changed since then
+- That the program has no flaws and is safe for everyone
+- That the program was tested by an independent company
+- That the program works on all versions of Windows
+: A stolen signing key can still sign malware.
+
+vm2 A security team runs a program that rewards strangers for reporting flaws. What must it publish?
+= The scope and rules
+- The list of open flaws
+- The source of its logs
+- The names of its staff
+: A bug bounty needs clear limits and a promise not to sue honest researchers.
+
+vm3 A new flaw in a logging library is in the news. How do you find out fastest if you are affected?
+= Search the SBOMs of all of your applications
+- Ask each developer to remember which parts they used
+- Wait until the next yearly penetration test is done
+- Turn off all logs in the company until it is clear
+: That is why SBOMs are made at build time.
+
+vm2 Match each test with the moment it fits.
+[While code is written] SAST | SCA
+[When the app is running] DAST | Penetration test
+: Early tests are cheap, and late tests are real.

@@ -1,0 +1,273 @@
+# packets | Reading packets
+> Logs tell you what a program claims. Packets show what happened.
+## Two tools
+**tcpdump** captures from a command line, such as on a server. **Wireshark** opens the capture and shows every layer. The file is a **.pcap** or **.pcapng**.
+```tcpdump
+tcpdump -i eth0 -nn -w case42.pcap host 10.1.4.20 and port 443
+```
+| Part | Meaning |
+| `-i eth0` | Which interface |
+| `-nn` | Do not turn numbers into names |
+| `-w file` | Save to a file |
+| `-r file` | Read a saved file |
+| `host`, `port`, `net` | Filter what is captured |
+! A **capture** filter (`port 443`) decides what is saved. A **display** filter (`tcp.port == 443`) decides what you see. Anything not captured is gone.
+## Try a capture
+[widget:pcap]
+## Wireshark filters worth knowing
+| Filter | Finds |
+| `ip.addr == 10.1.4.20` | Either direction |
+| `http.request` | Web requests |
+| `dns` | Lookups |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 0` | New connections, or a scan |
+| `tcp.analysis.retransmission` | Trouble on the path |
+**Follow TCP stream** puts a whole conversation back together. **Export objects** pulls out files that were sent over HTTP.
+## Flags
+[widget:flags]
+**SYN** starts, **ACK** confirms, **FIN** ends politely, **RST** slams the door, **PSH** pushes data now, **URG** is rarely used.
+| You see | It means |
+| SYN, then SYN-ACK | Port is **open** |
+| SYN, then RST | Port is **closed** |
+| SYN, then nothing | A firewall **dropped** it |
+[sort] What does the reply say?
+Open: SYN-ACK
+Closed: RST
+Filtered: No reply at all
+## Encrypted traffic
+You cannot read TLS, but you still see addresses, sizes, timing, the certificate, and usually the **server name (SNI)**. A **JA3 or JA4** fingerprint describes how a program says hello, which can give away malware.
+~ Capture on the right side of the firewall. Many hours are lost by listening in the wrong place.
+?q A capture shows SYN packets from one host to ports 1 to 1024 of a server, with mostly RST answers. What happened?
+= A port scan, and most ports are closed
+* A normal web visit
+* A DDoS attack
+* A broken cable
+: Many ports in order from one source is a scan. RST means that nothing listens there.
+
+# nids | Snort, Suricata and Zeek
+> One kind of tool shouts when it sees a match. The other quietly writes down everything.
+## Which does what
+| Tool | Works by | Gives you |
+| **Snort** | Rules | Alerts, or blocks when in line |
+| **Suricata** | Rules, with many threads | Alerts plus logs in JSON (EVE) |
+| **Zeek** | Watching and describing traffic | Rich logs, few alerts |
+**Snort and Suricata say "this matched a rule". Zeek says "here is what happened".** Use both.
+## Read a rule
+[widget:snort]
+```A Suricata rule
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH guessing"; flow:to_server; flags:S; threshold:type both, track by_src, count 10, seconds 60; sid:1000001; rev:1;)
+```
+In words: alert when one outside address opens 10 connections to our SSH in 60 seconds.
+[cards]
+alert, drop, pass, reject :: What to do. **drop** only works in line.
+-> or <> :: One direction, or both.
+msg :: The text that the analyst sees.
+content :: Bytes that must be there.
+threshold :: Limits how often it fires.
+sid :: The rule's ID. Your own rules start at **1000000**.
+rev :: The version of the rule.
+## Zeek logs
+| Log | Holds |
+| `conn.log` | Every connection: who, port, time, bytes |
+| `dns.log` | Every lookup and answer |
+| `http.log` | Hosts, paths, user agents |
+| `ssl.log` | Server names and certificates |
+| `files.log` | Files seen, with hashes |
+```conn.log
+ts                  orig_h      resp_h          resp_p  duration  orig_bytes  resp_bytes  state
+2026-11-05 02:00:01 10.1.4.20   203.0.113.50    443     3601.2    9847112034  20481       SF
+```
+One hour, almost **10 GB out** and 20 KB back. That is an upload, at two in the morning.
+[sort] Which tool answers it?
+Zeek: Which hosts looked up this domain last month? | How many bytes did this host send?
+Suricata: Tell me the moment this known pattern appears | Block traffic that matches this rule
+Wireshark: Show me the exact bytes in this packet
+## Where to put the sensor
+At the internet edge, in front of servers, and between zones. A **SPAN port** copies traffic from a switch, but may drop packets when busy. A **tap** copies everything.
+~ Test a new rule against yesterday's traffic before you turn it on.
+?q A Snort rule for an old web attack fires all day against a server that runs different software. What should you do?
+= Limit the rule to servers that run the affected software
+* Turn off Snort
+* Block every web request
+* Change its sid
+: The rule is right, but not for that target. Narrow it and keep the coverage.
+
+# files | Files, hashes and sandboxes
+> Never open it. Ask it questions from a distance.
+## The order of work
+[order] A user sends you a strange attachment
+Copy it to an isolated machine
+Take its hash
+Look up the hash
+Read its strings and type without running it
+Run it in a sandbox
+Write down the indicators
+: Go from safe to risky. Each step may already give you the answer.
+!! Search for the **hash** first. **Uploading** a file to a public site shares it with the world, including the attacker, and may leak company data.
+## Static and dynamic
+**Static** analysis looks without running: hash, `file`, `strings`, imports, signature. **Dynamic** analysis runs it in a **sandbox** (Joe Sandbox, Cuckoo) and watches files, registry, processes and network.
+[widget:strings]
+[cards]
+The extension is .pdf, but the file begins with MZ :: It is a Windows **program**. `MZ` marks an executable. Real PDFs begin with `%PDF`.
+Very few strings and very random content :: Probably **packed** or encrypted to hide.
+The sandbox shows nothing at all :: Some malware waits, or looks for a mouse, before it acts. Try longer, or on a more realistic machine.
+VirusTotal shows 2 of 70 :: Not proof either way. Look at which engines, the first-seen date and the behavior.
+## YARA
+**YARA** describes families of files by patterns.
+[widget:yara]
+```A YARA rule
+rule Suspicious_Loader {
+  strings:
+    $a = "cmd.exe /c" ascii
+    $b = "updatesvc.example" ascii
+    $c = { 4D 5A }
+  condition:
+    $c at 0 and all of ($a, $b)
+}
+```
+`$c at 0` says that the file starts with MZ. The condition asks for that **and** both strings.
+[sort] Hash, or YARA?
+Hash: Find this exact file everywhere | Show that a copy is identical
+YARA: Find files that are similar, even after small changes | Find files that hold two of these strings
+: One changed byte gives a new hash. A pattern still matches.
+~ Put a sample in a zip file with a password before you move it, so that nobody runs it by accident.
+?q A file's hash has no matches anywhere. What does that prove?
+= Only that nobody has reported this exact file
+* The file is safe
+* The file is malware
+* The hash was made wrongly
+: Attackers change one byte to get a new hash. Go on to strings and a sandbox.
+
+# regex | Regex and decoding
+> A small language that finds needles in haystacks.
+## The pieces
+| Piece | Matches |
+| `\d` | One digit |
+| `\w` | Letter, digit or underscore |
+| `\s` | Space or tab |
+| `.` | Any one character |
+| `+` `*` `?` | One or more, zero or more, zero or one |
+| `{3}` `{1,3}` | Exactly three, one to three |
+| `[a-f0-9]` | One of these |
+| `^` `$` | Start and end of a line |
+| `\.` | A real dot |
+[widget:regexlab]
+## Useful patterns
+| Pattern | Finds |
+| `\b\d{1,3}(\.\d{1,3}){3}\b` | IPv4 addresses |
+| `\b[a-f0-9]{64}\b` | SHA-256 hashes |
+| `\b[a-f0-9]{32}\b` | MD5 hashes |
+| `[\w.]+@[\w.]+\.\w+` | Email addresses |
+!! A plain dot matches **anything**. `10.1.1.1` also matches `10a1b1c1`. Write `10\.1\.1\.1`.
+## Tell encodings apart
+[widget:decode]
+[cards]
+Letters, digits, + and /, often ending in = :: **Base64**
+Only 0 to 9 and a to f, even length :: **Hexadecimal**
+%20, %27, %3C :: **URL encoding.** They are space, quote and <.
+Base64 text with many A characters, such as cABpAG4A :: **UTF-16** inside Base64. PowerShell's `-enc` uses it.
+Letters that look like words, but shifted :: **ROT13** or another Caesar shift
+Backslash u and four digits :: **Unicode** escapes
+**CyberChef** chains these steps into a recipe: From Base64, then Decode text, then Extract URLs. The **Magic** step guesses for you.
+[sort] Which encoding?
+Base64: SGVsbG8sIFNPQyE=
+Hex: 48656c6c6f2c20534f4321
+URL: Hello%2C%20SOC%21
+ROT13: Uryyb, FBP!
+: All four say "Hello, SOC!"
+~ Test a pattern with one line that should match and one that should not. Do it before you search a year of logs.
+?q You need every IPv4 address in a text file. Which command fits?
+= grep -Eo '([0-9]{1,3}\.){3}[0-9]{1,3}' file.txt
+* grep -v 'IP' file.txt
+* grep '^[a-z]+$' file.txt
+* grep -c '.' file.txt
+: `-E` turns on extended patterns, and `-o` prints only the match.
+
+# scripts | Reading scripts
+> You do not need to write programs. You need to say what one does.
+## Which language is it?
+| Clue | Language |
+| `Get-Process`, `$name`, `-eq` | **PowerShell** |
+| `import os`, `def`, indents | **Python** |
+| `#!/bin/bash`, `$1`, `fi`, `done` | **Shell script** |
+| `function()`, `var`, `===` | **JavaScript** |
+[widget:readscript]
+## PowerShell
+Commands are **verb-noun**: `Get-WinEvent`, `Stop-Process`. A pipe passes objects along.
+```Failed logins by address
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} |
+  Group-Object { $_.Properties[19].Value } |
+  Sort-Object Count -Descending |
+  Select-Object -First 10
+```
+In words: get every failed login, group by source address, and show the ten busiest.
+[cards]
+-EncodedCommand or -enc :: The code is Base64 in **UTF-16**. Decode it.
+-WindowStyle Hidden, -NoProfile :: Hides itself. Admin scripts use -NoProfile too, so look at the rest.
+IEX or Invoke-Expression :: Runs text as code. Common in malware.
+DownloadString :: Fetches text from the web, often to feed IEX. Nothing touches the disk.
+-ExecutionPolicy Bypass :: Ignores the script policy. The policy was never a security wall.
+## Python
+```What does it do?
+import re, collections
+hits = collections.Counter()
+for line in open("access.log"):
+    m = re.match(r"(\S+) .* (\d{3}) ", line)
+    if m and m.group(2) == "401":
+        hits[m.group(1)] += 1
+print(hits.most_common(5))
+```
+It counts 401 answers for each address and prints the top five. A quick way to find password guessing.
+## Shell
+```One line, three steps
+grep "Failed password" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn | head
+```
+**grep** keeps the lines, **awk** takes the address, **uniq -c** counts, **sort -rn** puts the largest first.
+[sort] What is it for?
+grep: Keep lines that match
+awk: Pick out a column
+sort: Put lines in order
+uniq -c: Count repeats that are next to each other
+: `uniq` only sees neighbors, so sort first.
+~ Read a script from the end. What it finally does is often in the last three lines.
+?q A script reads a list of hosts, tries port 3389 on each and saves the ones that answer. What is it?
+= A scanner for Remote Desktop
+* A backup tool
+* A password cracker
+* A log parser
+: It only checks whether the port opens. In the wrong hands it is the first step of an attack.
+
+# reput | Reputation, EDR and behavior
+> Is it known? Is it new? Is it normal for this person?
+## Look it up
+| Tool | Tells you |
+| **WHOIS** | Who registered a domain, and **when** |
+| **AbuseIPDB** | Reports against an address |
+| **VirusTotal** | What many engines say about a file, URL or domain |
+| **MXToolbox** | Mail records, SPF, DMARC, blocklists |
+| **GeoIP** | Roughly where an address is |
+A domain that is **three days old** and asks for a password is a strong sign. GeoIP is a hint at best, because attackers rent servers everywhere.
+[widget:reputation]
+!! A clean reputation does not mean safe. New addresses have no history, and attackers use trusted sites such as file-sharing services.
+## EDR and XDR
+[cards]
+Antivirus :: Compares files with known bad ones.
+EDR :: **Endpoint detection and response.** Records what every process does. Can **isolate** a host, kill a process and collect evidence from far away.
+XDR :: Joins endpoint, email, cloud, network and identity in one view.
+MDR :: A company runs EDR for you, day and night.
+MDM :: Manages phones and settings. It is **not** a threat hunter.
+## UEBA
+**User and entity behavior analytics** learns what is normal for each person and device, then scores what is not. OpenUBA is an open source example.
+[widget:ueba]
+It is good at **insiders and stolen accounts**, which use real passwords. It needs time to learn, and it flags people who change jobs or travel.
+[sort] Which tool fits?
+EDR: Cut one laptop off the network from your desk
+UEBA: Notice that an accountant copied 4,000 files at midnight
+WHOIS: Find out when a domain was registered
+MDM: Wipe a lost phone
+~ Write down why you blocked something, and until when. Old blocks without a reason cause new tickets.
+?q An address in your logs has no reports on any site. What should you do next?
+= Look at what it did in your own logs
+* Mark it safe
+* Block its whole country
+* Report it to the police
+: Reputation is one input. Behavior in your own environment counts more.

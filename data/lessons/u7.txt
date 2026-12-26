@@ -1,0 +1,252 @@
+# cvss | CVSS scores
+> One number for how bad a flaw could be. Learn to read the string behind it.
+## Build a score
+[widget:cvss]
+| Metric | Values | Worst |
+| **AV** Attack vector | Network, Adjacent, Local, Physical | **N** |
+| **AC** Attack complexity | Low, High | **L** |
+| **PR** Privileges required | None, Low, High | **N** |
+| **UI** User interaction | None, Required | **N** |
+| **S** Scope | Unchanged, Changed | **C** |
+| **C I A** Impact | High, Low, None | **H** |
+**9.0 to 10.0 critical. 7.0 to 8.9 high. 4.0 to 6.9 medium. 0.1 to 3.9 low.**
+```Read it aloud
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H    9.8 Critical
+```
+Anyone on the network, easily, with no login and no click, takes everything.
+! **PR:N and UI:N with AV:N** means that it can spread by itself. Think **worm**.
+## Version 4.0
+Both versions are in use. CVSS 4.0 (November 2023) changed this:
+- **AT**, attack requirements, joins AC.
+- **UI** is now None, **Passive** or **Active**.
+- **Scope is gone.** Impact is split into the vulnerable system (**VC VI VA**) and other systems (**SC SI SA**).
+- Names say what was counted: **CVSS-B** base, **CVSS-BT** with threat, **CVSS-BE** with environment, **CVSS-BTE** with all.
+## Base is only the start
+[cards]
+Base :: Never changes. The flaw itself.
+Threat (called Temporal in 3.1) :: Changes with time: is there an **exploit**?
+Environmental :: Changes with **your** company: how much does this system matter?
+[sort] Which group?
+Base: No login is needed | The attack works over the network
+Threat: A working exploit was published today
+Environmental: The server holds no real data | A firewall already blocks that port
+!! CVSS measures **severity, not risk**. A 9.8 on a machine in a locked, unplugged lab can wait.
+~ Read the vector aloud as a sentence. "From the network, easy, no login." People understand that.
+?q Flaw A is AV:N/PR:N/UI:N. Flaw B is AV:P/PR:H/UI:R. Both harm data the same way. Which scores higher?
+= A, because it is easier to reach and use
+* B, because it needs physical access
+* They are equal
+* Neither can be scored
+: Network access, no login and no user action all raise the score.
+
+# prior | What to fix first
+> You have 6,000 findings and one weekend.
+## Four questions
+**How bad? How likely? What does it touch? What already protects it?**
+| Source | Answers |
+| **CVSS** | How bad could it be? |
+| **EPSS** | How likely is an attack in the next **30 days**, from 0 to 1? |
+| **CISA KEV** | Is it **being used right now**? |
+| **Asset value** | What do we lose? |
+| **Exposure** | Can the internet reach it? |
+[widget:priority]
+EPSS also gives a **percentile**. The 90th percentile means "higher than 90% of all flaws". It does **not** mean a 90% chance.
+! On the KEV list and open to the internet beats a higher CVSS score that nobody uses.
+## A worked list
+| Finding | CVSS | EPSS | KEV | Where | Order |
+| VPN gateway | 8.1 | .94 | Yes | Internet | **1** |
+| Web server | 9.8 | .62 | No | Internet | **2** |
+| Database | 9.8 | .02 | No | Internal | **3** |
+| Lab printer | 9.1 | .01 | No | Isolated | **4** |
+## Federal deadlines
+US agencies follow CISA's **BOD 26-04** (June 2026), which replaced BOD 22-01. It asks four yes or no questions.
+[widget:bod]
+Private companies are free to copy it, and many do.
+## Context
+[sort] Raises or lowers the priority?
+Raises: Internet can reach it | On the KEV list | Holds customer data
+Lowers: On an isolated network | A WAF rule already blocks it | EPSS of 0.001
+: Lower does not mean never. It means later, and written down.
+[cards]
+Zero-day :: No patch exists yet. Reduce exposure, watch closely, and wait for the fix.
+N-day :: A patch exists, but you have not installed it.
+SSVC :: A **decision tree** that ends in an action: Track, Track*, Attend or Act.
+Exploit chain :: Two mediums together can equal one critical.
+~ Check the KEV list each morning. It takes a minute, and it can change your day.
+?q Which finding should be fixed first?
+= CVSS 7.5, on the KEV list, on a public VPN gateway
+* CVSS 9.8, EPSS 0.01, on an isolated test server
+* CVSS 9.1, in software that is not installed
+* CVSS 5.3, on an internal printer
+: It is being used against others today, and anyone can reach it.
+
+# webvuln | Flaws in code
+> A few mistakes explain most hacked websites.
+## OWASP Top 10, 2025
+[widget:owasp]
+## Injection
+The app mixes **data with commands**. The cure is the same each time: keep them apart.
+[widget:fixcode]
+| Flaw | What happens | Main fix |
+| **SQL injection** | Input becomes part of a query | **Parameterized queries** |
+| **XSS** | Input runs as script in someone's browser | **Encode output**, CSP |
+| **Command injection** | Input reaches a shell | Avoid the shell, allow only known values |
+| **Directory traversal** | `../` escapes the folder | Use an ID, not a file name |
+| **CSRF** | Another site makes your browser act | **Anti-CSRF token**, SameSite |
+| **SSRF** | The server fetches a URL for the attacker | Allow list, block metadata address |
+| **XXE** | XML loads outside files | Turn off external entities |
+| **Insecure deserialization** | Untrusted objects run code | Do not accept them, check signatures |
+[cards]
+Reflected XSS :: Comes back at once from a **link**.
+Stored XSS :: **Saved** on the site, and hits everyone who visits.
+DOM XSS :: Happens only in the browser's own script.
+Broken access control :: Number 1 on the list. The app checks **who you are**, but not **whether this record is yours**.
+[sort] CSRF or SSRF?
+CSRF: Uses the victim's browser and session
+SSRF: Uses the server to reach inside | Often aims at 169.254.169.254
+## Memory flaws
+A **buffer overflow** writes past the space it was given and can take control. **Defenses: ASLR** (random addresses), **DEP** (data cannot run), **stack canaries**, and memory-safe languages. A **race condition** wins by acting between the check and the use (**TOCTOU**). An **integer overflow** wraps a number around.
+## Secure coding habits
+- **Check input** on the server: type, length, range, allow list.
+- **Encode output** for where it goes.
+- Show plain **error messages** to users, and details only in the log.
+- Protect **sessions**: new ID at login, short life.
+- Use known libraries for login and encryption. Never invent your own.
+!! A block list always misses something. Prefer an **allow list**.
+~ Show the developer the exact request and the answer. Do not send only the name of the flaw.
+?q A comment on a forum runs script in the browser of every visitor. What is the flaw, and the best fix?
+= Stored XSS, fixed by encoding output
+* CSRF, fixed by a token
+* SQL injection, fixed by parameters
+* SSRF, fixed by an allow list
+: It is saved and runs in other people's browsers. Encode it for HTML when you show it.
+
+# patch | Fixing, and living without a fix
+> Patching is easy. Patching without breaking payroll is a skill.
+## Ways to deal with a flaw
+| Response | Example |
+| **Remediate** | Install the patch |
+| **Mitigate** | Close the port until the patch arrives |
+| **Accept** | Sign off, with a date to look again |
+| **Transfer** | Insurance, or a contract |
+| **Avoid** | Turn the service off |
+[order] Change management for a patch
+Test in a copy of the real system
+Write a rollback plan
+Get approval
+Take a backup or snapshot
+Install in the maintenance window
+Check that the service works
+Scan again
+: The last step, **validation**, is the one people skip.
+## Compensating controls
+When you cannot patch, put something else in the way. It must reduce the **same risk**.
+[widget:comp]
+## Exceptions
+An exception is a **written, approved and temporary** choice not to fix. It needs a reason, an owner who can accept the risk, a compensating control and an **expiry date**.
+!! The person who accepts the risk must be the **business owner**. An analyst advises and records.
+## Attack surface
+**Attack surface management** finds what the internet can see: forgotten subdomains, test servers, old VPNs. Then reduce it: remove, close, limit. **Passive discovery** uses records such as certificates and DNS. **Edge discovery** scans your own addresses.
+[cards]
+Configuration drift :: Systems slowly move away from the baseline. Fix with automation.
+Golden image :: A tested, hardened copy that every new server starts from.
+Emergency change :: A faster approval path for urgent flaws. Record it afterward.
+Maintenance window :: The agreed time when things may break.
+Virtual patching :: A **WAF or IPS rule** that blocks the attack until the real patch.
+[sort] Fixed, or only reduced?
+Remediation: Install the vendor's update | Remove the unused plugin
+Mitigation: Add a WAF rule | Limit the port to two addresses
+~ Ask for the rollback plan before the change, not when it goes wrong.
+?q The patch for a critical flaw breaks a payment app. The next version arrives in 6 weeks. What is best?
+= Add a WAF rule and limit access, and record an exception until then
+* Install the patch anyway
+* Do nothing and wait
+* Hide the finding from the report
+: Reduce the risk now, write down the decision, and set a date.
+
+# risk | Controls and risk
+> Security is choosing which risks to keep.
+## Kinds of control
+**Type** says what it is. **Function** says what it does.
+[widget:controls]
+| Type | Examples |
+| **Technical** | Firewall, encryption, MFA |
+| **Administrative** | Policy, training, background check |
+| **Physical** | Lock, guard, fence, camera |
+
+The same control also has a function:
+| Function | Job | Example |
+| **Preventive** | Stop it | Lock, MFA |
+| **Detective** | Notice it | Camera, IDS, log review |
+| **Responsive** | Act on it | EDR isolates a host |
+| **Corrective** | Put it right | Restore a backup, patch |
+One thing can be both: a camera is **physical and detective**.
+## Risk words
+[cards]
+Threat :: Who or what could cause harm.
+Vulnerability :: The weak point.
+Risk :: **Likelihood x impact.**
+Inherent risk :: Before any controls.
+Residual risk :: What is **left** after the controls.
+Risk appetite :: How much risk the leaders are willing to take.
+Risk register :: The list of risks, owners and decisions.
+## Risk in money
+[widget:ale]
+**SLE** = asset value x exposure factor. **ALE** = SLE x **ARO**, the yearly rate. If a control costs more than the ALE it removes, it is hard to defend.
+## Four answers to a risk
+[sort] Which strategy?
+Mitigate: Turn on MFA
+Transfer: Buy cyber insurance
+Avoid: Stop storing card numbers
+Accept: Sign off on a small risk and look again in a year
+: Insurance moves the **cost**. It does not move the blame or bring back lost data.
+## Policies and goals
+**Policy** is the rule. **Standard** is the exact requirement. **Procedure** is the steps. **Guideline** is advice. An **SLO** is a target that you set for yourself, such as "critical flaws fixed in 7 days, 95% of the time". An **SLA** is a promise in a contract.
+~ Write exceptions with an end date, and put that date in your calendar.
+?q A server is worth $200,000. A flood would destroy 40% of it, once in 20 years. What is the ALE?
+= $4,000
+* $80,000
+* $10,000
+* $1,600,000
+: SLE is 200,000 x 0.4 = 80,000. ARO is 1 / 20 = 0.05. 80,000 x 0.05 = 4,000.
+
+# appsec | Application and supply chain security
+> Most of your software was written by strangers.
+## Test the code
+| Test | Looks at | Finds | Misses |
+| **SAST** | Source code, not running | Flaws early, with line numbers | Runtime and setup problems |
+| **DAST** | The **running** app, from outside | What an attacker sees | The line of code |
+| **IAST** | Inside, while tests run | Fewer false alarms | Code that no test reaches |
+| **SCA** | **Libraries** you use | Known flaws, license problems | Flaws in your own code |
+| **Fuzzing** | Random and broken input | Crashes | Logic flaws |
+[sort] Which test?
+SAST: Reads the code before it is built
+DAST: Attacks the running site with no source code
+SCA: Finds that a library has a known CVE
+Fuzzing: Sends millions of broken inputs until it crashes
+## In the pipeline
+[order] Security in a build pipeline
+Scan for secrets when code is saved
+Run SAST and SCA at build
+Scan the container image
+Run DAST on the test site
+Sign the release
+Watch it in production
+: Early checks are cheap. Later ones see how the whole thing behaves.
+**SAMM** (OWASP) measures how mature your secure development is, across governance, design, implementation, verification and operations.
+## The supply chain
+[cards]
+SBOM :: A **list of ingredients**: every component and version in a product. The formats are SPDX and CycloneDX.
+Dependency confusion :: A public package with the **same name** as your private one gets installed.
+Typosquatted package :: `reqeusts` in place of `requests`.
+Code signing :: Proves who made it, and that it did not change. It does not prove that it is good.
+Vendor risk :: Ask for reports such as **SOC 2**, limit their access, and put notice of incidents in the contract.
+[widget:sbom]
+!! A signed update from a real vendor can still be harmful if the **vendor's build system** was broken into. Watch what updates do after you install them.
+~ If a developer reports a leaked key, thank them first. You want to hear about the next one too.
+?q A critical flaw in a logging library is announced. What tells you fastest which of your products contain it?
+= A search of your SBOMs
+* A port scan
+* A phishing test
+* The firewall logs
+: That is exactly what an SBOM is for, including libraries that hide inside other libraries.

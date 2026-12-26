@@ -1,0 +1,235 @@
+# net | How a network talks
+> Every investigation starts with one question: who talked to whom, on what port?
+## Addresses
+An **IP address** names a machine. A **port** names a service on it. A conversation has five parts, the **5-tuple**: source IP, source port, destination IP, destination port and protocol.
+| Private range | Written as | Seen in |
+| **10.0.0.0/8** | 10.x.x.x | Large companies |
+| **172.16.0.0/12** | 172.16 to 172.31 | Medium networks, containers |
+| **192.168.0.0/16** | 192.168.x.x | Homes, small offices |
+Private addresses never cross the internet. **NAT** swaps them for a public one at the edge. That is why a firewall log and a web log can show different addresses for the same person.
+[widget:subnet]
+## Ports to know cold
+[widget:ports]
+!! **Telnet (23), FTP (21), HTTP (80) and SMBv1** send data or logins in a form that others can read or abuse. Finding them is often the point of the question.
+## TCP or UDP
+**TCP** opens with a handshake: **SYN, SYN-ACK, ACK**. **UDP** just sends. DNS uses UDP 53 for most lookups, and TCP 53 for large answers and zone transfers.
+[order] Open a TCP connection
+Client sends SYN
+Server answers SYN-ACK
+Client sends ACK
+Data flows
+FIN closes the connection
+: Many SYNs with no ACK means a scan or a SYN flood.
+## Where security sits
+| Device | What it does |
+| **Firewall** | Allows or blocks by address, port and state |
+| **Next-generation firewall** | Also reads the application and the user |
+| **IDS** | Watches and alerts |
+| **IPS** | Sits in the path and can block |
+| **WAF** | Protects web applications from bad requests |
+| **Proxy** | Makes web requests for users, and logs them |
+[sort] Alert only, or in the path?
+Out of band: IDS on a SPAN port | Network tap with a packet recorder
+In line: IPS | Web application firewall | Forward proxy
+: Something in line can block, and it can also break traffic. That is why teams test an IPS rule in alert mode first.
+~ Keep a small map of your own network on your desk: which ranges are offices, servers, VPN and guests. An address then tells you a story at once.
+?q A log shows many connections from one workstation to TCP 445 on 200 internal machines in a minute. What is it most likely doing?
+= Looking for SMB shares to spread to
+* Sending email to coworkers
+* Looking up domain names
+* Syncing its clock
+: TCP 445 is SMB. One workstation has no reason to talk to 200 others.
+
+# oswin | Windows from the inside
+> Most alerts you triage will come from Windows. Know what normal looks like, and odd jumps out.
+## Processes that belong
+| Process | Normal parent | Notes |
+| `services.exe` | `wininit.exe` | One copy. Starts the services |
+| `svchost.exe` | `services.exe` | Many copies, each with `-k` |
+| `lsass.exe` | `wininit.exe` | One copy. Holds logins in memory |
+| `explorer.exe` | `userinit.exe` | One for each user who is logged in |
+| `winlogon.exe` | `smss.exe` | Handles sign-in |
+!! A **svchost.exe** that was started by anything other than **services.exe**, runs from a folder outside **System32**, or has no **-k** is a classic exam answer: malicious.
+[widget:proctree]
+## Files and folders
+- `C:\Windows\System32`: system programs. A copy anywhere else is suspicious.
+- `C:\Users\name\AppData`: programs can be saved here without admin rights, so malware likes it.
+- `C:\Windows\Temp` and `C:\ProgramData`: other favorites.
+- `C:\Windows\System32\config\SAM`: local password hashes. `NTDS.dit` holds the whole domain on a domain controller.
+## Registry
+The registry stores settings. **Run keys** start programs at login, which makes them the first place to look for persistence:
+```Two Run keys
+HKCU\Software\Microsoft\Windows\CurrentVersion\Run     (this user)
+HKLM\Software\Microsoft\Windows\CurrentVersion\Run     (every user)
+```
+## Event IDs that matter
+[widget:eventids]
+[cards]
+4625 then 4624 from the same address :: Guessing that finally worked. Look at that account **now**.
+1102 :: The **Security log was cleared**. Almost never innocent.
+4720 followed by 4732 :: A new account, then added to a local group such as **Administrators**.
+7045 :: A **new service** was installed. Remote tools often do this.
+4688 :: A process started. With command-line logging on, it is one of the best sources you have.
+## Hardening
+Remove what is not needed, patch, turn on the firewall, use **least privilege**, block Office macros from the internet, and compare with a **CIS benchmark**.
+~ Open Task Manager or Process Explorer on a healthy PC and learn what normal looks like. You will spot the odd one much faster.
+?q Which finding needs action first?
+= lsass.exe was read by a program in a user's Downloads folder
+* Four svchost.exe processes are running
+* explorer.exe is using 90 MB of memory
+* services.exe was started by wininit.exe
+: lsass holds credentials in memory. A strange program that reads it is likely stealing logins.
+
+# oslin | Linux from the inside
+> Servers, containers and security tools mostly run Linux. A handful of files tell you most of the story.
+## Files an analyst opens first
+| File | What it holds |
+| `/etc/passwd` | Accounts. Anyone can read it. **UID 0** means root |
+| `/etc/shadow` | Password hashes. Only root can read it |
+| `/var/log/auth.log` | Logins and sudo on Debian and Ubuntu. Red Hat uses `/var/log/secure` |
+| `/etc/crontab` | Scheduled jobs |
+| `~/.ssh/authorized_keys` | Keys that can log in without a password |
+| `~/.bash_history` | Commands the user typed |
+| `/etc/sudoers` | Who can act as root |
+!! Two accounts with **UID 0** in `/etc/passwd` means a hidden second root. Only root should have it.
+## Permissions
+[widget:perms]
+**SUID** on a program (an `s` in `-rwsr-xr-x`) makes it run as its owner. A SUID copy of a shell that root owns gives anyone root. Find them with `find / -perm -4000`.
+## Commands you will read in questions
+| Command | Shows |
+| `ps aux` | Every process |
+| `ss -tulpn` or `netstat -tulpn` | Listening ports and their programs |
+| `lsof -i` | Files and connections in use |
+| `last` and `lastb` | Good logins and failed logins |
+| `systemctl list-units` | Services |
+| `chmod`, `chown` | Change permissions or owner |
+```auth.log
+Jan 14 02:11:07 web01 sshd[4121]: Failed password for root from 203.0.113.77 port 51122 ssh2
+Jan 14 02:11:09 web01 sshd[4121]: Failed password for root from 203.0.113.77 port 51122 ssh2
+Jan 14 02:11:12 web01 sshd[4130]: Accepted password for backup from 203.0.113.77 port 51140 ssh2
+Jan 14 02:11:40 web01 sudo: backup : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/vi /etc/passwd
+```
+Read it aloud: someone guessed at root, got in as **backup**, and used sudo to edit the account file. The attacker is now root.
+## Hardening
+- Turn off root login and passwords for SSH. Use keys.
+- Remove services you do not use.
+- Use **SELinux** or **AppArmor** to limit what each program can touch.
+- Send logs to another machine, so that an attacker cannot erase them.
+[sort] Which file would you check?
+/etc/shadow: Password hashes
+/etc/passwd: A second account with UID 0
+/etc/crontab: A job that runs every 5 minutes
+authorized_keys: A key that lets someone back in
+: Cron jobs and SSH keys are the two most common ways to stay on a Linux host.
+~ On a strange Linux host, start with `w`, `last`, `ss -tulpn` and `ps aux --forest`. Four commands, one minute.
+?q A file listing shows -rwsr-xr-x root root /tmp/.x. Why does it matter?
+= Anyone who runs it gets root's rights
+* Only root can run it
+* It cannot be deleted
+* It is a normal temporary file
+: SUID plus root plus a hidden name in /tmp is about as bad as it looks.
+
+# arch | Cloud, containers and APIs
+> The server you are asked to investigate may have existed for only four minutes.
+## Who secures what
+In the cloud, the **provider** secures the building, hardware and base platform. **You always own your data, your accounts and your settings.**
+[widget:shared]
+! Most cloud breaches in exam questions come from the customer's side: a public storage bucket, a leaked key, or a role with too many rights.
+## Three ways to run a workload
+| | What it is | Watch for |
+| **Virtual machine** | A full computer, with its own OS, on a **hypervisor** | VM escape, forgotten snapshots, sprawl |
+| **Container** | An app and its libraries, sharing the host's kernel | Running as root, old images, open Docker socket |
+| **Serverless** | Code that runs on request | Too many rights, secrets in environment variables |
+**Containers share a kernel.** A flaw in the kernel can touch every container on the host, so isolation is weaker than with virtual machines.
+[sort] Virtual machine or container?
+Virtual machine: Has its own operating system | Isolated by a hypervisor | Takes minutes to start
+Container: Shares the host kernel | Built from an image in layers | Often lives for minutes
+: Because containers vanish, send their logs somewhere else as they happen.
+## Cloud native
+**Kubernetes** runs containers across many machines. **Infrastructure as code (IaC)** describes systems in files, so that a mistake can be found before it is built. **Immutable** systems are replaced and not patched in place.
+## APIs
+An **API** lets programs talk to each other. Protect it with authentication, rate limits, input checks and logging.
+[cards]
+A key found in a public code repository :: **Revoke it first**, then look at what it was used for. Deleting the file does not help, because the history keeps it.
+A sudden rise in 401 and 403 answers from an API :: Someone is guessing keys or IDs.
+Requests for /api/users/1001, 1002, 1003 from one client :: Walking through IDs to read other people's data (**broken object level authorization**).
+~ In the cloud, a server may be gone before you look. Check first that its logs go somewhere else.
+?q A company uses a SaaS email service. An attacker logs in with a stolen password. Who was responsible for preventing this?
+= The company, because it manages its own accounts
+* The provider, because it runs the servers
+* The internet provider
+* Nobody, since SaaS cannot be secured
+: Identities and data stay with the customer in every cloud model. MFA would have helped.
+
+# zta | Zero trust and SASE
+> Being on the network no longer makes you trusted.
+## The idea
+**Zero trust: never trust, always verify.** Each request is checked for who, what device, what resource and how risky, every time. Assume that an attacker is already inside.
+[widget:zta]
+Three parts make the decision work (NIST SP 800-207):
+- **Policy engine** decides.
+- **Policy administrator** opens or closes the path.
+- **Policy enforcement point** sits in front of the resource.
+## ZTNA or VPN
+| | VPN | ZTNA |
+| **Gives access to** | A network | One application |
+| **Checks** | Once, at login | All the time |
+| **If stolen** | Attacker can look around | Attacker sees one app |
+| **Resources** | Can be scanned | Hidden until allowed |
+## SASE
+**Secure access service edge** joins networking (**SD-WAN**) with security that runs in the cloud. The security half is called **SSE**.
+[cards]
+SWG :: **Secure web gateway.** Filters web traffic.
+CASB :: **Cloud access security broker.** Sees and controls SaaS use, including shadow IT.
+ZTNA :: Access to one private app at a time.
+FWaaS :: Firewall as a service.
+SD-WAN :: Chooses the best path between sites. This is the network half.
+! A question about remote users, many SaaS apps and slow traffic back through headquarters is pointing at **SASE**.
+## Segmentation
+Split the network so that one infected machine cannot reach everything. **Microsegmentation** goes down to single workloads. A **jump box** gives admins one watched way into a sensitive zone. A **DMZ** (screened subnet) holds public servers.
+## Hybrid cloud
+On-premises and cloud together. The usual weak points are the link between them, accounts that work in both, and **logs that live in two places**.
+[sort] Which one fits?
+ZTNA: Contractors need one internal app and nothing else
+CASB: Find out which file-sharing sites staff use
+Microsegmentation: Stop ransomware from moving between servers
+SD-WAN: Pick the best link for each branch office
+~ A blocked login is not always an attack. Often it is a new phone. Look at the device before you call the user.
+?q A contractor's laptop is infected. With ZTNA, what can the attacker reach?
+= Only the applications that the contractor was approved for
+* Every server on the internal network
+* Nothing, because ZTNA removes malware
+* The domain controller, but no files
+: ZTNA limits the damage. It does not clean the laptop, although a device health check might have blocked it.
+
+# ot | Devices, OT and SCADA
+> In a hospital or power plant, a security mistake can hurt someone.
+## Managed devices
+**MDM** controls phones and tablets: require a PIN, encrypt, push updates, block risky apps, **wipe a lost phone**. **BYOD** devices often get a work container, so that only company data is wiped. **UEM** does the same for laptops too.
+[cards]
+Rooted or jailbroken :: The user removed the built-in protections. **Block it** from company data.
+Sideloading :: Installing an app from outside the official store.
+EDR agent stopped reporting :: Treat it as a finding. The device may be broken, or someone turned the agent off.
+## Operational technology
+**OT** runs machines in the real world. **ICS** is the control system. **SCADA** watches and controls it over long distances. **PLCs** turn the valves. An **HMI** is the screen the operator uses.
+[widget:purdue]
+## IT and OT have different priorities
+| | IT | OT |
+| **First priority** | Confidentiality | **Safety and availability** |
+| **Patching** | Monthly | At a planned shutdown, maybe once a year |
+| **Lifetime** | 3 to 5 years | 15 to 30 years |
+| **Scanning** | Active scans are fine | **Passive only.** A scan can crash a PLC |
+!! Never run an active vulnerability scan on a live control network without the plant's approval. Old controllers can freeze when they get unexpected packets.
+## Protocols
+**Modbus (TCP 502)** and **DNP3 (TCP 20000)** were built for trust. Classic Modbus has **no login and no encryption**: anyone who can reach the port can write to it. So the answer is usually **segmentation**, a jump box and passive monitoring.
+[sort] Fix it now, or work around it?
+Patch in the normal cycle: Office laptop | Web server in the DMZ
+Isolate and watch: Turbine controller that the vendor no longer supports | MRI machine running an old Windows
+: A **compensating control** protects what you cannot patch.
+~ Never scan or restart anything in a plant on your own. Call the operators first, every time.
+?q A water plant's PLC has a critical flaw, and the vendor has gone out of business. What is best?
+= Put it behind a firewall that allows only the HMI, and monitor it
+* Scan it every hour with an active scanner
+* Install a patch for a similar model
+* Connect it to the cloud for updates
+: You cannot patch it, so limit who can reach it.

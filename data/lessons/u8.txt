@@ -1,0 +1,257 @@
+# frames | Attack frameworks
+> Three maps of the same battle. Know which one a question is using.
+## Cyber Kill Chain
+[widget:killchain]
+[order] Lockheed Martin's seven steps
+Reconnaissance
+Weaponization
+Delivery
+Exploitation
+Installation
+Command and control
+Actions on objectives
+: Break **any one link** and the attack fails. The earlier, the better.
+!! **Weaponization** happens on the attacker's own computer, so you cannot see it.
+## Diamond Model
+[widget:diamond]
+Every event has four corners: **adversary, capability, infrastructure, victim**. Know one corner, and use it to find the next. That is **pivoting**.
+## MITRE ATT&CK
+A public catalog of what real attackers do. A **tactic** is the *why*. A **technique** is the *how*.
+[widget:attack]
+! ATT&CK changed in April 2026. **Defense Evasion** was split into **Stealth** (hiding) and **Defense Impairment** (breaking your tools). Enterprise now has **15 tactics**. CompTIA wrote its outline before that, so be ready for either name.
+[sort] Which framework?
+Kill Chain: Seven steps in a fixed order
+Diamond Model: Adversary, capability, infrastructure, victim
+ATT&CK: Technique T1059, Command and Scripting Interpreter
+: Kill Chain is a line, Diamond is a shape, ATT&CK is a table.
+## Use them together
+| Task | Best fit |
+| Explain an attack to a manager | Kill Chain |
+| Link two incidents to one group | Diamond Model |
+| Find gaps in detection | ATT&CK |
+[cards]
+T1566 :: **Phishing** (Initial Access)
+T1059 :: **Command and Scripting Interpreter** (Execution)
+T1053 :: **Scheduled Task/Job** (Execution, Persistence, Privilege Escalation)
+T1003 :: **OS Credential Dumping** (Credential Access)
+T1021 :: **Remote Services** (Lateral Movement)
+T1486 :: **Data Encrypted for Impact** (Impact)
+You do not need to memorize IDs. You do need to recognize them.
+~ Write the technique next to each alert you handle. After three months you have a map of what hits you.
+?q An email gateway blocks a message with a malicious attachment. At which Kill Chain step did you stop the attack?
+= Delivery
+* Weaponization
+* Installation
+* Reconnaissance
+: The message was on its way in. Nothing had been opened yet.
+
+# irproc | The response process
+> When it goes wrong at 2 a.m., you do not rise to the occasion. You fall to your plan.
+## The phases
+[widget:irphase]
+[order] CompTIA's order
+Preparation
+Detection
+Analysis
+Containment
+Eradication
+Recovery
+Post-incident activity
+: You may loop back. If analysis finds more machines, contain those too.
+| Phase | Question | Examples |
+| **Preparation** | Are we ready? | Plan, tools, training, contacts |
+| **Detection** | Did something happen? | SIEM alert, user report |
+| **Analysis** | What, where, how bad? | Scope, severity, timeline |
+| **Containment** | How do we stop the spread? | Isolate, block, disable |
+| **Eradication** | How do we remove it? | Delete malware, close the hole |
+| **Recovery** | How do we get back? | Restore, test, watch closely |
+| **Post-incident** | What did we learn? | Report, root cause, fixes |
+!! **Contain before you eradicate.** If you delete one infected file while the intruder still has a way in, you only warn them.
+## Event, alert, incident
+**Event**: anything that happens. **Alert**: something worth a look. **Incident**: real harm, or a real threat of it, to your systems or data.
+## NIST's newer view
+**NIST SP 800-61 Revision 3** (April 2025) replaced the old four-step circle. It ties response to the **Cybersecurity Framework 2.0**: **Govern, Identify, Protect** prepare you. **Detect, Respond, Recover** are the incident itself. Lessons feed back all the time, not only at the end.
+[sort] Containment, eradication or recovery?
+Containment: Move the laptop to a quarantine network | Disable the stolen account
+Eradication: Remove the web shell | Patch the hole that let them in
+Recovery: Restore the database from a clean backup | Watch the server closely for two weeks
+~ Say the phase aloud in a call: "We are still containing." It keeps everyone from jumping ahead.
+?q You confirmed ransomware on one laptop, and it is still running. What comes first?
+= Isolate the laptop from the network
+* Restore its files
+* Write the final report
+* Reinstall Windows
+: Stop the spread first. You will still have memory and disk to study.
+
+# prep | Plans, roles and practice
+> The best time to find the phone list is before the network is down.
+## Documents
+| Document | Says |
+| **Incident response policy** | Why, and who has authority |
+| **Incident response plan** | How we respond in general |
+| **Playbook** | What to do for **one kind** of incident |
+| **Communication plan** | Who tells whom, when and how |
+| **Business continuity plan** | How the business keeps going |
+| **Disaster recovery plan** | How systems come back |
+## Roles
+[sort] Whose job?
+Incident manager: Runs the response and makes decisions
+Lead investigator: Finds out what happened
+Communications: Talks to staff and the press
+Legal: Decides about notices and evidence
+Management: Approves money and shutting down the store
+: One person in charge. Everyone else knows whom to tell.
+[widget:roles]
+## Write a playbook
+[order] Build one that works at 2 a.m.
+Name the trigger
+List the first checks
+Set the decision points and who decides
+Give the steps to contain, remove and recover
+Add who must be told
+Test it and improve it
+## Ready kit
+Forensic laptop, write blocker, clean drives, cables, evidence bags and forms, a printed contact list, and a way to talk **outside** your own network (**out of band**). If the intruder reads your email, do not plan there.
+## Practice
+[cards]
+Tabletop exercise :: People **talk through** a scenario. Cheap, no risk.
+Walk-through :: Each person goes step by step through their part.
+Simulation :: A realistic drill on test systems.
+Red team exercise :: A live, unannounced attack by approved testers.
+! Start with a **tabletop**. It finds missing phone numbers and unclear roles without touching a system.
+## Backups
+**3-2-1**: three copies, two kinds of storage, one off site. Add one that cannot be changed (**immutable** or offline). **RTO** is how long you can be down. **RPO** is how much data you can lose. A backup you never restored is only a hope.
+[widget:rpo]
+~ Print the phone list. When the network is down, so is the page that it was on.
+?q A company has never tested its plan and has little time or money. What should it do first?
+= A tabletop exercise
+* A full red team attack
+* Shut down a data center to see what happens
+* Buy a second SIEM
+: Low cost, low risk, and it quickly shows what is missing.
+
+# triage | Triage and timelines
+> Forty alerts. One of you. Which first?
+## Rank it
+**Severity** comes from **impact** and **urgency**. Ask: Is it real? Is it still going on? What does it touch? Is it spreading?
+[widget:severity]
+| NIST looks at | Meaning |
+| **Functional impact** | What stopped working? |
+| **Information impact** | What data was seen, changed or lost? |
+| **Recoverability** | How much work to get back? |
+[order] Triage one alert
+Confirm that it is real
+Find the host, user and time
+Check for the same signs elsewhere
+Set the severity
+Escalate or handle it
+Write down what you did
+: Write as you go. Memory is a poor log.
+## Scope
+**Scope** is everything that was touched. Take each indicator (hash, address, account) and search the **whole** environment. One infected laptop is rarely alone.
+## Build the timeline
+Put everything in **UTC**. Start from the alert and work **backward** to the first sign, then **forward** to see what else was done.
+[widget:timeline]
+[cards]
+Patient zero :: The first machine or account that was hit.
+Dwell time :: How long the intruder was inside before you noticed.
+Log correlation :: Joining events from different sources by time, host and user.
+Enrichment :: Adding owner, value, location and reputation.
+## Escalate
+Escalate when it is beyond your role, touches important data, is spreading, or may need legal notice. **When in doubt, escalate early.** Nobody was ever fired for calling too soon.
+[sort] How severe?
+Critical: Ransomware is spreading on file servers | Customer records are leaving now
+Medium: Malware was blocked on one laptop | One mailbox sent spam, and is now locked
+Low: A port scan was blocked at the firewall
+~ If an alert has the word "critical", read the facts anyway. If it says "low", read them too.
+?q Which alert do you take first?
+= A domain admin account logs in from an unknown country, right now
+* A port scan blocked by the firewall
+* A user reports spam that was not opened
+* An expired certificate on a test site
+: It is active, it has the highest rights, and minutes matter.
+
+# evidence | Evidence that holds up
+> Treat every serious incident as if a judge will ask about it.
+## Most fragile first
+**Order of volatility**: collect what vanishes soonest.
+[order] Collect in this order
+CPU registers and cache
+Memory, network connections and running processes
+Temporary files and swap
+Disk
+Remote logs
+Backups and paper
+: Turning off a computer erases memory. For malware that lives only in memory, that is all of your evidence.
+[widget:volatile]
+!! Do **not** log in and look around on the suspect machine. Every click changes dates and memory.
+## Copy without changing
+1. Take a photo, and write down the time.
+2. Capture **memory**.
+3. Use a **write blocker**, and copy the disk **bit by bit** (an image).
+4. **Hash** the original and the copy. They must match.
+5. Work only on the copy.
+[widget:hashcheck]
+## Chain of custody
+A form that shows **who** had the evidence, **when**, **where** and **why**, from the moment it was collected. One gap, and a lawyer can have it thrown out.
+[cards]
+Legal hold :: An order to **keep** certain data. It stops normal deletion.
+Preservation :: Protecting evidence from change or loss.
+Integrity :: Proof that nothing changed, by hash.
+Admissible :: A court will accept it.
+E-discovery :: Finding and handing over electronic records in a legal case.
+Snapshot :: In the cloud, a fast copy of a disk. Take it before you stop the machine.
+[sort] Lost at power-off, or still there?
+Lost: Memory | Network connections | Running processes
+Still there: Hard disk | Event logs on disk | Browser history
+: This is why you isolate a machine but leave it **on**.
+## Cloud evidence
+You cannot take the disk home. Use **snapshots**, export logs before they expire, and copy them to a separate account.
+~ Take a screenshot with the clock in it. You will be glad in three weeks.
+?q You find malware that runs only in memory on a server. What do you do?
+= Isolate it from the network, leave it on and capture memory
+* Turn it off at once
+* Reboot it to clear the malware
+* Run antivirus and delete what it finds
+: A shutdown would destroy the only copy.
+
+# contain | Contain, clean and recover
+> Stop the bleeding, remove the cause, then prove that it healed.
+## Contain
+[widget:containpick]
+**Short term**: isolate, block, disable. **Long term**: patch the rest, add rules, keep the business running while you clean.
+[cards]
+Isolation :: The host is cut off, but you can still reach it through EDR.
+Segmentation :: Move it to a network where it can harm nothing.
+Block :: Stop the address, domain or hash everywhere.
+Disable :: Turn off the account, and end its sessions.
+Sandboxed watching :: Let it run in a controlled place to learn more. Needs approval.
+Think about: how much damage could happen, whether you need evidence, whether the service must stay up, and how long the fix will last.
+## Remove
+[order] After a web shell on a public server
+Isolate the server
+Save evidence
+Find how they got in
+Rebuild from a clean image
+Patch the hole
+Change every password and key that was on it
+Return it to service and watch
+: If you skip "how they got in", they will be back by dinner.
+**Rebuild, do not clean.** After an intruder had admin rights, you cannot be sure that you found everything.
+!! If a **domain controller** was taken, reset the **krbtgt** password **twice**, with time between, to kill forged **golden tickets**.
+## Recover
+Restore from a backup that is **older than the break-in**, and scan it first. Bring back the most important systems first. Verify with a scan. Then **release from isolation**, and watch more closely than normal.
+[sort] Good idea, or bad?
+Good idea: Restore from a backup made before the intruder arrived | Reset service account passwords
+Bad idea: Restore last night's backup, when the intruder has been inside for 3 weeks | Delete the logs to save space
+## Find the root cause
+**Root cause analysis** asks why until you reach something you can fix. **Five whys**: the server was hacked. Why? It was not patched. Why? It was not on the list. Why? Nobody registers test servers. **That** is the cause.
+[widget:whys]
+Then write **corrective actions**, each with an owner and a date.
+~ Ask, "What breaks if I isolate this?" Then decide, and write the answer down.
+?q A server was reimaged after a break-in. Two days later it was hacked the same way. Which step was missed?
+= Finding and fixing the way in
+* Taking a photo of the server
+* Buying a new server
+* Telling the press
+: A clean image with the same hole gets the same result.

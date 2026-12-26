@@ -1,0 +1,273 @@
+# vmrep | Reporting scan results
+> A 900-page scan export is not a report. It is a threat.
+## Know your reader
+[widget:audience]
+| Reader | Wants | Skip |
+| **Executives** | Risk, cost, trend, decision | CVE numbers |
+| **System owners** | Which hosts, which fix, by when | Company totals |
+| **Auditors** | Proof, dates, exceptions | Your opinions |
+| **Analysts** | Everything | |
+## What goes in
+- **Vulnerability**, and the CVE
+- **Affected hosts**, and their owners
+- **Risk score**, with the reason
+- **Mitigation** or fix
+- **Recurrence**: has it come back?
+- **Prioritization**: what first
+[order] A useful report
+One-paragraph summary
+Top risks
+Trend since last time
+What we ask you to do
+Detail by system
+Full list in an attachment
+: Put the decision at the top. Most readers stop after one page.
+## Compliance and scorecards
+A **compliance report** answers "do we meet the rule?" A **risk scorecard** gives each team a grade, so they can compare and improve.
+!! **Compliant does not mean secure.** A company can pass an audit and be hacked the same week.
+## Show the trend
+[widget:trend]
+One number says little. **Three months of numbers tell a story.** Explain jumps: "Findings rose because we now scan the cloud, not because we got worse."
+[cards]
+Top 10 list :: The ten riskiest items. Easier to act on than 4,000.
+Recurring finding :: Fixed and back again. Usually an old **image or template**.
+Mean age :: How long open findings have waited.
+Scan coverage :: How much of the inventory was scanned. Low coverage makes every other number doubtful.
+Zero-days and critical flaws :: Always listed on their own.
+[sort] Who gets which?
+Executive: Risk fell 22% this quarter, and we need $40,000 to replace two servers
+System owner: Install this month's update on these 14 hosts by Friday
+Auditor: Evidence that critical flaws were fixed within policy
+: Same data, three messages.
+~ Send the report a day early to the person who looks worst in it. Nobody likes surprises.
+?q The same critical flaw returns every month on new virtual machines. What should the report recommend?
+= Fix the template that the machines are built from
+* Patch each machine faster
+* Stop reporting it
+* Scan less often
+: The template keeps creating the problem. Fix the source.
+
+# inhibit | What blocks a fix
+> "We can't patch that" always has a reason. Learn to name it, and to answer it.
+## The usual reasons
+[widget:inhib]
+[cards]
+Memorandum of understanding (MOU) :: A written understanding between groups. Usually not a strict contract, but breaking it has a cost.
+Service level agreement (SLA) :: A promise, such as 99.9% uptime. A restart may break it.
+Organizational governance :: The change board must approve it.
+Business process interruption :: The fix would stop work at a bad time.
+Degrading functionality :: The fix makes the system slower or removes a feature.
+Legacy system :: Too old for updates.
+Proprietary system :: Only the vendor may change it.
+No patch available :: The vendor has not made one yet.
+## What you can offer
+| Blocker | Offer |
+| **SLA** | Patch in the agreed window, or one server at a time |
+| **Legacy** | Segment, monitor, and plan a replacement |
+| **Proprietary** | Press the vendor, and limit access |
+| **Degrades function** | Test, tune, or use a virtual patch |
+| **Governance** | Emergency change process |
+! The answer is almost never "patch it anyway" or "do nothing". It is a **compensating control plus a written exception**.
+## Action plan
+[order] Turn a finding into a finished job
+Name the owner
+Agree on the fix and the date
+Check what depends on it
+Do the work
+Verify with a scan
+Close it, with proof
+[widget:sla]
+**Dependencies** matter: the app needs an old Java version, so the app must be updated first. Write the order down.
+## Escalate
+When a date passes with no answer, go up **one level at a time**, with facts: the risk, the date, what you offered. It is not a complaint. It gives a decision to someone who can make it.
+[sort] Name the blocker
+Legacy system: The scanner runs only on Windows 7
+SLA: A restart would break the 99.99% uptime promise
+Proprietary system: The warranty ends if anyone but the vendor touches it
+Business process interruption: It is the last week of the tax year
+~ Ask, "What would you need, to be able to patch?" It opens more doors than a policy does.
+?q A hospital cannot patch an infusion pump server, because the vendor forbids it. What should you do?
+= Limit network access to it, monitor it, press the vendor and record an exception
+* Patch it at night without telling anyone
+* Remove it from the scan
+* Turn it off
+: Patients need it, and only the vendor may change it. Reduce what can reach it.
+
+# metrics | Metrics that mean something
+> What you measure becomes what people do. Choose with care.
+## The time metrics
+[widget:mttx]
+| Metric | From | To |
+| **MTTD** Mean time to detect | It started | You noticed |
+| **MTTR** Mean time to respond | You noticed | You acted |
+| **Mean time to remediate** | You noticed | It was fixed |
+| **Mean time to close** | Alert opened | Alert closed |
+! **MTTR has two meanings** in this exam: respond and remediate. Read the question closely.
+[order] On the clock
+The attack begins
+An alert fires
+An analyst starts work
+The host is isolated
+The hole is patched
+The case is closed
+## Alerts
+[widget:alertmath]
+- **Alert volume**: how many arrive. Too many leads to **alert fatigue**.
+- **False positive rate**: the share of alerts that were nothing. High means tune.
+- **True positive rate**: the share of real attacks that you caught.
+- **Phishing click rate**: how many people clicked in a test. Also track how many **reported** it.
+!! "Tickets closed per hour" rewards people for closing without looking. Pair every speed metric with a **quality** metric.
+## KPI or KRI
+A **KPI** shows how well you perform. A **KRI** warns that risk is rising.
+[sort] Which is it?
+KPI: 96% of critical patches installed on time | Mean time to respond is 40 minutes
+KRI: Unsupported servers rose from 12 to 31 | More staff than usual are clicking on test phishing
+## Averages can lie
+One case that took 90 days pulls the mean up. Show the **median** too.
+[cards]
+Mean of 1, 2, 2, 3, 92 hours :: **20 hours**. The median is **2**.
+A good target :: Clear, measured, possible and with a date.
+SLO :: Your own goal. SLA :: a promise to someone else.
+~ For each number, know the next question: "Compared with what?"
+?q MTTD fell from 20 days to 3, but the time to respond rose from 2 hours to 9. What should the report suggest?
+= Look at staffing and handoffs after an alert, because detection has improved
+* Turn off some detections
+* Report only MTTD
+* Stop measuring response time
+: You now see more, faster, and the next step cannot keep up.
+
+# comms | Who to tell, and when
+> The wrong email at the wrong time can do more harm than the malware.
+## Declare it
+Someone must **declare** an incident. That starts the plan, the clock and the people. The plan says who may declare, and at which severity.
+## Stakeholders
+[widget:tell]
+| Who | Why |
+| **Legal** | Laws, contracts, evidence. Call them **early** |
+| **Public relations** | One voice to the press |
+| **Executives** | Decisions and money |
+| **Human resources** | When an employee is involved |
+| **Customers** | When their data or service is affected |
+| **Regulators** | When the law says so |
+| **Law enforcement** | Usually through legal |
+| **Insurer** | Often requires quick notice |
+!! Staff should **never** talk to reporters about an incident. Send every question to the communications team.
+## The clocks
+[widget:clocks]
+| Rule | Who | When |
+| **GDPR** | Personal data of people in the EU | Tell the authority within **72 hours** of knowing |
+| **SEC** (US public companies) | A **material** incident | Form 8-K within **4 business days** of deciding that it is material |
+| **HIPAA** | Health data in the US | Without delay, at most **60 days** |
+| **PCI DSS** | Card data | Tell the card brands and your bank **at once** |
+| **CIRCIA** | US critical infrastructure | By law **72 hours**, and **24 hours** after paying a ransom. The final rule was still under review in late 2026 |
+The clock usually starts when you **know**, not when the attack began. For the SEC it starts when you decide it is **material**.
+## How to talk
+Use a channel that the intruder cannot read (**out of band**). Say what you **know**, what you **do not know**, and when you will speak **next**. Never guess.
+[sort] Say it, or not?
+Say it: We isolated two servers at 14:10 | The next update is at 16:00
+Do not say it: It was probably a certain country | No data was taken (while you are still checking)
+: "No evidence so far" is honest. "No data was taken" is a promise.
+~ Write the first update before you need it, with blanks for the time and the name of the system.
+?q A reporter calls an analyst about an incident. What should the analyst do?
+= Give no details, and pass the call to public relations
+* Explain what happened, to be open
+* Say that nothing happened
+* Hang up and tell nobody
+: One trained voice speaks for the company. Lying is worse than saying nothing.
+
+# postinc | After the incident
+> The attack was expensive. Get your money's worth.
+## Lessons learned
+Meet within **one or two weeks**, while people remember. No blame: ask what in the **system** let it happen.
+[order] The meeting
+Go through the timeline
+What went well?
+What went badly?
+Why? Find the root cause
+Agree on actions, owners and dates
+Share what others can learn
+: If the meeting ends with no owner and no date, nothing will change.
+## The report
+[widget:reportbuild]
+| Part | Holds |
+| **Executive summary** | One page, plain words: what, effect, status, next |
+| **Who, what, when, where, why** | The facts |
+| **Timeline** | In UTC |
+| **Scope and impact** | Systems, data, money, people |
+| **Root cause** | Why it was possible |
+| **Evidence** | Logs, hashes, chain of custody |
+| **Recommendations** | Actions with owners |
+## Write for a leader
+```Too technical
+At 02:11Z T1110.003 against ADFS yielded a valid session, followed by T1114 via Graph.
+```
+```Better
+Early Tuesday, someone guessed one employee's password and read 212 emails. We locked the account
+at 9:40. No customer data was in those emails. We ask for approval to require security keys.
+```
+[sort] Root cause, or symptom?
+Root cause: Test servers are never added to the patch list | Former staff accounts are not closed
+Symptom: The website was down | Customers saw an error page
+## Keep improving
+[cards]
+After action report :: What was planned, what happened, and what to change.
+Corrective action :: Fixes the cause of **this** problem.
+Preventive action :: Stops a **similar** one.
+Evidence retention :: Keep what law, policy and insurance ask for.
+New detection :: Every incident should leave at least one.
+~ End the meeting by reading the actions aloud, with names. Then watch who nods.
+?q An executive summary says: "CVE-2099-1234 with CVSS 9.8 was exploited through TCP 8443." What is the main problem?
+= It does not say what it means for the business
+* It is too short
+* The port is wrong
+* It should name the employee at fault
+: Leaders need effect, status and the decision they must make.
+
+# handover | Handover and your own intelligence
+> The attacker does not stop at shift change.
+## Shift handover
+[widget:handover]
+[order] A clean handover
+Open incidents, worst first
+What was done, and what is next
+What we are waiting for
+Tools that are down
+Anything odd to watch
+Questions, read back by the next shift
+: Say it **and** write it. The next person should be able to act without calling you.
+!! "All quiet" is not a handover. Say which alerts you closed, and why.
+## Tickets
+A good ticket lets a stranger continue: time in UTC, host, user, what you saw, what you did, what you think, what comes next. Facts and guesses go in **separate** lines.
+```A weak note, and a strong one
+Weak:    looked at host, seems fine
+
+Strong:  14:22Z  HOST-114, user mlee. EDR flagged rundll32 with a DLL in AppData.
+         14:31Z  Hash not known. Isolated by EDR. Memory capture started.
+         Next:   check 10.1.4.0/24 for the same hash. Owner: night shift.
+```
+## Internal threat intelligence report
+A feed tells you about the world. An **internal report** tells you about **us**: who attacks companies like ours, which of our systems they would want, and what we should change.
+[cards]
+Tailored :: Written for **your** sector, tools and people.
+Actionable :: The reader knows what to do next.
+Timely :: Early enough to matter.
+Confidence :: Say high, medium or low, and why.
+[sort] Useful, or noise?
+Useful: This group targets clinics that use our VPN model. Patch it by Friday
+Noise: Cyberattacks are increasing worldwide | Here are 10,000 addresses with no dates
+## Teach people
+Awareness works when it is short, regular and kind. Make **reporting easy** with one button, and thank people for it. A person who clicks **and reports** in two minutes is a great sensor.
+[order] An employee says, "I think I clicked something bad"
+Thank them
+Ask what they saw and when
+Isolate the device
+Reset the password and end sessions
+Tell them what happens next
+: If people are punished, the next one will stay quiet.
+~ Write the ticket for yourself at 4 a.m., with no memory of today.
+?q Which handover note is best?
+= "HOST-22 isolated at 03:10Z for a suspected web shell. Memory captured. Next: find the entry point. Vendor calls back at 08:00Z."
+* "Busy night, see tickets."
+* "HOST-22 had a problem, but I think it is OK."
+* "Nothing to report."
+: It gives the state, the time, the next step and what to wait for.
