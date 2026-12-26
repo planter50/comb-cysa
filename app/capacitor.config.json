@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.planter50.combcysa",
+  "appName": "Comb",
+  "webDir": "www",
+  "backgroundColor": "#ffb81c",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "LIGHT", "initialViewportFitValueHint": "cover" },
+    "LocalNotifications": { "smallIcon": "ic_stat_comb", "iconColor": "#4b2bbf" }
+  }
+}
